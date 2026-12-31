@@ -12,6 +12,7 @@ import 'package:dsh_app/ui/modes/mode_frame.dart';
 import 'package:dsh_app/ui/tavern/tavern_home_page.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -126,6 +127,43 @@ void main() {
     expect(find.text('还没做'), findsOneWidget);
     expect(_shown(tester), AppMode.work);
     expect(find.text('工作首页'), findsOneWidget);
+  });
+
+  testWidgets('switching never makes the phone shake', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final felt = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'HapticFeedback.vibrate') felt.add(call.arguments);
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await tester.pumpWidget(_app(_frame()));
+    await tester.pumpAndSettle();
+    for (final mode in [AppMode.companion, AppMode.tavern, AppMode.work]) {
+      await tester.tap(_cell(mode.name));
+      await tester.pumpAndSettle();
+      expect(_shown(tester), mode);
+    }
+    expect(felt, isEmpty);
+  });
+
+  testWidgets('its keys stand together in the middle, each still easy to hit', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    // An iPhone 17 Pro, a small phone, a tablet.
+    for (final width in [402.0, 320.0, 834.0]) {
+      tester.view.physicalSize = Size(width, 800);
+      await tester.pumpWidget(_app(_frame()));
+      await tester.pumpAndSettle();
+      final keys = [for (final name in ['work', 'companion', 'tavern', 'computer']) tester.getRect(_cell(name))];
+      expect((keys.first.left + keys.last.right) / 2, closeTo(width / 2, 0.01), reason: '$width');
+      for (final (i, key) in keys.indexed) {
+        expect(key.width, closeTo(ModeBar.cellWidth, 0.01), reason: '$width');
+        expect(key.height, greaterThanOrEqualTo(44), reason: '$width');
+        if (i > 0) expect(key.left, closeTo(keys[i - 1].right, 0.01), reason: '$width');
+      }
+    }
   });
 
   testWidgets('a mode put away is kept: same State, tickers and focus off', (tester) async {

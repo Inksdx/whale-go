@@ -180,7 +180,7 @@ class _HeaderActionButton extends ConsumerWidget {
                       dimension: 16,
                       child: CircularProgressIndicator(strokeWidth: 1.8, color: colors.onSurfaceVariant),
                     )
-                  : Icon(entry.icon, size: 20, color: colors.onSurface),
+                  : Icon(entry.icon, size: 22, color: colors.onSurface),
             ),
           ),
         ),
@@ -213,7 +213,7 @@ class _HeaderOverflowButton extends StatelessWidget {
           onTap: () => unawaited(_openSheet(context)),
           child: Tooltip(
             message: l10n.plugslotsHeaderMore,
-            child: Center(child: Icon(AppIcons.more, size: 20, color: colors.onSurface)),
+            child: Center(child: Icon(AppIcons.more, size: 22, color: colors.onSurface)),
           ),
         ),
       ),

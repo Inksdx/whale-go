@@ -118,7 +118,7 @@ class HeaderHiveKey extends ConsumerWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Icon(AppIcons.hive, size: 21, color: scheme.onSurface),
+                        Icon(AppIcons.hive, size: 22, color: scheme.onSurface),
                         if (glance.waiting || glance.busy)
                           Positioned(
                             top: 9,

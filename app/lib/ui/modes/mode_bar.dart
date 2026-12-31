@@ -19,6 +19,10 @@ class ModeBar extends ConsumerWidget {
 
   static const height = 52.0;
 
+  /// The most one key takes: the four stand together in the middle instead of
+  /// spreading over the whole width.
+  static const cellWidth = 76.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -62,26 +66,30 @@ class ModeBar extends ConsumerWidget {
         ),
       ),
     );
+    final cells = [
+      for (final mode in slim.modes)
+        cell(
+          name: mode.name,
+          icon: appModeIcon(mode),
+          label: appModeLabel(l10n, mode),
+          selected: mode == shown,
+          onTap: () => openAppMode(context, mode),
+        ),
+      cell(
+        name: 'computer',
+        icon: AppIcons.computer,
+        label: l10n.modeBarComputer,
+        pending: true,
+        onTap: () => showBriefNotice(context, l10n.modeBarComputerSoon),
+      ),
+    ];
     return SizedBox(
       height: height,
-      child: Row(
-        children: [
-          for (final mode in slim.modes)
-            cell(
-              name: mode.name,
-              icon: appModeIcon(mode),
-              label: appModeLabel(l10n, mode),
-              selected: mode == shown,
-              onTap: () => openAppMode(context, mode),
-            ),
-          cell(
-            name: 'computer',
-            icon: AppIcons.computer,
-            label: l10n.modeBarComputer,
-            pending: true,
-            onTap: () => showBriefNotice(context, l10n.modeBarComputerSoon),
-          ),
-        ],
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: cellWidth * cells.length),
+          child: Row(children: cells),
+        ),
       ),
     );
   }

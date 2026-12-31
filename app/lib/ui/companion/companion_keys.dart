@@ -18,7 +18,8 @@ import '../theme/motion.dart';
 import '../theme/semantic_colors.dart';
 import '../theme/typography.dart';
 
-/// How tall the bar is; a key is as wide as there is room for.
+/// How tall a key is; with the glass around it ([CompanionKeys]) the bar is 44, as the other
+/// pages' keys are. A key is as wide as there is room for.
 const companionKeySize = 40.0;
 
 /// For an [AnimatedSwitcher] whose child may come back while it is still leaving: the default
@@ -151,11 +152,11 @@ class CompanionKey extends StatelessWidget {
               child: Icon(
                 icon,
                 key: ValueKey((icon, active)),
-                size: 20,
+                size: 22,
                 color: active ? scheme.primary : scheme.onSurface.withValues(alpha: 0.86),
               ),
             ),
-            if (badge != null) Positioned(left: width / 2 + 9, top: 4, child: badge!),
+            if (badge != null) Positioned(left: width / 2 + 10, top: 4, child: badge!),
           ],
         ),
       ),

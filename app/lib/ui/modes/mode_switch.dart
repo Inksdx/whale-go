@@ -30,17 +30,14 @@ void openAppMode(BuildContext context, AppMode mode) {
   if (container.read(shownAppModeProvider) == mode) return;
   // The page put away keeps neither the keyboard nor the focus.
   FocusManager.instance.primaryFocus?.unfocus();
-  feelAppMode(mode);
+  // Heard, not felt: switching tabs is too common for the phone to shake each time.
+  Feel.cue(switch (mode) {
+    AppMode.work => Cue.modeWork,
+    AppMode.companion => Cue.modeCompanion,
+    AppMode.tavern => Cue.modeTavern,
+  });
   container.read(shownAppModeProvider.notifier).show(mode);
 }
-
-/// 声音与触感 for arriving in [mode]: a swell over the switch's wind-up, then each mode its own
-/// beat — 工作 crisp, 伙伴小屋 a heartbeat, 酒馆 a mug set down on wood (lib/feel/feel_patterns.dart).
-void feelAppMode(AppMode mode) => switch (mode) {
-  AppMode.work => Feel.moment(Haptic.modeWork, Cue.modeWork),
-  AppMode.companion => Feel.moment(Haptic.modeCompanion, Cue.modeCompanion),
-  AppMode.tavern => Feel.moment(Haptic.modeTavern, Cue.modeTavern),
-};
 
 String appModeLabel(L10n l10n, AppMode mode) => switch (mode) {
   AppMode.work => l10n.modeBarChat,
