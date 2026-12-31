@@ -29,6 +29,7 @@ import 'package:dsh_app/ui/chat/widgets/attachments.dart';
 import 'package:dsh_app/ui/session/agent_conversation_panel.dart' show AgentConversationPanel;
 import 'package:dsh_app/ui/session/session_detail_page.dart' show SessionDetailPage, SessionTab;
 import 'package:dsh_app/ui/theme/app_icons.dart';
+import 'package:dsh_app/ui/theme/glass.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -557,6 +558,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsWidgets);
       expect(find.widgetWithText(TextField, '修复登录重复提交'), findsOneWidget);
+    });
+
+    testWidgets('the card is solid: the conversation does not show through it', (tester) async {
+      await _screen(tester);
+      await _tap(tester, 'chat-more');
+      final card = find.ancestor(of: _key('menu-pin'), matching: find.byType(GlassSurface)).first;
+      final finish = tester.widget<GlassSurface>(card).resolveFinish(tester.element(card));
+      expect(finish.fill.a, 1);
+      expect(finish.filter, isNull);
     });
 
     testWidgets('置顶 closes the card', (tester) async {

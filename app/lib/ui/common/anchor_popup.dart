@@ -1,4 +1,4 @@
-// A small glass card that rises from a key (the composer's ＋): not a bottom
+// A small card that rises from a key (the composer's ＋): not a bottom
 // sheet, it stays beside what opened it and a tap anywhere else closes it.
 
 import 'package:flutter/material.dart';
@@ -73,6 +73,8 @@ class _AnchorPopupRoute<T> extends PopupRoute<T> {
           child: GlassSurface(
             tier: GlassTier.sheet,
             borderRadius: AppShape.radiusLg,
+            // Solid: it is small and stands on the conversation, whose words would show through it.
+            blur: false,
             child: Material(
               type: MaterialType.transparency,
               child: SingleChildScrollView(child: Builder(builder: builder)),

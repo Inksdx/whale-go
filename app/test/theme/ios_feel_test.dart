@@ -4,7 +4,6 @@ import 'package:dsh_app/ui/common/app_sheet.dart';
 import 'package:dsh_app/ui/common/overscroll_forwarder.dart';
 import 'package:dsh_app/ui/theme/app_theme.dart';
 import 'package:dsh_app/ui/theme/motion.dart';
-import 'package:dsh_app/ui/theme/sheet_recede.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_test/flutter_test.dart';
@@ -108,62 +107,21 @@ void main() {
     expect(outer.offset, greaterThan(50));
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('the page sits back while a sheet is up, and comes back whole', (tester) async {
+  testWidgets('the page stays where it is, and the status bar as it was, while a sheet is up', (tester) async {
     useScreen(tester);
     await tester.pumpWidget(_app(fluid: true));
     await tester.pump();
-    expect(tester.getRect(find.byKey(_page)).width, _screen);
-    final page = tester.state(find.byKey(_page));
-
-    await tester.tap(find.byKey(_open));
-    await tester.pumpAndSettle();
-    final back = tester.getRect(find.byKey(_page));
-    expect(back.width, closeTo(_screen * SheetRecede.scale, 0.5));
-    // Its top edge lands under the status bar, whose text stays on the dark.
-    expect(back.top, closeTo(_statusBar, 0.5));
-
-    await tester.tapAt(const Offset(_screen / 2, 40));
-    await tester.pumpAndSettle();
-    await tester.pump();
-    expect(SheetRecede.amount.value, 0);
-    expect(tester.getRect(find.byKey(_page)).width, _screen);
-    expect(tester.state(find.byKey(_page)), same(page));
-  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-
-  testWidgets('the status bar turns light over the dark edge, and back', (tester) async {
-    useScreen(tester);
-    await tester.pumpWidget(_app(fluid: true));
-    await tester.pump();
-
     Brightness? statusBar() => tester.binding.renderViews.first.debugLayer!
-        .find<SystemUiOverlayStyle>(const Offset(_screen / 2, _statusBar))
+        .find<SystemUiOverlayStyle>(const Offset(_screen / 2, _statusBar / 2))
         ?.statusBarBrightness;
-
-    expect(statusBar(), SystemUiOverlayStyle.dark.statusBarBrightness);
+    final before = (tester.getRect(find.byKey(_page)), statusBar());
 
     await tester.tap(find.byKey(_open));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 80));
+      expect((tester.getRect(find.byKey(_page)), statusBar()), before);
+    }
     await tester.pumpAndSettle();
-    expect(statusBar(), SystemUiOverlayStyle.light.statusBarBrightness);
-
-    await tester.tapAt(const Offset(_screen / 2, 100));
-    await tester.pumpAndSettle();
-    await tester.pump();
-    expect(statusBar(), SystemUiOverlayStyle.dark.statusBarBrightness);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-
-  testWidgets('off the fluid tier the page stays where it is', (tester) async {
-    useScreen(tester);
-    await tester.pumpWidget(_app(fluid: false));
-    await tester.tap(find.byKey(_open));
-    await tester.pumpAndSettle();
-    expect(tester.getRect(find.byKey(_page)).width, _screen);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-
-  testWidgets('on Android the page stays where it is', (tester) async {
-    useScreen(tester);
-    await tester.pumpWidget(_app(fluid: true));
-    await tester.tap(find.byKey(_open));
-    await tester.pumpAndSettle();
-    expect(tester.getRect(find.byKey(_page)).width, _screen);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+    expect((tester.getRect(find.byKey(_page)), statusBar()), before);
+  }, variant: const TargetPlatformVariant({TargetPlatform.iOS, TargetPlatform.android}));
 }
