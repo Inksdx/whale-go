@@ -7,6 +7,10 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 const kinds = new Set(['header', 'untracked', 'prepared', 'dispatch', 'returned', 'outcome', 'committed', 'reconciled', 'pause', 'resume', 'cancel']);
 const maximumRecordBytes = 1024 * 1024;
 const maximumResultBytes = 16 * 1024 * 1024;
+const maximumJournalBytes = 64 * 1024 * 1024;
+const compactAboveBytes = 16 * 1024 * 1024;
+// A power loss can still cost the session its newest results: those calls keep their records.
+const compactKeepsNewest = 2000;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const fail = (code, message, cause) => Object.assign(new Error(message, { cause }), { code });
 const corrupt = (message, cause) => fail('ERR_OHOS_LIFECYCLE_CORRUPT', message, cause);
@@ -68,9 +72,53 @@ function decode(bytes) {
 }
 
 /**
+ * Which records the coordinator would not miss: every record of an older call whose result its
+ * session durably holds, and rows a later one replaced. An unfinished, blocked or abandoned call
+ * keeps its whole history.
+ */
+export function settledRecords(records, keepNewest = compactKeepsNewest) {
+  const calls = new Map(), dropped = new Set(), cancels = new Map();
+  let control;
+  for (const record of records) {
+    const { kind, identity, sessionId } = record.body;
+    if (kind === 'pause' || kind === 'resume') {
+      if (control) dropped.add(control);
+      control = record;
+    } else if (kind === 'cancel') {
+      if (cancels.has(sessionId)) dropped.add(cancels.get(sessionId));
+      cancels.set(sessionId, record);
+    } else if (identity) {
+      const key = JSON.stringify([identity.sessionId, identity.callSeq]);
+      let call = calls.get(key);
+      if (!call) calls.set(key, call = { records: [] });
+      if (kind === 'reconciled') {
+        if (call.reconciled) dropped.add(call.reconciled);
+        call.reconciled = record;
+      } else {
+        if (kind === 'prepared' || kind === 'untracked') {
+          // A new call lifts the session's cancellation; without it, the cancel would come back.
+          if (cancels.has(identity.sessionId)) dropped.add(cancels.get(identity.sessionId));
+          cancels.delete(identity.sessionId);
+        }
+        call.records.push(record);
+        call.committed = kind === 'committed';
+      }
+    }
+  }
+  for (const { records: own, reconciled, committed } of calls.values()) {
+    if (!committed || own.at(-1).seq >= records.length - keepNewest || reconciled?.body.blocking
+        || reconciled?.body.basis === 'explicit-abandon-unknown-without-replay') continue;
+    for (const record of own) dropped.add(record);
+    if (reconciled) dropped.add(reconciled);
+  }
+  return dropped;
+}
+
+/**
  * One main-engine append journal, protected by a real flock on a fixed inode.
- * No implicit repair, compaction or filename-prefix cleanup occurs; forgetSession (a permanently
- * deleted session) is the one explicit rewrite. The one truncation is of an
+ * No implicit repair or filename-prefix cleanup occurs. Two things rewrite it: forgetSession (a
+ * permanently deleted session), and opening a log past compactAboveBytes, which leaves out
+ * settledRecords; a log at its limit refuses every tool call. The one truncation is of an
  * unterminated last line at open: an append resolves only after its sync, so power loss or a full
  * disk mid-append leaves a tail nothing ever acted on. Any other damage stays refused.
  * fs/onStage are explicit fault-test seams, never supplied by a tool or HTTP.
@@ -109,7 +157,7 @@ export async function openBoundaryJournal({ directory, lockExclusive, fs = nodeF
       file = await open(logPath, constants.O_RDWR | constants.O_APPEND | constants.O_NOFOLLOW);
     }
     const fileInfo = await file.stat();
-    if (!fileInfo.isFile() || (fileInfo.mode & 0o077) || fileInfo.size > 64 * 1024 * 1024) throw corrupt('Boundary log must be a bounded private regular file');
+    if (!fileInfo.isFile() || (fileInfo.mode & 0o077) || fileInfo.size > maximumJournalBytes) throw corrupt('Boundary log must be a bounded private regular file');
     if (created) {
       const header = { v: 1, seq: 0, prev: '0'.repeat(64), body: { kind: 'header', bootId: 'journal', journalId: randomUUID() } };
       await file.writeFile(JSON.stringify({ ...header, hash: digest(JSON.stringify(header)) }) + '\n');
@@ -158,7 +206,7 @@ export async function openBoundaryJournal({ directory, lockExclusive, fs = nodeF
     const record = { ...base, hash: digest(JSON.stringify(base)) };
     const bytes = Buffer.from(JSON.stringify(record) + '\n');
     if (bytes.length > maximumRecordBytes) throw new RangeError('Boundary record exceeds 1 MiB');
-    if ((await file.stat()).size + bytes.length > 64 * 1024 * 1024) throw new RangeError('Boundary journal exceeds 64 MiB; explicit maintenance is required');
+    if ((await file.stat()).size + bytes.length > maximumJournalBytes) throw new RangeError('Boundary journal exceeds 64 MiB; explicit maintenance is required');
     await onStage('before-record', record);
     await writeAll(file, bytes);
     await file.sync();
@@ -190,21 +238,25 @@ export async function openBoundaryJournal({ directory, lockExclusive, fs = nodeF
     await onStage('result-durable', reference);
     return reference;
   }
-  // The kept records are re-chained into a complete, synced new file first; then the session's result
-  // files go, then one rename replaces the log. Until that rename the old log is untouched and still
-  // names the session, so a failure is handed back (`error`) instead of thrown: a throw would poison
-  // the journal for every other session, and a retry finds the records again.
-  async function forget(sessionId) {
-    const mine = record => (record.body.identity?.sessionId ?? record.body.sessionId) === sessionId;
-    if (!records.some(mine)) return { removed: 0 };
+  // The kept records are re-chained into a complete, synced new file first, then one rename replaces
+  // the log. Until that rename the old log is untouched, so a failure is handed back (`error`)
+  // instead of thrown: a throw would poison the journal for every session.
+  // `resultsFirst` deletes the result files only dropped records name before the rename: a session
+  // being forgotten stays in the log, to be tried again, until they are gone.
+  async function rewrite(dropped, resultsFirst) {
     const kept = [], drop = new Set(), used = new Set();
     for (const old of records) {
       const reference = old.body.result?.path;
-      if (mine(old)) { if (/^results\/[a-f0-9]{64}\.json$/.test(reference ?? '')) drop.add(reference); continue; }
+      if (dropped.has(old)) { if (/^results\/[a-f0-9]{64}\.json$/.test(reference ?? '')) drop.add(reference); continue; }
       if (reference) used.add(reference);
       const base = { v: 1, seq: kept.length, prev: kept.at(-1)?.hash ?? '0'.repeat(64), body: old.body };
       kept.push({ ...base, hash: digest(JSON.stringify(base)) });
     }
+    const removeResults = async () => {
+      // Identical results of two calls share one file: it stays while the other still points at it.
+      for (const reference of drop) if (!used.has(reference)) await fs.rm(join(directory, reference), { force: true });
+      await resultsHandle.sync();
+    };
     // One fixed name: what a killed process left there goes with the next rewrite.
     const temporary = join(directory, 'boundary.jsonl.tmp');
     let staged;
@@ -213,9 +265,7 @@ export async function openBoundaryJournal({ directory, lockExclusive, fs = nodeF
       staged = await fs.open(temporary, constants.O_RDWR | constants.O_CREAT | constants.O_EXCL | constants.O_APPEND | constants.O_NOFOLLOW, 0o600);
       await writeAll(staged, Buffer.from(kept.map(record => JSON.stringify(record) + '\n').join('')));
       await staged.sync();
-      // Identical results of two sessions share one file: it stays while the other still points at it.
-      for (const reference of drop) if (!used.has(reference)) await fs.rm(join(directory, reference), { force: true });
-      await resultsHandle.sync();
+      if (resultsFirst) await removeResults();
       await fs.rename(temporary, logPath);
     } catch (error) {
       await staged?.close().catch(() => {});
@@ -230,7 +280,18 @@ export async function openBoundaryJournal({ directory, lockExclusive, fs = nodeF
     await replaced.close().catch(() => {});
     // Not known to survive a power loss: later appends could go with it, so this one does poison.
     await directoryHandle.sync();
+    // Left behind, they only take space: nothing names them any more.
+    if (!resultsFirst) await removeResults().catch(() => {});
     return { removed };
+  }
+  async function forget(sessionId) {
+    const mine = records.filter(record => (record.body.identity?.sessionId ?? record.body.sessionId) === sessionId);
+    return mine.length ? rewrite(new Set(mine), true) : { removed: 0 };
+  }
+  if (!corruption && (await file.stat()).size > compactAboveBytes) {
+    const settled = settledRecords(records);
+    // A rewrite that fails leaves the old log in use; one that cannot be made durable poisons.
+    if (settled.size) await enqueue(() => rewrite(settled, false)).catch(() => {});
   }
   return Object.freeze({
     get records() { return snapshot(records); },

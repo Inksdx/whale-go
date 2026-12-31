@@ -41,6 +41,7 @@ HarmonyOS 同进程 Node 24.22.1（`--jitless`）引擎运行时组件。整体�
 ### 3. 工具边界、逻辑暂停与恢复（`lifecycle/`）
 - 在 OHOS Cordis profile 中位于 subprocess 与 sessions 之后装配，配合 `pins.json` 中 `ohos` 目标补丁接入 AgentLoop、deadline 与 spill 路径。
 - 每个工具调用以 `(sessionId, callSeq)` 为主键落盘状态机：`prepared` → `dispatch`（追加并 `fsync`）→ `returned` → `outcome`（保存单次生成的消息投影）→ `committed` → `reconciled`。冷启动或前后台恢复时按序对账，未结算调用保留未知事实，不静默重跑或伪造成功。默认日志目录为 `DSH_HOME/ohos-lifecycle`。
+- 日志上限 64 MiB，写满后拒绝所有工具调用；打开时若超过 16 MiB，去掉已写进对话的旧调用和被后来记录取代的行（最近 2000 条、未完成、阻塞和已放弃的调用保留），再重排哈希链。
 
 ### 4. 原生扩展交叉构建与 N-API 隔离（`native/`）
 - **N-API 隔离铁律**：Node 插件属于 Node V8 环境，**必须** force-include `runtime/ohos/node/napi-rename.h` 并链接 `libnode.so` 导出的 `dsh_napi_*`（入口 `napi_register_module_v1` 保持原名），严禁导入 ArkTS `libace_napi.z.so` 的裸 `napi_*`。所有构建产物经 `host/napi_isolation.py` 校验，且仅随签名 HAP 分发。
