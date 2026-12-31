@@ -57,7 +57,7 @@ void main() {
       await expectLater(find.byType(Scaffold), matchesGoldenFile('goldens/incognito_key_$suffix.png'));
 
       await tester.tap(find.byKey(_enter));
-      await pumpFrames(tester, 2);
+      await pumpFrames(tester, 4);
       expect(find.byKey(_enter), findsNothing);
       expect(find.byTooltip('退出无痕对话'), findsOneWidget);
       expect(find.text('消息仍会发给模型服务商。'), findsOneWidget);
@@ -69,6 +69,40 @@ void main() {
       expect(find.byKey(const ValueKey('incognito-notice')), findsNothing);
     });
   }
+
+  // The nearest Opacity over [text]: the notice's own.
+  double shown(WidgetTester tester, String text) =>
+      tester.widget<Opacity>(find.ancestor(of: find.text(text), matching: find.byType(Opacity)).first).opacity;
+
+  testWidgets('entering fades the notice in, briefly', (tester) async {
+    usePhoneView(tester);
+    await tester.pumpWidget(testApp(_page(), overrides: _here));
+    await pumpFrames(tester, 4);
+    await tester.tap(find.byKey(_enter));
+    await tester.pump();
+    expect(shown(tester, '消息仍会发给模型服务商。'), 0);
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(shown(tester, '消息仍会发给模型服务商。'), inExclusiveRange(0, 1));
+    await tester.pump(const Duration(milliseconds: 180));
+    expect(shown(tester, '消息仍会发给模型服务商。'), 1);
+  });
+
+  testWidgets('with motion reduced it is simply there', (tester) async {
+    usePhoneView(tester);
+    await tester.pumpWidget(
+      testApp(
+        Builder(
+          builder: (context) =>
+              MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true), child: _page()),
+        ),
+        overrides: _here,
+      ),
+    );
+    await pumpFrames(tester, 2);
+    await tester.tap(find.byKey(_enter));
+    await tester.pump();
+    expect(shown(tester, '消息仍会发给模型服务商。'), 1);
+  });
 
   testWidgets('no key on a remote host, a computer, with an external agent', (tester) async {
     usePhoneView(tester);

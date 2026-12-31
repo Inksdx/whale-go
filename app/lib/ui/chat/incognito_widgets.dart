@@ -97,15 +97,50 @@ class IncognitoKey extends ConsumerWidget {
           child: Tooltip(
             message: label,
             child: Center(
-              child: active
-                  ? Icon(AppIcons.close, size: 22, color: colors.onSurface)
-                  : GhostIcon(color: colors.onSurface),
+              child: _Arrive(
+                duration: AppMotion.quick,
+                scale: 0.7,
+                child: active
+                    ? Icon(AppIcons.close, size: 22, color: colors.onSurface)
+                    : GhostIcon(color: colors.onSurface),
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Fades [child] in once while it rises and grows into place. What it replaces is simply gone:
+/// nothing waits, and nothing of the page left shows through.
+class _Arrive extends StatelessWidget {
+  const _Arrive({required this.duration, this.scale = 1, this.rise = 0, required this.child});
+
+  final Duration duration;
+
+  /// The size it starts from.
+  final double scale;
+
+  /// How far below its place it starts.
+  final double rise;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: AppMotion.reduced(context) ? 1 : 0, end: 1),
+    duration: duration,
+    curve: Curves.easeOutCubic,
+    builder: (context, t, child) => Opacity(
+      opacity: t,
+      alwaysIncludeSemantics: true,
+      child: Transform.translate(
+        offset: Offset(0, rise * (1 - t)),
+        child: Transform.scale(scale: scale + (1 - scale) * t, child: child),
+      ),
+    ),
+    child: child,
+  );
 }
 
 /// The middle of the new-chat screen while it is incognito, in place of the logo and greeting.
@@ -122,29 +157,33 @@ class IncognitoNotice extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 36),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 360),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            GhostIcon(size: 40, color: theme.colorScheme.onSurface),
-            const SizedBox(height: 14),
-            Text(
-              l10n.chatIncognito,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onSurface),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              l10n.chatIncognitoBody,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.5),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              l10n.chatIncognitoProvider,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(color: dsh.textTertiary, height: 1.5),
-            ),
-          ],
+        child: _Arrive(
+          duration: AppMotion.standard,
+          rise: 12,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GhostIcon(size: 40, color: theme.colorScheme.onSurface),
+              const SizedBox(height: 14),
+              Text(
+                l10n.chatIncognito,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onSurface),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                l10n.chatIncognitoBody,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.5),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.chatIncognitoProvider,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(color: dsh.textTertiary, height: 1.5),
+              ),
+            ],
+          ),
         ),
       ),
     );
