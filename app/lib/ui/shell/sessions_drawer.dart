@@ -408,6 +408,22 @@ class DrawerSessionList extends ConsumerWidget {
     );
   }
 
+  /// This phone's engine is on its way up: its conversations are coming, not missing.
+  bool _starting(WidgetRef ref) {
+    if (!ref.watch(activeHostProvider.select((h) => h.isLocal))) return false;
+    final runtime = ref.watch(localRuntimeProvider.select((s) => (loaded: s.loaded, status: s.status)));
+    if (runtime.status.rootMaintenanceEnabled) return false;
+    return !runtime.loaded ||
+        switch (runtime.status.phase) {
+          RuntimePhase.starting => true,
+          // Up, and the app is still connecting to it.
+          RuntimePhase.running => ref.watch(
+            activeConnectionProvider.select((c) => !c.hasError && (c.isLoading || c.value != null)),
+          ),
+          _ => false,
+        };
+  }
+
   Widget _list(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     if (ref.watch(activeAgentBackendProvider) != null) {
@@ -428,7 +444,7 @@ class DrawerSessionList extends ConsumerWidget {
         return _Centered(child: EmptyView(compact: true, title: l10n.computerNoChatsYet));
       }
       final liveConn = ref.watch(readListLiveConnectionProvider);
-      if (liveConn == null && !sessions.isLoading) return const _EmptyState();
+      if (liveConn == null && !sessions.isLoading) return _starting(ref) ? const _SkeletonList() : const _EmptyState();
       if (sessions.hasError) {
         return _Centered(
           child: EmptyView(

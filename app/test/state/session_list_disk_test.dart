@@ -237,4 +237,14 @@ void main() {
     expect(file.existsSync(), isFalse);
     expect(c.read(sessionListDiskProvider), isNull);
   });
+
+  test('an app update on iOS, which renames the container, keeps the saved list its owner', () {
+    String root(String id, [String name = '3f2a']) =>
+        '/var/mobile/Containers/Data/Application/$id/Library/Application Support/native-dsh-runtime-v1/$name';
+    const before = '6F1C2D3E-0A1B-4C5D-8E9F-102132435465', after = 'A0B1C2D3-E4F5-4678-9ABC-DEF012345678';
+    expect(sessionListRootKey(root(before)), sessionListRootKey(root(after)));
+    expect(sessionListRootKey(root(before)), isNot(sessionListRootKey(root(before, '9b1c'))));
+    const android = '/data/user/0/io.github.ccch1mneyyy.dsh_app/files/dsh/abc';
+    expect(sessionListRootKey(android), android);
+  });
 }

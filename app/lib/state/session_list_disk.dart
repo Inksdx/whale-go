@@ -15,6 +15,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -28,6 +29,13 @@ import 'read_list_identity.dart';
 /// [account] is null until the live identity is known. [starting]: this phone's engine is on its
 /// way up, so rows shown meanwhile are being updated, not offline.
 typedef SessionListOwner = ({String host, String? account, bool starting});
+
+/// iOS gives the app's container a new name at every update or reinstall and moves the root and
+/// this file along with it: the name says nothing about whose rows they are.
+final _iosContainer = RegExp(r'^.*/Containers/Data/Application/[0-9A-Fa-f-]{36}/');
+
+@visibleForTesting
+String sessionListRootKey(String root) => root.replaceFirst(_iosContainer, 'container:/');
 
 final sessionListOwnerProvider = Provider<SessionListOwner?>((ref) {
   if (ref.watch(activeHostProvider).kind != HostKind.local) return null;
@@ -51,7 +59,11 @@ final sessionListOwnerProvider = Provider<SessionListOwner?>((ref) {
       (s) => s.status.phase == RuntimePhase.starting || s.status.phase == RuntimePhase.running,
     ),
   );
-  return (host: ReadListIdentity.of(['disk', 'local', root]).digest, account: account, starting: starting);
+  return (
+    host: ReadListIdentity.of(['disk', 'local', sessionListRootKey(root)]).digest,
+    account: account,
+    starting: starting,
+  );
 });
 
 class SavedSessionList {
