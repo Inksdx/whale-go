@@ -24,7 +24,7 @@ Duration briefNoticeDuration(String text) {
 }
 
 /// A brief confirmation: tap anywhere on it to dismiss immediately.
-SnackBar briefNoticeBar(String text, {EdgeInsetsGeometry? margin}) => SnackBar(
+SnackBar briefNoticeBar(String text) => SnackBar(
   content: Builder(
     builder: (context) => GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -35,7 +35,6 @@ SnackBar briefNoticeBar(String text, {EdgeInsetsGeometry? margin}) => SnackBar(
   // Put the padding inside the tap target, including the empty space beside text.
   padding: EdgeInsets.zero,
   duration: briefNoticeDuration(text),
-  margin: margin,
 );
 
 extension BriefNotice on ScaffoldMessengerState {

@@ -30,9 +30,9 @@ import '../../state/shown_mode_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
 import '../bots/bot_alerts.dart';
 import '../common/fluid_bits.dart' show FluidFadeIn;
+import '../common/notice_floor.dart';
 import '../chat/agent_chat_screen.dart';
 import '../chat/chat_screen.dart';
-import '../chat/composer_toast.dart' show composerToastGap;
 import '../companion/social/social_invite_host.dart';
 import '../engine/engine_screen.dart';
 import '../engine/reset_outcome.dart';
@@ -346,6 +346,13 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
     // Keep the phone's cross-device HiveNode mesh link alive while connected to a paired computer.
     if (!desktop) ref.listen<void>(hiveAcrossBridgeProvider, (_, _) {});
 
+    // The chat ends above the app's bar, or above the keyboard over it.
+    final bar = ModeBarHost.shows(ref);
+    double noticeGround(MediaQueryData media) {
+      final keyboard = media.viewInsets.bottom - media.viewPadding.bottom;
+      return bar ? math.max(ModeBar.height, keyboard) : keyboard;
+    }
+
     // A computer has its own window frame (no drawer or quick panel to pull):
     // skip mobile-only MediaQuery / adaptive-layout / drawer watches so resizing
     // the desktop window never rebuilds HomeShell or its chat subtree.
@@ -355,25 +362,28 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: dshSystemOverlay(Theme.of(context).brightness),
             child: WallpaperBackdrop(
-              child: Scaffold(
-                backgroundColor: Colors.transparent,
-                // The chat screen handles the keyboard itself.
-                resizeToAvoidBottomInset: false,
-                body: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ..._backgroundHosts(),
-                    ModeBarHost(
-                      child: DesktopFrame(
-                        chat: chat,
-                        panel: external
-                            ? const AgentDetailPanel(key: ValueKey('agent-detail-panel'))
-                            : sessionId == null
-                            ? null
-                            : SessionDetailPage.panel(key: ValueKey(sessionId), sessionId: sessionId),
+              child: NoticeFloor(
+                ground: noticeGround,
+                child: Scaffold(
+                  backgroundColor: Colors.transparent,
+                  // The chat screen handles the keyboard itself.
+                  resizeToAvoidBottomInset: false,
+                  body: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ..._backgroundHosts(),
+                      ModeBarHost(
+                        child: DesktopFrame(
+                          chat: chat,
+                          panel: external
+                              ? const AgentDetailPanel(key: ValueKey('agent-detail-panel'))
+                              : sessionId == null
+                              ? null
+                              : SessionDetailPage.panel(key: ValueKey(sessionId), sessionId: sessionId),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -433,6 +443,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
             // 首页 / 对话 and the drawer: the custom wallpaper when one is in use.
             child: WallpaperBackdrop(
               child: _DrawerNoticeTheme(
+                ground: noticeGround,
                 drawer: _drawer,
                 identityBar: _identityBar,
                 width: width,
@@ -524,13 +535,20 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
 
 /// While the drawer is pulled over, notices (floating SnackBars without a
 /// margin of their own) stand inside it: [SessionsDrawer.contentEdge] in from
-/// either side of its content and [composerToastGap] above its identity bar,
-/// clear of every key. Closed, the theme's placement is untouched; in
-/// between they follow the drawer. Only SnackBars depend on this, so the
+/// either side of its content and [noticeFloorGap] above its identity bar,
+/// clear of every key. Closed, they stand above the composer and the app's
+/// bar ([NoticeFloor]); in between they follow the drawer. Only SnackBars depend on this, so the
 /// chat underneath still never rebuilds while the drawer moves.
 class _DrawerNoticeTheme extends StatelessWidget {
-  const _DrawerNoticeTheme({required this.drawer, required this.identityBar, required this.width, required this.child});
+  const _DrawerNoticeTheme({
+    required this.ground,
+    required this.drawer,
+    required this.identityBar,
+    required this.width,
+    required this.child,
+  });
 
+  final double Function(MediaQueryData media) ground;
   final Animation<double> drawer;
   final ValueListenable<double> identityBar;
 
@@ -539,7 +557,12 @@ class _DrawerNoticeTheme extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => NoticeFloor(
+    ground: ground,
+    child: Builder(builder: _overDrawer),
+  );
+
+  Widget _overDrawer(BuildContext context) {
     final base = SnackBarTheme.of(context);
     final closed = base.insetPadding;
     final screen = MediaQuery.sizeOf(context).width;
@@ -557,7 +580,7 @@ class _DrawerNoticeTheme extends StatelessWidget {
             SessionsDrawer.contentEdge,
             closed.top,
             math.max(0.0, screen - padding.right - width + SessionsDrawer.contentEdge),
-            identityBar.value + composerToastGap,
+            identityBar.value + noticeFloorGap,
           );
           data = base.copyWith(insetPadding: EdgeInsets.lerp(closed, open, progress));
         }
@@ -573,11 +596,7 @@ class _DrawerNoticeTheme extends StatelessWidget {
 /// The fluid tier: as the drawer slides over, the page below drifts a little the
 /// same way. Only a translation: scaling would make its glass re-sample at a new size.
 class _SideParallax extends StatelessWidget {
-  const _SideParallax({
-    required this.drawer,
-    required this.drawerWidth,
-    required this.child,
-  });
+  const _SideParallax({required this.drawer, required this.drawerWidth, required this.child});
 
   final Animation<double> drawer;
   final double drawerWidth;
@@ -601,12 +620,7 @@ class _SideParallax extends StatelessWidget {
 }
 
 class _DrawerOverlay extends StatelessWidget {
-  const _DrawerOverlay({
-    required this.animation,
-    required this.width,
-    required this.drawer,
-    required this.onClose,
-  });
+  const _DrawerOverlay({required this.animation, required this.width, required this.drawer, required this.onClose});
 
   final Animation<double> animation;
   final double width;
@@ -643,10 +657,7 @@ class _DrawerOverlay extends StatelessWidget {
               child: Visibility(
                 visible: progress > 0,
                 maintainState: true,
-                child: Transform.translate(
-                  offset: Offset((progress - 1) * (width + 24), 0),
-                  child: drawer!,
-                ),
+                child: Transform.translate(offset: Offset((progress - 1) * (width + 24), 0), child: drawer!),
               ),
             ),
           ],

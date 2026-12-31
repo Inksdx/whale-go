@@ -21,6 +21,7 @@ import '../chat/widgets/message_selection.dart';
 import '../chat/widgets/notice_row.dart';
 import '../chat/widgets/user_bubble.dart';
 import '../common/capsule_chip.dart';
+import '../common/notice_floor.dart';
 import '../common/side_insets.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
@@ -259,41 +260,45 @@ class BotChatFrame extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dshSystemOverlay(Theme.of(context).brightness),
       child: backdrop(
-        Scaffold(
-          key: scaffoldKey,
-          backgroundColor: Colors.transparent,
-          resizeToAvoidBottomInset: true,
-          endDrawer: endDrawer,
-          // A phone on its side: clear of the cutout on both sides.
-          body: SideSafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: Stack(
-                    children: [
-                      Positioned.fill(child: body),
-                      Positioned(left: 0, right: 0, top: 0, child: header),
-                    ],
+        NoticeFloor(
+          child: Scaffold(
+            key: scaffoldKey,
+            backgroundColor: Colors.transparent,
+            resizeToAvoidBottomInset: true,
+            endDrawer: endDrawer,
+            // A phone on its side: clear of the cutout on both sides.
+            body: SideSafeArea(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        Positioned.fill(child: body),
+                        Positioned(left: 0, right: 0, top: 0, child: header),
+                      ],
+                    ),
                   ),
-                ),
-                SafeArea(
-                  top: false,
-                  minimum: const EdgeInsets.only(bottom: 8),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: bottom,
+                  NoticeFoot(
+                    child: SafeArea(
+                      top: false,
+                      minimum: const EdgeInsets.only(bottom: 8),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: bottom,
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

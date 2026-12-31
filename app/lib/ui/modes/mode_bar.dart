@@ -101,11 +101,13 @@ class ModeBarHost extends ConsumerWidget {
   final Widget Function(Widget bar)? ground;
   final Widget child;
 
+  /// Nothing to switch to with 伙伴 and 酒馆 both put away.
+  static bool shows(WidgetRef ref) => ref.watch(slimModeProvider.select((s) => s.modes.length > 1));
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final media = MediaQuery.of(context);
-    // Nothing to switch to with 伙伴 and 酒馆 both put away.
-    final shown = ref.watch(slimModeProvider.select((s) => s.modes.length > 1));
+    final shown = shows(ref);
     final keyboard = media.viewInsets.bottom;
     // viewPadding: padding shrinks as the keyboard rises, and the page would dip first.
     final foot = ModeBar.height + media.viewPadding.bottom;

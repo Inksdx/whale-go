@@ -13,7 +13,7 @@ import 'package:dsh_app/state/safe_mode_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
-import 'package:dsh_app/ui/chat/composer_toast.dart';
+import 'package:dsh_app/ui/common/notice_floor.dart';
 import 'package:dsh_app/ui/chat/empty_actions.dart';
 import 'package:dsh_app/ui/chat/empty_state.dart';
 import 'package:dsh_app/ui/phone/phone_skill_detail_page.dart';
@@ -64,13 +64,13 @@ void main() {
     double gap() =>
         tester.getRect(find.byType(Composer)).top -
         tester.getRect(find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first).bottom;
-    expect(gap(), moreOrLessEquals(composerToastGap + 8, epsilon: 1));
+    expect(gap(), moreOrLessEquals(noticeFloorGap + 8, epsilon: 1));
 
     tester.view.padding = const FakeViewPadding(top: 48);
     tester.view.viewInsets = const FakeViewPadding(bottom: 600);
     addTearDown(tester.view.resetViewInsets);
     await pumpFrames(tester, 3);
-    expect(gap(), moreOrLessEquals(composerToastGap, epsilon: 1));
+    expect(gap(), moreOrLessEquals(noticeFloorGap, epsilon: 1));
   });
 
   testWidgets('a skill that adds lines: the confirmation clears the grown composer', (tester) async {
@@ -90,7 +90,7 @@ void main() {
 
     expect(tester.getRect(find.byType(Composer)).height, greaterThan(before), reason: 'the insert did add a line');
     final toast = tester.getRect(find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first);
-    expect(tester.getRect(find.byType(Composer)).top - toast.bottom, greaterThanOrEqualTo(composerToastGap - 1));
+    expect(tester.getRect(find.byType(Composer)).top - toast.bottom, greaterThanOrEqualTo(noticeFloorGap - 1));
   });
 
   testWidgets('a new conversation: the open one keeps its draft', (tester) async {

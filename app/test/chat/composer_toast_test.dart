@@ -1,4 +1,5 @@
 import 'package:dsh_app/ui/chat/composer_toast.dart';
+import 'package:dsh_app/ui/common/notice_floor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,26 +7,27 @@ Future<void> _pumpPage(WidgetTester tester, {VoidCallback? onAction}) async {
   await tester.pumpWidget(
     MaterialApp(
       theme: ThemeData(snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating)),
-      home: Scaffold(
-        body: Builder(
-          builder: (context) => Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: TextButton(
-                    onPressed: () => showComposerToast(
-                      context,
-                      'Inserted',
-                      composerHeight: 120,
-                      actionLabel: onAction == null ? null : 'Return',
-                      onAction: onAction,
+      home: NoticeFloor(
+        child: Scaffold(
+          body: Builder(
+            builder: (context) => Column(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: TextButton(
+                      onPressed: () => showComposerToast(
+                        context,
+                        'Inserted',
+                        actionLabel: onAction == null ? null : 'Return',
+                        onAction: onAction,
+                      ),
+                      child: const Text('go'),
                     ),
-                    child: const Text('go'),
                   ),
                 ),
-              ),
-              const SizedBox(height: 120, child: TextField()),
-            ],
+                const NoticeFoot(child: SizedBox(height: 120, child: TextField())),
+              ],
+            ),
           ),
         ),
       ),

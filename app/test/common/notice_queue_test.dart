@@ -36,7 +36,7 @@ Future<void> _burst(WidgetTester tester) async {
 void main() {
   final shows = <String, _Show>{
     'brief confirmation': showBriefNotice,
-    'composer toast': (context, text) => showComposerToast(context, text, composerHeight: 60),
+    'composer toast': (context, text) => showComposerToast(context, text),
   };
   for (final MapEntry(:key, :value) in shows.entries) {
     testWidgets('$key keeps only the latest message during exit animation', (tester) async {

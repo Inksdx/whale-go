@@ -121,7 +121,7 @@ void main() {
       expect(container.read(drawerViewProvider).folders, isEmpty);
       expect(completed, isFalse);
       if (composer) {
-        showComposerToast(element, 'replacement', composerHeight: 60);
+        showComposerToast(element, 'replacement');
       } else {
         messenger.showBriefNotice('replacement');
       }

@@ -1,13 +1,14 @@
 // Where a notice stands while the drawer is pulled over: inside it, the
-// content's own 10 in from either side, and composerToastGap above the
+// content's own 10 in from either side, and noticeFloorGap above the
 // identity bar (or the multi-select action bar over it), at any text size and
-// with a cutout on the left. With the drawer closed it keeps the theme's
-// placement, and it follows the drawer when it opens or closes under it.
+// with a cutout on the left. With the drawer closed it stands above the app's
+// bar and the chat's composer, and it follows the drawer when it opens or closes under it.
 
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/drawer_view_state.dart';
 import 'package:dsh_app/state/workspaces_state.dart';
-import 'package:dsh_app/ui/chat/composer_toast.dart' show composerToastGap;
+import 'package:dsh_app/ui/common/notice_floor.dart';
+import 'package:dsh_app/ui/modes/mode_bar.dart';
 import 'package:dsh_app/ui/shell/drawer/drawer_bottom_bar.dart';
 import 'package:dsh_app/ui/shell/drawer/selection_bars.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
@@ -40,7 +41,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 VoidCallback? _openDrawer;
 
-Future<ProviderContainer> _pump(WidgetTester tester, {bool open = true}) async {
+Future<ProviderContainer> _pump(WidgetTester tester, {bool open = true, double composer = 0}) async {
   _openDrawer = null;
   await tester.pumpWidget(
     goldenApp(
@@ -49,7 +50,14 @@ Future<ProviderContainer> _pump(WidgetTester tester, {bool open = true}) async {
         initiallyOpen: open,
         chatBuilder: (openDrawer) {
           _openDrawer = openDrawer;
-          return const SizedBox.expand();
+          return Column(
+            children: [
+              const Expanded(child: SizedBox.expand()),
+              NoticeFoot(
+                child: SizedBox(key: const ValueKey('composer'), height: composer, width: double.infinity),
+              ),
+            ],
+          );
         },
       ),
       overrides: _overrides(),
@@ -90,7 +98,7 @@ ScaffoldMessengerState _showNotice(WidgetTester tester) {
 }
 
 /// Inside the drawer with equal margins, its content's; [bar]'s top
-/// [composerToastGap] below it; nothing of [bar] under it.
+/// [noticeFloorGap] below it; nothing of [bar] under it.
 void _expectInDrawer(WidgetTester tester, Rect bar, {double inset = 0}) {
   final notice = _notice(tester);
   final drawer = _drawer(tester);
@@ -102,7 +110,7 @@ void _expectInDrawer(WidgetTester tester, Rect bar, {double inset = 0}) {
   // The bar spans the drawer's content; the notice sits 10 in from either end.
   expect(bar.left + _edge, moreOrLessEquals(notice.left, epsilon: 0.5));
   expect(bar.right - _edge, moreOrLessEquals(notice.right, epsilon: 0.5));
-  expect(bar.top - notice.bottom, moreOrLessEquals(composerToastGap, epsilon: 0.5));
+  expect(bar.top - notice.bottom, moreOrLessEquals(noticeFloorGap, epsilon: 0.5));
   expect(notice.overlaps(bar), isFalse);
 }
 
@@ -172,7 +180,25 @@ void main() {
     await _settle(tester);
   });
 
-  testWidgets('closed drawer keeps the theme placement; the notice follows the drawer', (tester) async {
+  testWidgets('closed drawer: a notice stands clear of the composer, with the keyboard too', (tester) async {
+    usePhoneSurface(tester);
+    await _pump(tester, open: false, composer: 120);
+    final messenger = _showNotice(tester);
+    await _settle(tester);
+    double gap() => tester.getRect(find.byKey(const ValueKey('composer'))).top - _notice(tester).bottom;
+    expect(gap(), moreOrLessEquals(16, epsilon: 0.5));
+
+    tester.view.viewInsets = FakeViewPadding(bottom: 300 * tester.view.devicePixelRatio);
+    addTearDown(tester.view.resetViewInsets);
+    await _settle(tester);
+    // The stand-in page doesn't make way for the keyboard; the chat's does.
+    final view = tester.view.physicalSize / tester.view.devicePixelRatio;
+    expect(view.height - 300 - 120 - _notice(tester).bottom, moreOrLessEquals(noticeFloorGap, epsilon: 0.5));
+    messenger.clearSnackBars();
+    await _settle(tester);
+  });
+
+  testWidgets('closed drawer: above the bar; the notice follows the drawer', (tester) async {
     usePhoneSurface(tester);
     await _pump(tester, open: false);
     final messenger = _showNotice(tester);
@@ -183,7 +209,7 @@ void main() {
       final notice = _notice(tester);
       expect(notice.left, moreOrLessEquals(16, epsilon: 0.5));
       expect(view.width - notice.right, moreOrLessEquals(16, epsilon: 0.5));
-      expect(view.height - bottomInset - notice.bottom, moreOrLessEquals(16, epsilon: 0.5));
+      expect(view.height - bottomInset - ModeBar.height - notice.bottom, moreOrLessEquals(16, epsilon: 0.5));
       return notice;
     }
 

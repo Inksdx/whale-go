@@ -67,6 +67,7 @@ import '../../usage/usage_stats.dart';
 import '../common/brief_notice.dart';
 import '../common/expandable_toolbar.dart';
 import '../common/fluid_bits.dart';
+import '../common/notice_floor.dart';
 import '../common/ui_trace.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
@@ -645,13 +646,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   void _composerToast(String message, {String? actionLabel, VoidCallback? onAction}) {
     void show() {
       if (!mounted) return;
-      showComposerToast(
-        context,
-        message,
-        composerHeight: _edges.veilHeight.value + ChatLayout.overlap,
-        actionLabel: actionLabel,
-        onAction: onAction,
-      );
+      showComposerToast(context, message, actionLabel: actionLabel, onAction: onAction);
     }
 
     WidgetsBinding.instance
@@ -1212,7 +1207,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
           unawaited(_voice.start());
         }
         if (merged.problem ?? request.note case final line?) {
-          showComposerToast(context, line, composerHeight: _edges.veilHeight.value + ChatLayout.overlap);
+          showComposerToast(context, line);
         }
       }
     } finally {
@@ -2314,7 +2309,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         ChatChrome.headerHeightOf(context, typing: typing) + (barNotice == null ? 0 : ConversationBar.noticeHeight);
 
     Widget backdrop(Widget child) {
-      final framed = widget.backdrop ? WallpaperBackdrop(child: child) : child;
+      final floored = NoticeFloor(child: child);
+      final framed = widget.backdrop ? WallpaperBackdrop(child: floored) : floored;
       return _toTop == null ? framed : PrimaryScrollController(controller: _toTop, child: framed);
     }
 

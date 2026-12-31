@@ -8,6 +8,7 @@ import 'package:dsh_app/ui/chat/chat_list.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/composer_toast.dart';
+import 'package:dsh_app/ui/common/notice_floor.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart' show SettingsTile;
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -67,7 +68,7 @@ void main() {
     expect(find.text('正在重新回答'), findsOneWidget);
     expect(find.text('返回原对话'), findsOneWidget);
     // Clear of the composer, which stays where it was.
-    expect(_gap(tester), moreOrLessEquals(composerToastGap + 8, epsilon: 1));
+    expect(_gap(tester), moreOrLessEquals(noticeFloorGap + 8, epsilon: 1));
     expect(tester.getRect(find.byType(Composer)), composer);
     expect(_toast(tester).left, moreOrLessEquals(16, epsilon: 0.5));
     expect(
@@ -117,7 +118,7 @@ void main() {
     expect(_container(tester).read(currentSessionProvider), 'fork-session');
     expect(find.text('正在编辑，发送后保留为新版本'), findsOneWidget);
     // The three lines grew the composer; the toast still clears it.
-    expect(_gap(tester), greaterThanOrEqualTo(composerToastGap - 0.5));
+    expect(_gap(tester), greaterThanOrEqualTo(noticeFloorGap - 0.5));
   });
 
   for (final brightness in Brightness.values) {
