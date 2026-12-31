@@ -19,6 +19,7 @@ import 'package:dsh_app/ui/onboarding/api_key_page.dart';
 import 'package:dsh_app/ui/onboarding/connect_page.dart';
 import 'package:dsh_app/ui/onboarding/onboarding_flow.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
+import 'package:dsh_app/ui/onboarding/setup_progress.dart' show installMetaLine;
 import 'package:dsh_app/ui/onboarding/welcome_page.dart';
 import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
@@ -268,6 +269,15 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  test('only the unpack shows a size: iOS counts files and steps in the others', () {
+    final l10n = lookupL10n(AppLocale.zhCN);
+    String? line(String step, int done, int total) =>
+        installMetaLine(l10n, RuntimeProgressEvent(step: step, done: done, total: total), null);
+    expect(line('verify', 3, 9), isNull);
+    expect(line('configure', 0, 1), isNull);
+    expect(line('extract', 1048576, 10485760), '1 / 10 MB');
+  });
 
   testWidgets('setup primes notifications once after progress starts', (tester) async {
     usePhoneSurface(tester);

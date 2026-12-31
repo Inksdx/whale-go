@@ -103,6 +103,7 @@ final setupRuntimeProvider = Provider<SetupRuntime>(
 class InstallEtaController extends Notifier<Duration?> {
   DateTime? _t0;
   double _f0 = 0;
+  String? _step;
 
   @override
   Duration? build() {
@@ -122,6 +123,11 @@ class InstallEtaController extends Notifier<Duration?> {
 
   void _track(RuntimeProgressEvent? progress) {
     if (progress == null) return;
+    // Each step counts from zero in its own unit (files, then bytes).
+    if (progress.step != _step) {
+      _step = progress.step;
+      _reset();
+    }
     final now = DateTime.now();
     final f = progress.fraction;
     if (_t0 == null) {
@@ -144,11 +150,13 @@ class InstallEtaController extends Notifier<Duration?> {
 
 final installEtaProvider = NotifierProvider<InstallEtaController, Duration?>(InstallEtaController.new);
 
-/// 「48 / 120 MB · 约 30 秒」: what is under the unpack's progress.
+/// 「48 / 120 MB · 约 30 秒」: what is under the unpack's progress. Only the unpacking counts
+/// bytes; iOS also reports checking files and setting up, which count files and steps.
 String? installMetaLine(L10n l10n, RuntimeProgressEvent? progress, Duration? eta) {
   if (progress == null) return null;
   String mb(int bytes) => (bytes / (1024 * 1024)).toStringAsFixed(0);
-  final size = progress.total > 0 ? '${mb(progress.done)} / ${mb(progress.total)} MB' : null;
+  final inBytes = progress.step == 'extract' && progress.total > 0;
+  final size = inBytes ? '${mb(progress.done)} / ${mb(progress.total)} MB' : null;
   final String? remaining;
   if (eta == null) {
     remaining = null;
