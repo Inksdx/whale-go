@@ -111,6 +111,26 @@ class _PetStageState extends ConsumerState<PetStage> {
   final _scrolling = ValueNotifier<bool>(false);
 
   @override
+  void initState() {
+    super.initState();
+    if (!widget.showPet) _reportNoPet();
+  }
+
+  @override
+  void didUpdateWidget(PetStage old) {
+    super.didUpdateWidget(old);
+    if (old.showPet && !widget.showPet) _reportNoPet();
+  }
+
+  /// A [PetLayer] taken out of the tree can't say that its pet is gone, and the new-chat
+  /// page's logo steps aside for as long as one is said to be drawn.
+  void _reportNoPet() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted || widget.showPet) return;
+    ref.read(petLayerShownProvider.notifier).set(false);
+    ref.read(petHeadroomProvider.notifier).set(0);
+  });
+
+  @override
   void dispose() {
     _registry.dispose();
     _scrolling.dispose();
