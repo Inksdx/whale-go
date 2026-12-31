@@ -63,7 +63,7 @@ void main() {
       expect(find.byType(MarketPluginSheet), findsNothing);
       expect(container.read(installedPluginsProvider).value, isEmpty);
       expect(find.widgetWithText(SnackBarAction, '撤销'), findsOneWidget);
-      final content = tester.widget<SnackBar>(find.byType(SnackBar)).content as Text;
+      final content = tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first);
       expect(snackBarOnTop(tester, content.data!), isTrue);
       if (undo) {
         await tester.tap(find.widgetWithText(SnackBarAction, '撤销'));
@@ -78,7 +78,7 @@ void main() {
         expect(find.widgetWithText(SnackBarAction, '撤销'), findsNothing);
         expect(container.read(installedPluginsProvider).value, outcome == 'failure' ? hasLength(1) : isEmpty);
         if (outcome == 'failure') {
-          final content = tester.widget<SnackBar>(find.byType(SnackBar)).content as Text;
+          final content = tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first);
           expect(content.data, startsWith('没能卸载'));
           expect(snackBarOnTop(tester, content.data!), isTrue);
         } else {
@@ -145,7 +145,7 @@ void main() {
         // The first lost its notice, so it went to the Host at once.
         expect(removed(), ['first']);
         expect(names(), isEmpty);
-        final text = (tester.widget<SnackBar>(find.byType(SnackBar)).content as Text).data!;
+        final text = (tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first)).data!;
         expect(text, '已卸载「second」');
         oldUndo(); // The first was sent: its old 撤销 does nothing.
         await tester.pump();
@@ -200,7 +200,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, '卸载'));
       await tester.pumpAndSettle();
-      final waitingText = (tester.widget<SnackBar>(find.byType(SnackBar)).content as Text).data!;
+      final waitingText = (tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first)).data!;
       expect(waitingText, contains('second'));
       if (outcome == 'throws') {
         reply.completeError(const DshRemoteException('DENIED', 'controlled failure'));
@@ -293,7 +293,7 @@ void main() {
       if (next == 'third') {
         final oldUndo = tester.widget<SnackBarAction>(find.byType(SnackBarAction)).onPressed;
         await request('third');
-        final text = (tester.widget<SnackBar>(find.byType(SnackBar)).content as Text).data!;
+        final text = (tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first)).data!;
         expect(text, '已卸载「third」');
         expect(snackBarOnTop(tester, text), isTrue);
         oldUndo(); // second was sent when third took the window.

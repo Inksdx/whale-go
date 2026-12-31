@@ -74,11 +74,12 @@ final incognitoResidueProvider = Provider<Future<bool> Function(DshClient client
 );
 
 /// The ghost key shows: a DSH conversation of this phone's engine, which can delete for good.
-/// Not on a remote host, a computer, or with an external agent.
+/// Not on a remote host, a computer, or with an external agent. Offered while the engine is still
+/// starting: [SessionsController.createIncognito] asks again before anything is made.
 final incognitoAvailableProvider = Provider<bool>((ref) {
   if (!ref.watch(activeHostProvider).isLocal || ref.watch(defaultHostProvider).isThisComputer) return false;
   if (ref.watch(activeAgentBackendProvider) != null) return false;
-  return ref.watch(sessionDeletionAvailableProvider).value == SessionDeletionSupport.supported;
+  return ref.watch(sessionDeletionAvailableProvider).value != SessionDeletionSupport.unsupported;
 });
 
 /// Conversations nothing may list, search, count or announce.

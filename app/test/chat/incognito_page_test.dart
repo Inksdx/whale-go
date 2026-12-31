@@ -59,6 +59,19 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('nothing cuts the ghost off on its way from the key', (tester) async {
+    await open(tester);
+    await tester.tap(find.byKey(_enter));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+    final box = find.ancestor(of: find.byType(IncognitoNotice), matching: find.byType(SingleChildScrollView)).first;
+    final ghost = find.descendant(of: find.byType(IncognitoNotice), matching: find.byType(GhostIcon));
+    expect(tester.getRect(box).overlaps(tester.getRect(ghost)), isFalse, reason: 'still outside the box');
+    expect(tester.widget<SingleChildScrollView>(box).clipBehavior, Clip.none);
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('left before anything is sent: the greeting is back and the text is gone', (tester) async {
     final harness = await open(tester);
     await tester.tap(find.byKey(_enter));

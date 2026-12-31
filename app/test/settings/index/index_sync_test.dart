@@ -255,6 +255,10 @@ void main() {
     await _check(tester, SettingsPageId.appearance, () => _app(tester, const AppearancePage(), _running()));
   });
 
+  testWidgets('更多外观', (tester) async {
+    await _check(tester, SettingsPageId.appearanceMore, () => _app(tester, const AppearanceMorePage(), _running()));
+  });
+
   testWidgets('宠物', (tester) async {
     await _check(
       tester,

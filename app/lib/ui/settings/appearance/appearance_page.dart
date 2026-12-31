@@ -1,6 +1,6 @@
 // 设置 › 外观: the chat's text size and folding, light / dark, the palette (six presets,
-// a custom hue, the wallpaper), the feature tile style, the launcher icon (and a
-// picture shortcut) and the launch screen (those two on Android only).
+// a custom hue, the wallpaper). 更多外观 has the feature tile style, the launcher icon (and a
+// picture shortcut), the launch screen, the wallpaper and theme packs.
 //
 // Every picker on the page shares one grid: previews start 16 from the card's
 // edges and sit 12 apart, labels 8 under them (TileStylePicker, AppIconPicker).
@@ -70,16 +70,15 @@ class AppearanceEntryTile extends ConsumerWidget {
   }
 }
 
-/// 设置 › 外观:对话字号、完成后收起过程、明暗、配色(预设 / 自定义 / 跟随壁纸)、功能图标、桌面图标。宠物在
-/// 设置首页自成一行。
+/// 设置 › 外观:对话字号、完成后收起过程、明暗、配色(预设 / 自定义 / 跟随壁纸),其余在
+/// [AppearanceMorePage]。宠物在设置首页自成一行。
 ///
 /// 选什么都即时生效:整个 App 的主题随之交叉淡变(`AppMotion.standard`),
 /// 这一页本身就是预览。
 class AppearancePage extends ConsumerWidget {
   const AppearancePage({super.key, this.showThemePacks});
 
-  /// Whether to show the declarative Theme Packs & Workshop section.
-  /// Defaults to true inside the real app shell ([ThemeRevealHost]).
+  /// Passed on to [AppearanceMorePage].
   final bool? showThemePacks;
 
   @override
@@ -87,9 +86,6 @@ class AppearancePage extends ConsumerWidget {
     final l10n = context.l10n;
     final appearance = ref.watch(appearanceProvider);
     final wallpaper = ref.watch(wallpaperAccentProvider).value;
-    // A picture as a launcher shortcut: Android and HarmonyOS, not iOS.
-    final pictureShortcut = ref.watch(operatingSystemProvider) != 'ios';
-    final includeThemePacks = showThemePacks ?? ThemeRevealHost.presentIn(context);
     final settings = ref.watch(settingsProvider);
     return AppPage.list(
       title: l10n.hubSettingsAppearance,
@@ -119,6 +115,41 @@ class AppearancePage extends ConsumerWidget {
             if (wallpaper != null) _WallpaperRow(wallpaper: wallpaper, on: appearance.source == AccentSource.wallpaper),
           ],
         ),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              icon: AppIcons.more,
+              tint: SettingsHues.appearance,
+              spot: SettingsIndex.entry(SettingsPageId.appearanceMore),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => AppearanceMorePage(showThemePacks: showThemePacks))),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// 设置 › 外观 › 更多外观: the looks people set once, if ever. Feature tiles, the launcher
+/// icon, the launch screen, the wallpaper, theme packs and the workshop.
+class AppearanceMorePage extends ConsumerWidget {
+  const AppearanceMorePage({super.key, this.showThemePacks});
+
+  /// Whether to show the declarative Theme Packs & Workshop section.
+  /// Defaults to true inside the real app shell ([ThemeRevealHost]).
+  final bool? showThemePacks;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    // A picture as a launcher shortcut: Android and HarmonyOS, not iOS.
+    final pictureShortcut = ref.watch(operatingSystemProvider) != 'ios';
+    final includeThemePacks = showThemePacks ?? ThemeRevealHost.presentIn(context);
+    return AppPage.list(
+      title: l10n.hubSettingsAppearanceMore,
+      children: [
         SettingsSection(
           title: l10n.pluginsFeatureIcons,
           children: [SpotAnchor(spot: Spots.tileStyle, child: const TileStylePicker())],

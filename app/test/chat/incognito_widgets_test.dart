@@ -57,7 +57,7 @@ void main() {
       await expectLater(find.byType(Scaffold), matchesGoldenFile('goldens/incognito_key_$suffix.png'));
 
       await tester.tap(find.byKey(_enter));
-      await pumpFrames(tester, 4);
+      await tester.pumpAndSettle();
       expect(find.byKey(_enter), findsNothing);
       expect(find.byTooltip('退出无痕对话'), findsOneWidget);
       expect(find.text('消息仍会发给模型服务商。'), findsOneWidget);
@@ -70,21 +70,66 @@ void main() {
     });
   }
 
-  // The nearest Opacity over [text]: the notice's own.
-  double shown(WidgetTester tester, String text) =>
-      tester.widget<Opacity>(find.ancestor(of: find.text(text), matching: find.byType(Opacity)).first).opacity;
+  // The nearest fade over [text]: the notice's own.
+  double shown(WidgetTester tester, String text) => tester
+      .widget<FadeTransition>(find.ancestor(of: find.text(text), matching: find.byType(FadeTransition)).first)
+      .opacity
+      .value;
+  Offset ghost(WidgetTester tester) =>
+      tester.getCenter(find.descendant(of: find.byType(IncognitoNotice), matching: find.byType(GhostIcon)));
 
-  testWidgets('entering fades the notice in, briefly', (tester) async {
+  testWidgets('the ghost leaps out of the key into the middle, the words after it', (tester) async {
     usePhoneView(tester);
     await tester.pumpWidget(testApp(_page(), overrides: _here));
     await pumpFrames(tester, 4);
+    final key = tester.getCenter(find.byKey(_enter));
     await tester.tap(find.byKey(_enter));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+    expect((ghost(tester) - key).distance, lessThan(40));
     expect(shown(tester, '消息仍会发给模型服务商。'), 0);
-    await tester.pump(const Duration(milliseconds: 80));
+    await tester.pump(const Duration(milliseconds: 230));
+    final midway = ghost(tester);
+    await tester.pump(const Duration(milliseconds: 160));
     expect(shown(tester, '消息仍会发给模型服务商。'), inExclusiveRange(0, 1));
-    await tester.pump(const Duration(milliseconds: 180));
+    await tester.pumpAndSettle();
+    final middle = tester.getCenter(find.byType(Scaffold)).dx;
+    expect(ghost(tester).dx, moreOrLessEquals(middle, epsilon: 1));
+    expect(midway.dx, inExclusiveRange(middle, key.dx));
     expect(shown(tester, '消息仍会发给模型服务商。'), 1);
+  });
+
+  testWidgets('left, the ghost goes back the way it came, into the key', (tester) async {
+    usePhoneView(tester);
+    await tester.pumpWidget(testApp(_page(), overrides: _here));
+    await pumpFrames(tester, 4);
+    final key = tester.getCenter(find.byKey(_enter));
+    await tester.tap(find.byKey(_enter));
+    await tester.pumpAndSettle();
+    final middle = ghost(tester);
+    await tester.tap(find.byKey(_leave));
+    await tester.pump();
+    // One ghost only: the key is empty until it is back.
+    expect(find.byType(GhostIcon), findsOneWidget);
+    expect((tester.getCenter(find.byType(GhostIcon)) - middle).distance, lessThan(2));
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 380));
+    expect(find.byType(GhostIcon), findsOneWidget);
+    expect(tester.getCenter(find.byType(GhostIcon)).dx, inExclusiveRange(middle.dx, key.dx));
+    await tester.pumpAndSettle();
+    expect((tester.getCenter(find.byType(GhostIcon)) - key).distance, lessThan(1));
+
+    // Tapped again on its way back: it turns round.
+    await tester.tap(find.byKey(_enter));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(_leave));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.byKey(_enter));
+    await tester.pumpAndSettle();
+    expect(find.byType(GhostIcon), findsOneWidget);
+    expect((ghost(tester) - middle).distance, lessThan(1));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('with motion reduced it is simply there', (tester) async {
@@ -100,6 +145,7 @@ void main() {
     );
     await pumpFrames(tester, 2);
     await tester.tap(find.byKey(_enter));
+    await tester.pump();
     await tester.pump();
     expect(shown(tester, '消息仍会发给模型服务商。'), 1);
   });

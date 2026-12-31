@@ -269,6 +269,19 @@ void main() {
       expect(_key('chat-usage'), findsNothing);
     });
 
+    testWidgets('where a list pulls over the page, ≡ opens it and the conversation stays', (tester) async {
+      usePhoneView(tester);
+      var opened = 0;
+      final harness = ChatHarness(session: 's1', states: {'s1': _chat(title: '修复登录重复提交')});
+      await tester.pumpWidget(testApp(ChatScreen(onOpenDrawer: () => opened++), overrides: harness.overrides));
+      await pumpFrames(tester);
+      expect(_key('chat-back'), findsNothing);
+      expect(tester.getRect(_key('chat-menu')).topLeft.dx, 12);
+      await _tap(tester, 'chat-menu');
+      expect(opened, 1);
+      expect(find.byType(ConversationBar), findsOneWidget);
+    });
+
     testWidgets('‹ goes to the new chat and stops nothing', (tester) async {
       final harness = await _screen(tester, running: true);
       await _tap(tester, 'chat-back');
@@ -560,13 +573,13 @@ void main() {
       expect(find.widgetWithText(TextField, '修复登录重复提交'), findsOneWidget);
     });
 
-    testWidgets('the card is solid: the conversation does not show through it', (tester) async {
+    testWidgets('the card is frosted: its blur holds in a fading, anchored layer', (tester) async {
       await _screen(tester);
       await _tap(tester, 'chat-more');
       final card = find.ancestor(of: _key('menu-pin'), matching: find.byType(GlassSurface)).first;
-      final finish = tester.widget<GlassSurface>(card).resolveFinish(tester.element(card));
-      expect(finish.fill.a, 1);
-      expect(finish.filter, isNull);
+      final glass = tester.widget<GlassSurface>(card);
+      expect(glass.layered, isTrue);
+      expect(glass.resolveFinish(tester.element(card)).filter, isNotNull);
     });
 
     testWidgets('置顶 closes the card', (tester) async {

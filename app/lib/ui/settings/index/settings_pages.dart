@@ -54,6 +54,7 @@ export 'spots.dart';
 Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.hub => const SettingsScreen(),
   SettingsPageId.appearance => const AppearancePage(),
+  SettingsPageId.appearanceMore => const AppearanceMorePage(),
   SettingsPageId.pets => const PetSettingsPage(),
   SettingsPageId.performance => const PerformancePage(),
   SettingsPageId.voice => const VoiceSettingsPage(),

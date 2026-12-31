@@ -2,6 +2,8 @@
 // what the new-chat screen says in the middle. The header and the page place them; what they do
 // is state/incognito_state.dart.
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -64,7 +66,9 @@ class _GhostPainter extends CustomPainter {
 
 /// The header's top-right key. A ghost on the new-chat screen of this phone's engine (tap: this
 /// chat becomes incognito); ✕ while incognito (tap: leave, which deletes it); nothing elsewhere.
-class IncognitoKey extends ConsumerWidget {
+///
+/// Left while the ghost stands in the middle, it goes back the way it came, into this key.
+class IncognitoKey extends ConsumerStatefulWidget {
   const IncognitoKey({super.key, this.style, this.grouped = true, this.padding = EdgeInsets.zero});
 
   /// The header's own glass ([DshThemeStyle.headerGlass]), as its other keys take it.
@@ -75,7 +79,53 @@ class IncognitoKey extends ConsumerWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<IncognitoKey> createState() => _IncognitoKeyState();
+}
+
+class _IncognitoKeyState extends ConsumerState<IncognitoKey> with SingleTickerProviderStateMixin {
+  /// 1 in the middle, 0 back in the key.
+  late final _return = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
+
+  /// Over the page: the key's own glass would cut the ghost off.
+  final _above = OverlayPortalController();
+  Offset _from = Offset.zero;
+  Offset _way = Offset.zero;
+
+  @override
+  void dispose() {
+    _return.dispose();
+    super.dispose();
+  }
+
+  /// Its glass is at the end of the box: the padding is before it.
+  Offset get _centre {
+    final key = context.findRenderObject()! as RenderBox;
+    return key.localToGlobal(key.size.centerRight(const Offset(-22, 0)));
+  }
+
+  void _activeChanged(bool active) {
+    if (active) return _landed();
+    final ghost = _standing?.currentContext?.findRenderObject();
+    if (ghost is! RenderBox || AppMotion.reduced(context) || ref.read(currentSessionProvider) != null) return;
+    final page = Overlay.of(context).context.findRenderObject()! as RenderBox;
+    _from = page.globalToLocal(ghost.localToGlobal(ghost.size.center(Offset.zero)));
+    _way = page.globalToLocal(_centre) - _from;
+    _above.show();
+    _return.reverse(from: 1).whenCompleteOrCancel(() {
+      if (mounted) _landed();
+    });
+  }
+
+  void _landed() {
+    if (!_above.isShowing) return;
+    _return.stop();
+    setState(_above.hide);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final IncognitoKey(:style, :grouped, :padding) = widget;
+    ref.listen(incognitoProvider.select((s) => s.active), (_, active) => _activeChanged(active));
     final active = ref.watch(incognitoProvider.select((s) => s.active));
     final offered = !active && ref.watch(currentSessionProvider) == null && ref.watch(incognitoAvailableProvider);
     if (!active && !offered) return const SizedBox.shrink();
@@ -93,15 +143,31 @@ class IncognitoKey extends ConsumerWidget {
           style: style,
           circle: true,
           grouped: grouped,
-          onTap: active ? incognito.leave : incognito.enter,
+          onTap: active
+              ? incognito.leave
+              : () {
+                  _leapFrom = _centre;
+                  incognito.enter();
+                },
           child: Tooltip(
             message: label,
             child: Center(
-              child: _Arrive(
-                duration: AppMotion.quick,
-                scale: 0.7,
+              child: OverlayPortal(
+                controller: _above,
+                overlayChildBuilder: (_) => Positioned.fromRect(
+                  rect: Rect.fromCircle(center: _from, radius: 20),
+                  child: IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: _return,
+                      builder: (_, ghost) => _fly(_return.value, _way, ghost!),
+                      child: GhostIcon(size: 40, color: colors.onSurface),
+                    ),
+                  ),
+                ),
                 child: active
-                    ? Icon(AppIcons.close, size: 22, color: colors.onSurface)
+                    ? _Arrive(child: Icon(AppIcons.close, size: 22, color: colors.onSurface))
+                    : _above.isShowing
+                    ? const SizedBox.square(dimension: 22)
                     : GhostIcon(color: colors.onSurface),
               ),
             ),
@@ -112,40 +178,106 @@ class IncognitoKey extends ConsumerWidget {
   }
 }
 
-/// Fades [child] in once while it rises and grows into place. What it replaces is simply gone:
-/// nothing waits, and nothing of the page left shows through.
+/// Where the ghost was tapped, until the notice it opens picks it up.
+Offset? _leapFrom;
+
+/// The ghost standing in the middle, for the key it goes back to.
+GlobalKey? _standing;
+
+/// The part of [_fly] in the air; the rest is the little hop after landing.
+const _touchdown = 0.68;
+
+/// [ghost] on its way from the key, [way] from its place in the middle ([t] 0), to there ([t] 1).
+Widget _fly(double t, Offset way, Widget ghost) {
+  final air = math.min(1.0, t / _touchdown);
+  final hop = math.max(0.0, (t - _touchdown) / (1 - _touchdown));
+  double arc(double t) => 4 * t * (1 - t);
+  // Flattened as it touches down, both times.
+  final squash = 0.16 * (1 - (hop / 0.3).clamp(0.0, 1.0)) * (t < _touchdown ? 0 : 1);
+  return Transform.translate(
+    offset: way * (1 - air) - Offset(0, 36 * arc(air) + 14 * arc(hop)),
+    child: Transform.scale(
+      alignment: Alignment(0, air),
+      scaleX: (0.55 + 0.45 * air) * (1 + squash),
+      scaleY: (0.55 + 0.45 * air) * (1 - squash),
+      child: ghost,
+    ),
+  );
+}
+
+/// Fades [child] in once while it grows into place. What it replaces is simply gone: nothing
+/// waits, and nothing of the page left shows through.
 class _Arrive extends StatelessWidget {
-  const _Arrive({required this.duration, this.scale = 1, this.rise = 0, required this.child});
+  const _Arrive({required this.child});
 
-  final Duration duration;
-
-  /// The size it starts from.
-  final double scale;
-
-  /// How far below its place it starts.
-  final double rise;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
     tween: Tween(begin: AppMotion.reduced(context) ? 1 : 0, end: 1),
-    duration: duration,
+    duration: AppMotion.quick,
     curve: Curves.easeOutCubic,
     builder: (context, t, child) => Opacity(
       opacity: t,
       alwaysIncludeSemantics: true,
-      child: Transform.translate(
-        offset: Offset(0, rise * (1 - t)),
-        child: Transform.scale(scale: scale + (1 - scale) * t, child: child),
-      ),
+      child: Transform.scale(scale: 0.7 + 0.3 * t, child: child),
     ),
     child: child,
   );
 }
 
 /// The middle of the new-chat screen while it is incognito, in place of the logo and greeting.
-class IncognitoNotice extends StatelessWidget {
+/// The ghost leaps out of the key that was tapped and lands here; the words come in as it does.
+class IncognitoNotice extends StatefulWidget {
   const IncognitoNotice({super.key});
+
+  @override
+  State<IncognitoNotice> createState() => _IncognitoNoticeState();
+}
+
+class _IncognitoNoticeState extends State<IncognitoNotice> with SingleTickerProviderStateMixin {
+  static const _duration = Duration(milliseconds: 720);
+
+  late final _leap = AnimationController(vsync: this, duration: _duration);
+  late final _words = CurvedAnimation(parent: _leap, curve: const Interval(0.45, 0.85, curve: Curves.easeOutCubic));
+  final _ghost = GlobalKey();
+
+  /// From the ghost's place here to the key; null: it was not tapped just now.
+  Offset? _way;
+
+  @override
+  void initState() {
+    super.initState();
+    _standing = _ghost;
+    final from = _leapFrom;
+    _leapFrom = null;
+    // Where it lands is known once this frame is laid out; nothing shows until then.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (AppMotion.reduced(context)) {
+        _leap.value = 1;
+        return;
+      }
+      final ghost = _ghost.currentContext!.findRenderObject()! as RenderBox;
+      setState(() => _way = from == null ? null : from - ghost.localToGlobal(ghost.size.center(Offset.zero)));
+      _leap.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    if (_standing == _ghost) _standing = null;
+    _words.dispose();
+    _leap.dispose();
+    super.dispose();
+  }
+
+  Widget _flying(BuildContext context, Widget? ghost) {
+    final t = _leap.value;
+    final way = _way;
+    if (way == null) return Opacity(opacity: _words.value, alwaysIncludeSemantics: true, child: ghost);
+    return Opacity(opacity: math.min(1, t / 0.08), alwaysIncludeSemantics: true, child: _fly(t, way, ghost!));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -157,33 +289,45 @@ class IncognitoNotice extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 36),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 360),
-        child: _Arrive(
-          duration: AppMotion.standard,
-          rise: 12,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              GhostIcon(size: 40, color: theme.colorScheme.onSurface),
-              const SizedBox(height: 14),
-              Text(
-                l10n.chatIncognito,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onSurface),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedBuilder(
+              animation: _leap,
+              builder: _flying,
+              child: GhostIcon(key: _ghost, size: 40, color: theme.colorScheme.onSurface),
+            ),
+            FadeTransition(
+              opacity: _words,
+              alwaysIncludeSemantics: true,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 14),
+                  Text(
+                    l10n.chatIncognito,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onSurface),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.chatIncognitoBody,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l10n.chatIncognitoProvider,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: dsh.textTertiary, height: 1.5),
+                  ),
+                ],
               ),
-              const SizedBox(height: 10),
-              Text(
-                l10n.chatIncognitoBody,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.5),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.chatIncognitoProvider,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(color: dsh.textTertiary, height: 1.5),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

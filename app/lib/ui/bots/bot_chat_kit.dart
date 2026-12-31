@@ -21,7 +21,7 @@ import '../chat/widgets/message_selection.dart';
 import '../chat/widgets/notice_row.dart';
 import '../chat/widgets/user_bubble.dart';
 import '../common/capsule_chip.dart';
-import '../common/notice_floor.dart';
+import '../common/notice_line.dart';
 import '../common/side_insets.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
@@ -260,7 +260,7 @@ class BotChatFrame extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dshSystemOverlay(Theme.of(context).brightness),
       child: backdrop(
-        NoticeFloor(
+        NoticeLine(
           child: Scaffold(
             key: scaffoldKey,
             backgroundColor: Colors.transparent,
@@ -278,20 +278,18 @@ class BotChatFrame extends StatelessWidget {
                       ],
                     ),
                   ),
-                  NoticeFoot(
-                    child: SafeArea(
-                      top: false,
-                      minimum: const EdgeInsets.only(bottom: 8),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: bottom,
-                            ),
+                  SafeArea(
+                    top: false,
+                    minimum: const EdgeInsets.only(bottom: 8),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: bottom,
                           ),
                         ),
                       ),

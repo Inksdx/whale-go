@@ -17552,6 +17552,9 @@ class L10nRu extends L10n {
   String get hubSettingsAppearance => 'Оформление';
 
   @override
+  String get hubSettingsAppearanceMore => 'Ещё об оформлении';
+
+  @override
   String get hubSettingsChatTextSize => 'Размер текста чата';
 
   @override

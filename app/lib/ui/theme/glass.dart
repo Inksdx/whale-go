@@ -74,6 +74,7 @@ class GlassSurface extends StatelessWidget {
     this.padding,
     this.blur,
     this.grouped = false,
+    this.layered = false,
     this.settled,
     this.style,
     this.onTap,
@@ -101,6 +102,10 @@ class GlassSurface extends StatelessWidget {
 
   /// 与同一 `BackdropGroup` 下的其他玻璃共享一次背景采样。
   final bool grouped;
+
+  /// 在会淡入淡出、或跟着别的控件走的图层里(锚点弹窗)。`bounded` 模糊在这种图层里会
+  /// 错位,露出一条没模糊的字,所以改用不限范围的模糊。
+  final bool layered;
 
   /// 会动的玻璃(升起、被拖动的弹层)。0 = 在动:不采样背景,用不透明填充。
   /// 停稳后走向 1:模糊立刻开,藏在近乎不透明的填充后面,填充渐变回玻璃,所以
@@ -155,7 +160,7 @@ class GlassSurface extends StatelessWidget {
       style: s,
       direction: textDirection,
       fill: fill,
-      filter: useBlur ? _filterFor(s.blurs ? s.blurSigma : 14, s.saturation) : null,
+      filter: useBlur ? _filterFor(s.blurs ? s.blurSigma : 14, s.saturation, bounded: !layered) : null,
     );
   }
 
@@ -229,19 +234,19 @@ class GlassSurface extends StatelessWidget {
 
   static bool get _useDesktopSkiaFilter => isDesktop && !ui.ImageFilter.isShaderFilterSupported;
 
-  static final _filters = <(double, double, bool), ImageFilterConfig>{};
+  static final _filters = <(double, double, bool, bool), ImageFilterConfig>{};
 
-  static ImageFilterConfig _filterFor(double sigma, double saturation) {
+  static ImageFilterConfig _filterFor(double sigma, double saturation, {required bool bounded}) {
     final desktopSkia = _useDesktopSkiaFilter;
     final effectiveSigma = desktopSkia ? math.min(sigma, desktopSkiaMaxBlurSigma) : sigma;
     final effectiveSaturation = desktopSkia ? 1.0 : saturation;
-    final key = (effectiveSigma, effectiveSaturation, desktopSkia);
+    final key = (effectiveSigma, effectiveSaturation, desktopSkia, bounded);
     final cached = _filters[key];
     if (cached != null) return cached;
     if (_filters.length >= 32) _filters.clear();
     // On desktop Skia, bounded per-pill blurs prevent BackdropGroup pass sharing
     // and the saturation ColorFilter adds a second offscreen FBO pass per surface.
-    final blur = desktopSkia
+    final blur = desktopSkia || !bounded
         ? ImageFilterConfig(
             ui.ImageFilter.blur(sigmaX: effectiveSigma, sigmaY: effectiveSigma, tileMode: ui.TileMode.clamp),
           )

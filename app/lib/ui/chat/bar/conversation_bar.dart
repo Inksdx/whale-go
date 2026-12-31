@@ -49,13 +49,14 @@ class ConversationBar extends StatelessWidget {
 
   final String title;
 
-  /// To the new chat; what runs keeps running.
+  /// To the new chat; what runs keeps running. Only where no list pulls over the page: a phone
+  /// has ≡ in its place.
   final VoidCallback onBack;
 
   /// The page this chat was opened over: its 「‹ 名字」 replaces ‹.
   final HeaderBack? back;
 
-  /// A wide window's ≡ (a phone opens the list by swiping).
+  /// ≡: the list of conversations.
   final VoidCallback? onOpenDrawer;
 
   /// A wide window's model chip (a phone picks the model at the composer).
@@ -116,7 +117,16 @@ class ConversationBar extends StatelessWidget {
         ),
       ),
     );
-    final leave = round(const ValueKey('chat-back'), AppIcons.pagePrevious, l10n.commonBack, onBack);
+    Widget openList() =>
+        round(const ValueKey('chat-menu'), AppIcons.menu, chrome?.menuTooltip ?? l10n.chatChats, onOpenDrawer!);
+    // A phone's list pulls over the page, and a new chat is started from it.
+    final pullsOver =
+        !isDesktop &&
+        onOpenDrawer != null &&
+        (chrome == null || (chrome.showsMenuKey && chrome.layout.menuAction == MenuAction.overlay));
+    final leave = pullsOver
+        ? openList()
+        : round(const ValueKey('chat-back'), AppIcons.pagePrevious, l10n.commonBack, onBack);
     final titleStyle = theme.textTheme.titleMedium?.copyWith(fontSize: 17, fontWeight: FontWeight.w600);
     // An external agent's bar takes nothing from the DSH conversation behind it.
     final dsh = backend == 'dsh';
@@ -171,12 +181,7 @@ class ConversationBar extends StatelessWidget {
                   child: Row(
                     children: [
                       if (menu) ...[
-                        round(
-                          const ValueKey('chat-menu'),
-                          AppIcons.menu,
-                          chrome?.menuTooltip ?? l10n.chatChats,
-                          onOpenDrawer!,
-                        ),
+                        openList(),
                         const SizedBox(width: 8),
                       ],
                       // A subagent's conversation goes back to the one that sent it out.

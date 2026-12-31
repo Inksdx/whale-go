@@ -16180,6 +16180,9 @@ class L10nKo extends L10n {
   String get hubSettingsAppearance => '외관';
 
   @override
+  String get hubSettingsAppearanceMore => '외관 더보기';
+
+  @override
   String get hubSettingsChatTextSize => '채팅 글자 크기';
 
   @override

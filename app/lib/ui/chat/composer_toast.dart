@@ -1,5 +1,4 @@
-// A confirmation for something just put into the composer, floating clear of
-// it instead of covering it.
+// A confirmation for something just put into the composer.
 
 import 'package:flutter/material.dart';
 
@@ -14,8 +13,8 @@ const composerToastActionDuration = Duration(seconds: 4);
 typedef ComposerToast = void Function(String message, {String? actionLabel, VoidCallback? onAction});
 
 /// Shows [message] briefly ([briefNoticeDuration]) in place of whatever is up.
-/// The page's NoticeFloor stands it above the composer, so the text that was
-/// just inserted stays in view.
+/// The page's NoticeLine stands it under the top bar, so the text that was just
+/// inserted stays in view.
 ///
 /// With an action ([actionLabel] / [onAction], 「返回原对话」) it stays
 /// [composerToastActionDuration], then goes like any other.

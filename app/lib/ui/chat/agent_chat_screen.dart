@@ -43,7 +43,7 @@ import '../agents/header_agents.dart' show HeaderBack;
 import '../common/brief_notice.dart';
 import '../common/expandable_toolbar.dart';
 import '../common/fluid_bits.dart';
-import '../common/notice_floor.dart';
+import '../common/notice_line.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
 import '../hive/second_look_sheet.dart';
@@ -1416,7 +1416,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     final droppable = DesktopDropOverlay(
       enabled: connected,
       onDrop: (paths) => unawaited(_dropFiles(paths)),
-      child: NoticeFloor(child: scaffold),
+      child: NoticeLine(child: scaffold),
     );
 
     // 「分享」 in here shares this conversation, not the DSH chat behind it.

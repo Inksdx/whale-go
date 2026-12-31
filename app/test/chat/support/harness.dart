@@ -16,6 +16,7 @@ import 'package:dsh_app/state/models_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/state/usage_state.dart';
+import 'package:dsh_app/ui/common/notice_line.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_client/dsh_client.dart';
@@ -59,7 +60,7 @@ Widget testApp(Widget home, {Brightness brightness = Brightness.light, List<Over
       supportedLocales: const [Locale('zh', 'CN'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // As the app's root does (lib/app.dart).
-      builder: (context, child) => MirroredSideInsets(child: child!),
+      builder: (context, child) => NoticeMessenger(child: MirroredSideInsets(child: child!)),
       home: home,
     ),
   );

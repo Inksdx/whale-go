@@ -55,6 +55,7 @@
   "hubSettingsPhoneControlHint": "See your screen and tap for you",
   "hubSettingsPreferences": "Personal preferences",
   "hubSettingsAppearance": "Appearance",
+  "hubSettingsAppearanceMore": "More appearance",
   "hubSettingsChatTextSize": "Chat text size",
   "hubSettingsCollapseSteps": "Collapse steps when done",
   "hubSettingsCollapseStepsHint": "Fold thinking and tool calls into one line",

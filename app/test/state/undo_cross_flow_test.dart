@@ -187,7 +187,7 @@ void main() {
     expect(pluginRoute.isCurrent, isFalse);
     expect(pending.canUndo, isTrue);
     expect(host.argsOf('pluginManager/removeBundle'), isEmpty);
-    final before = tester.widget<SnackBar>(find.byType(SnackBar)).content as Text;
+    final before = tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first);
     expect(before.data, contains('Cross B'));
     expect(snackBarOnTop(tester, before.data!), isTrue);
     host.archiveReply.complete();
@@ -195,7 +195,7 @@ void main() {
     expect(pending.canUndo, isTrue, reason: 'B is still in its pre-dispatch window');
     expect(host.argsOf('pluginManager/removeBundle'), isEmpty);
     expect(find.widgetWithText(SnackBarAction, '撤销'), findsOneWidget);
-    final after = tester.widget<SnackBar>(find.byType(SnackBar)).content as Text;
+    final after = tester.widget<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).first);
     expect(after.data, contains('Cross B'));
     expect(snackBarOnTop(tester, after.data!), isTrue);
     await tester.tap(find.widgetWithText(SnackBarAction, '撤销'));

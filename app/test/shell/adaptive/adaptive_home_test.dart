@@ -194,7 +194,7 @@ void main() {
       await _pumpHome(tester, size: _medium);
       expect(find.byKey(const ValueKey('rail-menu')), findsNothing);
       expect(find.byType(SessionDetailPage), findsNothing);
-      expect(_back(tester).left, _near(12));
+      expect(_key(tester, 'chat-menu').left, _near(12));
     });
 
     testWidgets('half the window, title and tabs on the sheet\'s 20', (tester) async {

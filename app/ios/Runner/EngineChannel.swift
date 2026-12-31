@@ -299,6 +299,8 @@ private final class EngineLifecycle: NSObject, URLSessionTaskDelegate {
   private var voiceCall = false
   var continued: Bool { continuedProcessing || pictureInPicture || backgroundAudio || backgroundLocation || voiceCall }
   private var retryDelay = 1.0
+  /// Retrying has not helped for a good fifteen seconds; until then it mostly mends itself.
+  var stuck: Bool { failure != nil && retryDelay >= 30 }
   private var retry: DispatchWorkItem?
   private var task: URLSessionTask?
   private var refusals = 0
@@ -560,7 +562,7 @@ final class EngineChannel: NSObject, FlutterStreamHandler {
   private var current = false
   private var setupError: String?
   private var lastError: String?
-  private var lastLifecycleError: String?
+  private var saidStuck = false
   private var failureLines: [String] = []
   private var pending: String?
   private var requestedStop = false
@@ -983,8 +985,9 @@ final class EngineChannel: NSObject, FlutterStreamHandler {
 
   private func lifecycleChanged() {
     let error = lifecycle.failure
-    if error != nil, error != lastLifecycleError { emit(["type": "notice", "text": EngineChannel.notice]) }
-    lastLifecycleError = error
+    let stuck = lifecycle.stuck
+    if stuck, !saidStuck { emit(["type": "notice", "text": EngineChannel.notice]) }
+    saidStuck = stuck
     emitStatus()
     if error == nil, let acknowledged = lifecycle.status()["acknowledgedRevision"] as? Int {
       DispatchQueue.main.async { [self] in

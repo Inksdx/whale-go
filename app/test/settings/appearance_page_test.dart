@@ -207,6 +207,10 @@ void main() {
     final modes = [
       for (final m in ['浅色', '深色', '跟随系统']) tester.getRect(find.byKey(ValueKey('theme-mode-$m'))),
     ];
+    final modeLabel = tester.getRect(find.text('浅色'));
+    // The tile styles are one page further, on the same grid.
+    await tester.tap(find.text('更多外观'));
+    await tester.pumpAndSettle();
     final styles = [for (final s in TileStyle.values) tester.getRect(find.byKey(ValueKey('tile-style-${s.name}')))];
     expect(modes.first.left - modeCard.left, moreOrLessEquals(PickerGrid.inset, epsilon: 0.6));
     expect(modeCard.right - modes.last.right, moreOrLessEquals(PickerGrid.inset, epsilon: 0.6));
@@ -221,7 +225,6 @@ void main() {
       if (i > 0) expect(modes[i].left - modes[i - 1].right, moreOrLessEquals(PickerGrid.gap, epsilon: 0.6));
     }
     // The name sits as far under its preview as the tile styles' do.
-    final modeLabel = tester.getRect(find.text('浅色'));
     final styleLabel = tester.getRect(find.text(TileStyle.values.first.label));
     expect(modeLabel.top - modes.first.bottom, moreOrLessEquals(styleLabel.top - styles.first.bottom, epsilon: 0.6));
     expect(

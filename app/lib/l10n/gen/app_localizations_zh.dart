@@ -16118,6 +16118,9 @@ class L10nZh extends L10n {
   String get hubSettingsAppearance => '外观';
 
   @override
+  String get hubSettingsAppearanceMore => '更多外观';
+
+  @override
   String get hubSettingsChatTextSize => '对话字号';
 
   @override

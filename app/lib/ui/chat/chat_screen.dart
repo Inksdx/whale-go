@@ -67,7 +67,7 @@ import '../../usage/usage_stats.dart';
 import '../common/brief_notice.dart';
 import '../common/expandable_toolbar.dart';
 import '../common/fluid_bits.dart';
-import '../common/notice_floor.dart';
+import '../common/notice_line.dart';
 import '../common/ui_trace.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
@@ -2309,7 +2309,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         ChatChrome.headerHeightOf(context, typing: typing) + (barNotice == null ? 0 : ConversationBar.noticeHeight);
 
     Widget backdrop(Widget child) {
-      final floored = NoticeFloor(child: child);
+      final floored = NoticeLine(child: child);
       final framed = widget.backdrop ? WallpaperBackdrop(child: floored) : floored;
       return _toTop == null ? framed : PrimaryScrollController(controller: _toTop, child: framed);
     }
@@ -2339,6 +2339,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         child: Align(
                           alignment: const Alignment(0, -0.25),
                           child: SingleChildScrollView(
+                            // The ghost leaps in from the header, outside this box.
+                            clipBehavior: incognito ? Clip.none : Clip.hardEdge,
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [

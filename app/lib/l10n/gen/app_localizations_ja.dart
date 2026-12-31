@@ -16152,6 +16152,9 @@ class L10nJa extends L10n {
   String get hubSettingsAppearance => '外観';
 
   @override
+  String get hubSettingsAppearanceMore => 'その他の外観';
+
+  @override
   String get hubSettingsChatTextSize => 'チャットの文字サイズ';
 
   @override

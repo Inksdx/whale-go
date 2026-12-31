@@ -84,7 +84,7 @@ import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/discard_guard.dart';
 import '../common/fade_in.dart';
-import '../common/notice_floor.dart';
+import '../common/notice_line.dart';
 import '../common/sheet_title_bar.dart';
 import '../common/status_dot.dart';
 import '../modes/mode_frame.dart';
@@ -5229,8 +5229,8 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
           ),
       ],
     );
-    return NoticeFloor(
-      ground: (media) => max(media.viewInsets.bottom, media.padding.bottom) + companionEdge - media.viewPadding.bottom,
+    return NoticeLine(
+      resizes: false,
       child: Scaffold(backgroundColor: roomSurfaces.backdropBottom, resizeToAvoidBottomInset: false, body: room),
     );
   }

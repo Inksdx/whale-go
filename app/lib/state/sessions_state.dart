@@ -734,6 +734,8 @@ class SessionsController extends AsyncNotifier<List<SessionSummary>> {
   Future<String> createIncognito({String? agentPreset, PresetFallback? onPresetFallback}) async {
     final conn = ref.read(activeConnectionProvider).value;
     if (conn == null || !conn.hasDsh) throw StateError('not connected');
+    // Its key shows before the engine has said whether it can delete a conversation for good.
+    if (!ref.read(incognitoAvailableProvider)) throw StateError('incognito unavailable');
     return _createFor(conn, () => true, true, agentPreset, onPresetFallback, incognito: true);
   }
 

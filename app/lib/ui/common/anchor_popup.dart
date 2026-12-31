@@ -73,8 +73,7 @@ class _AnchorPopupRoute<T> extends PopupRoute<T> {
           child: GlassSurface(
             tier: GlassTier.sheet,
             borderRadius: AppShape.radiusLg,
-            // Solid: it is small and stands on the conversation, whose words would show through it.
-            blur: false,
+            layered: true,
             child: Material(
               type: MaterialType.transparency,
               child: SingleChildScrollView(child: Builder(builder: builder)),

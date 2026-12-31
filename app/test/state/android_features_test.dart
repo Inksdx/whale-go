@@ -470,7 +470,7 @@ void main() {
 
   group('主题', () {
     testWidgets('on Android: launcher icon, picture shortcut, launch screen', (tester) async {
-      await _pump(tester, const AppearancePage(), android: true);
+      await _pump(tester, const AppearanceMorePage(), android: true);
       expect(find.byType(AppIconPicker), findsOneWidget);
       expect(find.byType(IconShortcutTile), findsOneWidget);
       expect(find.byType(LaunchScreenSection), findsOneWidget);
@@ -479,13 +479,12 @@ void main() {
     testWidgets('on HarmonyOS: the launcher icon, picture shortcut and launch screen, the rest of the page stays', (
       tester,
     ) async {
-      await _pump(tester, const AppearancePage(), android: false);
+      await _pump(tester, const AppearanceMorePage(), android: false);
       expect(find.byType(AppIconPicker), findsOneWidget);
       expect(find.text(_zh.pluginsAppIcon), findsOneWidget);
       expect(find.byType(IconShortcutTile), findsOneWidget);
       expect(find.byType(LaunchScreenSection), findsOneWidget);
       expect(find.text(_zh.launchScreenTitle), findsOneWidget);
-      expect(find.byType(ThemeModePicker), findsOneWidget);
       expect(find.byType(WallpaperSection), findsOneWidget);
     });
   });
@@ -497,7 +496,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         goldenApp(
-          home: const AppearancePage(),
+          home: const AppearanceMorePage(),
           brightness: Brightness.light,
           overrides: _on(android: false, os: 'ios'),
         ),

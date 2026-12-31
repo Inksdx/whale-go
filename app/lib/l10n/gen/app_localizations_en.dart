@@ -16850,6 +16850,9 @@ class L10nEn extends L10n {
   String get hubSettingsAppearance => 'Appearance';
 
   @override
+  String get hubSettingsAppearanceMore => 'More appearance';
+
+  @override
   String get hubSettingsChatTextSize => 'Chat text size';
 
   @override

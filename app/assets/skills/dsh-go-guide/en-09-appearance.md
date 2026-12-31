@@ -9,6 +9,9 @@ Adjust light and dark, colors, icons, the launch screen, wallpaper, theme packs 
 
 - **Light and dark**: **Light**, **Dark** or **System** (default).
 - **Colors**: Mist, Teal, Dusk, Aqua, Amber, Slate, or **Custom** to drag the hue bar or pick a suggested color. On Android 12 and later, **Use wallpaper colors** follows your wallpaper.
+
+The rest is under **More appearance**, at the bottom of the page:
+
 - **Feature icons**: tile style in All features and elsewhere: Duotone, Geometric or Glass.
 - **App icon**: Frost white, Nightfall, Mist blue or Ink. When done, you'll see **Icon selected. Return to your home screen to see the change.** On Android and HarmonyOS (not iOS), **Picture shortcut** adds a separate home-screen shortcut with your own photo: pick a picture, drag or pinch to fit, name it, tap **Add to home screen** and confirm.
 - **Launch screen**: **Default** or **Custom**. The default plays nothing and opens straight to the home screen once it is ready (the whale animation plays only in **Preview**). Custom supports pictures, animations (up to 8 MB) or videos (up to 30 MB); plays once on cold start and skips on tap. Set **Fit** (**Reposition** when set to **Fill**) and **Background**, tap **Preview**, and toggle **Play sound** for videos with audio (quiet when muted or on vibrate).
@@ -16,7 +19,7 @@ Adjust light and dark, colors, icons, the launch screen, wallpaper, theme packs 
 
 ## Theme packs and Theme Studio
 
-At the bottom of Theme settings under "Theme Packs & Workshop", switch between built-in presets, import or export `.zip` theme packs, or open Theme Studio to build your own:
+Under "Theme Packs & Workshop" at the bottom of **More appearance**, switch between built-in presets, import or export `.zip` theme packs, or open Theme Studio to build your own:
 
 - Customize backdrop gradients and patterns, elevated surfaces, gradient user bubbles, glass assistant cards, fade dividers and max bubble width, with undo, templates, randomizer and harmonize tools.
 - Open **Workshop** to browse, **Preview theme** (supports **Try across the app**, automatically restoring without saving settings or temporary files when you close or tap **Exit preview**, or tap **Install now**) and install community theme packs, or upload your own; see [Pets and Workshop](06-pets.md#workshop).

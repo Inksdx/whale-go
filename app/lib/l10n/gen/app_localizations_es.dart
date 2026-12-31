@@ -17053,6 +17053,9 @@ class L10nEs extends L10n {
   String get hubSettingsAppearance => 'Apariencia';
 
   @override
+  String get hubSettingsAppearanceMore => 'Más apariencia';
+
+  @override
   String get hubSettingsChatTextSize => 'Tamaño de texto del chat';
 
   @override

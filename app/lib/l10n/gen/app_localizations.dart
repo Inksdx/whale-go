@@ -29561,6 +29561,12 @@ abstract class L10n {
   /// **'外观'**
   String get hubSettingsAppearance;
 
+  /// No description provided for @hubSettingsAppearanceMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'更多外观'**
+  String get hubSettingsAppearanceMore;
+
   /// No description provided for @hubSettingsChatTextSize.
   ///
   /// In zh, this message translates to:

@@ -14,7 +14,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../desktop/platform.dart';
 import '../../state/settings_state.dart';
-import '../common/notice_floor.dart';
 import '../common/progressive_blur.dart';
 import '../common/ui_trace.dart';
 import '../pets/pet_perch.dart';
@@ -114,10 +113,7 @@ class ChatChrome extends StatelessWidget {
     return CustomMultiChildLayout(
       delegate: ChatLayout(edges.veilHeight, desktop: isDesktop && !aside),
       children: [
-        LayoutId(
-          id: _Slot.body,
-          child: RepaintBoundary(child: body),
-        ),
+        LayoutId(id: _Slot.body, child: RepaintBoundary(child: body)),
         LayoutId(id: _Slot.pluginOverlay, child: pluginOverlay),
         // Progressive blur aligned 1:1 with the bottom veil's dynamic feather
         // band (+6dp tucked behind the solid composer veil), positioned
@@ -185,22 +181,20 @@ class ChatChrome extends StatelessWidget {
         ),
         LayoutId(
           id: _Slot.composer,
-          child: NoticeFoot(
-            child: SafeArea(
-              top: false,
-              minimum: const EdgeInsets.only(bottom: 8),
-              child: Padding(
-                // A little air above the (transparent) gesture bar;
-                // 12 at the sides like the header's keys above.
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: composer,
-                    ),
+          child: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.only(bottom: 8),
+            child: Padding(
+              // A little air above the (transparent) gesture bar;
+              // 12 at the sides like the header's keys above.
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: composer,
                   ),
                 ),
               ),

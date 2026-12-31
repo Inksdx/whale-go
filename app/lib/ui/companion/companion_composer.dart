@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
-import '../common/notice_floor.dart';
 import '../common/pressable.dart';
 import '../common/smooth_size.dart';
 import '../theme/app_icons.dart';
@@ -53,9 +52,8 @@ class CompanionComposer extends StatelessWidget {
 
   /// Text or focus changes rebuild the composer, not her room.
   @override
-  Widget build(BuildContext context) => NoticeFoot(
-    child: ListenableBuilder(listenable: Listenable.merge([input, focus]), builder: (context, _) => _field(context)),
-  );
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Listenable.merge([input, focus]), builder: (context, _) => _field(context));
 
   Widget _field(BuildContext context) {
     final l10n = context.l10n;

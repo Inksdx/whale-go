@@ -1,5 +1,5 @@
-// The keys of her room's bars. Over her stage those of one side share a piece of glass; on the
-// page of her log they stand bare.
+// The keys of her room's bars. Over her stage they are rounds of glass; on the page of her log
+// they stand bare.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,6 +89,7 @@ class CompanionChanging extends StatelessWidget {
   }
 }
 
+/// The keys on one side of a bar, each on a round of glass of its own, as the other pages' are.
 class CompanionKeys extends StatelessWidget {
   const CompanionKeys({super.key, required this.children, this.grouped = false});
 
@@ -96,14 +97,22 @@ class CompanionKeys extends StatelessWidget {
   final bool grouped;
 
   @override
-  Widget build(BuildContext context) => GlassSurface(
-    tier: GlassTier.chrome,
-    grouped: grouped,
-    stadium: true,
-    child: Padding(
-      padding: const EdgeInsets.all(2),
-      child: Row(mainAxisSize: MainAxisSize.min, children: children),
-    ),
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 8,
+    children: [
+      for (final key in children)
+        // The glass under the key, not around it: it would cut a badge off.
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: GlassSurface(tier: GlassTier.chrome, circle: true, grouped: grouped),
+            ),
+            Padding(padding: const EdgeInsets.all(2), child: key),
+          ],
+        ),
+    ],
   );
 }
 
@@ -153,7 +162,7 @@ class CompanionKey extends StatelessWidget {
                 icon,
                 key: ValueKey((icon, active)),
                 size: 22,
-                color: active ? scheme.primary : scheme.onSurface.withValues(alpha: 0.86),
+                color: active ? scheme.primary : scheme.onSurface,
               ),
             ),
             if (badge != null) Positioned(left: width / 2 + 10, top: 4, child: badge!),

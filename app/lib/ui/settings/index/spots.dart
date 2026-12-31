@@ -88,6 +88,7 @@ enum SettingsPageId {
   media,
   plugins,
   appearance,
+  appearanceMore,
   pets,
   interface,
   notifications,
@@ -545,6 +546,12 @@ final _pages = <SettingsPageMeta>[
     links: const ['appearance'],
   ),
   SettingsPageMeta(
+    SettingsPageId.appearanceMore,
+    title: (l) => l.hubSettingsAppearanceMore,
+    parent: SettingsPageId.appearance,
+    keywords: (l) => l.searchKwTheme,
+  ),
+  SettingsPageMeta(
     SettingsPageId.pets,
     title: (l) => l.botsPets,
     group: _companion,
@@ -902,32 +909,32 @@ abstract final class Spots {
   );
   static final tileStyle = SettingSpot(
     'tile-style',
-    page: SettingsPageId.appearance,
+    page: SettingsPageId.appearanceMore,
     title: (l) => l.pluginsFeatureIcons,
     keywords: (l) => l.searchKwTileStyle,
   );
   static final appIcon = SettingSpot(
     'app-icon',
-    page: SettingsPageId.appearance,
+    page: SettingsPageId.appearanceMore,
     title: (l) => l.pluginsAppIcon,
     keywords: (l) => l.searchKwAppIcon,
   );
   static final iconShortcut = SettingSpot(
     'icon-shortcut',
-    page: SettingsPageId.appearance,
+    page: SettingsPageId.appearanceMore,
     title: (l) => l.iconShortcutRow,
     keywords: (l) => l.searchKwIconShortcut,
     iosLacks: true,
   );
   static final launchScreen = SettingSpot(
     'launch-screen',
-    page: SettingsPageId.appearance,
+    page: SettingsPageId.appearanceMore,
     title: (l) => l.launchScreenTitle,
     keywords: (l) => l.searchKwLaunchScreen,
   );
   static final wallpaper = SettingSpot(
     'wallpaper',
-    page: SettingsPageId.appearance,
+    page: SettingsPageId.appearanceMore,
     title: (l) => l.wallpaperTitle,
     keywords: (l) => l.searchKwWallpaper,
   );

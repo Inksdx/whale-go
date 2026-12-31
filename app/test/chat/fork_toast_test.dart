@@ -1,5 +1,5 @@
 // After a fork (重新回答, 编辑后重发, 从这里分叉) the 「已在新对话中…」
-// toast with 返回原对话 floats above the composer — it neither covers it nor
+// toast with 返回原对话 stands under the top bar — it neither covers the composer nor
 // pushes the layout — and goes away on its own.
 
 import 'package:dsh_app/state/chat_state.dart';
@@ -8,7 +8,7 @@ import 'package:dsh_app/ui/chat/chat_list.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/composer_toast.dart';
-import 'package:dsh_app/ui/common/notice_floor.dart';
+import 'package:dsh_app/ui/common/notice_line.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart' show SettingsTile;
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -52,13 +52,17 @@ ProviderContainer _container(WidgetTester tester) => ProviderScope.containerOf(t
 Rect _toast(WidgetTester tester) =>
     tester.getRect(find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first);
 
-double _gap(WidgetTester tester) => tester.getRect(find.byType(Composer)).top - _toast(tester).bottom;
+/// Under the status bar and the top bar.
+void _expectOnTop(WidgetTester tester) => expect(
+  _toast(tester).top,
+  moreOrLessEquals(MediaQuery.viewPaddingOf(tester.element(find.byType(ChatScreen))).top + 56 + noticeGap, epsilon: 1),
+);
 
 void main() {
   setUpAll(loadTestFonts);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('重新回答: the toast floats above the composer and leaves on its own', (tester) async {
+  testWidgets('重新回答: the toast stands under the top bar and leaves on its own', (tester) async {
     await _pump(tester);
     final composer = tester.getRect(find.byType(Composer));
     await tester.tap(find.byTooltip('重新回答'));
@@ -68,7 +72,7 @@ void main() {
     expect(find.text('正在重新回答'), findsOneWidget);
     expect(find.text('返回原对话'), findsOneWidget);
     // Clear of the composer, which stays where it was.
-    expect(_gap(tester), moreOrLessEquals(noticeFloorGap + 8, epsilon: 1));
+    _expectOnTop(tester);
     expect(tester.getRect(find.byType(Composer)), composer);
     expect(_toast(tester).left, moreOrLessEquals(16, epsilon: 0.5));
     expect(
@@ -117,8 +121,7 @@ void main() {
 
     expect(_container(tester).read(currentSessionProvider), 'fork-session');
     expect(find.text('正在编辑，发送后保留为新版本'), findsOneWidget);
-    // The three lines grew the composer; the toast still clears it.
-    expect(_gap(tester), greaterThanOrEqualTo(noticeFloorGap - 0.5));
+    _expectOnTop(tester);
   });
 
   for (final brightness in Brightness.values) {

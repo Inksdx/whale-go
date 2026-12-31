@@ -4906,6 +4906,7 @@
   "hubSettingsPhoneControlHint": "Видит экран и нажимает за вас",
   "hubSettingsPreferences": "Личные предпочтения",
   "hubSettingsAppearance": "Оформление",
+  "hubSettingsAppearanceMore": "Ещё об оформлении",
   "hubSettingsChatTextSize": "Размер текста чата",
   "hubSettingsCollapseSteps": "Сворачивать шаги по завершении",
   "hubSettingsCollapseStepsHint": "Сворачивать размышления и вызовы инструментов в одну строку",

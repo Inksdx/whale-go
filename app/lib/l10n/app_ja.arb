@@ -4906,6 +4906,7 @@
   "hubSettingsPhoneControlHint": "画面を読み取り、代わりにタップします",
   "hubSettingsPreferences": "個人設定",
   "hubSettingsAppearance": "外観",
+  "hubSettingsAppearanceMore": "その他の外観",
   "hubSettingsChatTextSize": "チャットの文字サイズ",
   "hubSettingsCollapseSteps": "完了後に過程を折りたたむ",
   "hubSettingsCollapseStepsHint": "思考とツール呼び出しを1行にまとめます",

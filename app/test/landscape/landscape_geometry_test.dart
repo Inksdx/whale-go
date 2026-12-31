@@ -98,7 +98,7 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.byKey(const ValueKey('rail-menu')), findsNothing);
         expect(find.byKey(const ValueKey('adaptive-panel-hairline')), findsNothing);
-        final menu = _key(tester, 'chat-back');
+        final menu = _key(tester, 'chat-menu');
         final more = _key(tester, 'chat-more');
         expect(menu.left, _near(side + 12));
         expect(win.size.width - more.right, _near(side + 12));
@@ -136,7 +136,7 @@ void main() {
         );
         expect(fade.opacity, 0);
         expect(find.byType(DockStack).hitTestable(), findsNothing);
-        expect(find.byKey(const ValueKey('chat-back')).hitTestable(), findsNothing);
+        expect(find.byKey(const ValueKey('chat-menu')).hitTestable(), findsNothing);
         // The last row of the run, whole, between the status bar and the
         // composer.
         final last = tester.getRect(find.text('运行').last);
@@ -149,14 +149,11 @@ void main() {
         setKeyboard(tester, win, 0);
         await pumpFrames(tester, 8);
         expect(find.byType(DockStack).hitTestable(), findsWidgets);
-        expect(find.byKey(const ValueKey('chat-back')).hitTestable(), findsOneWidget);
+        expect(find.byKey(const ValueKey('chat-menu')).hitTestable(), findsOneWidget);
       });
 
       testWidgets('the drawer: 320 of list beside the cutout', (tester) async {
         await _home(tester, win);
-        // ≡ is on the new chat; ‹ goes there.
-        await tester.tap(find.byKey(const ValueKey('chat-back')));
-        await pumpFrames(tester, 8);
         await tester.tap(find.byKey(const ValueKey('chat-menu')));
         await pumpFrames(tester, 8);
         final search = tester.getRect(find.text('搜索对话').first);

@@ -7,7 +7,7 @@ Ask the AI anything, send images and files, and steer or stop it while it works.
 <!-- nav: chatChats,commonNewChat -->
 `Chats › New chat`
 
-Tap the menu button at the top left of the chat (or swipe in from the left edge) to open the chat list, then tap **New chat**. With a chat open, the back button at the top left also returns to the new chat.
+Tap the menu button at the top left (or swipe in from the left edge) to open the chat list, then tap **New chat**. It works the same with a chat open.
 
 Type your message and tap the send button. The chat is created when you send the first message, so opening a new chat never leaves an empty one behind. With a hardware keyboard, Enter adds a line break and Ctrl+Enter or ⌘+Enter sends by default; you can switch Enter to send in Settings (see Hardware keyboard below).
 
@@ -123,7 +123,7 @@ Hold your sent message text and tap **Edit and resend** in the toolbar, or **Mor
 
 ## The chat's top bar: usage and ⋯
 
-With a chat open, the bar has the back button and the title on the left, and one capsule on the right holding the usage ring and ⋯. Back returns to the new chat; a running task keeps running and the chat stays in the list. When the connection drops or you're on a remote host, one line under the bar says so.
+With a chat open, the bar has the menu button and the title on the left, and one capsule on the right holding the usage ring and ⋯. The menu button opens the chat list; a running task keeps running when you switch to another chat or a new one. On a wide screen with the list already beside the chat, a back button to the new chat takes its place. When the connection drops or you're on a remote host, one line under the bar says so.
 
 Tap the ring (the number is the percent of context used; it changes color past 80%) to open **Usage**:
 

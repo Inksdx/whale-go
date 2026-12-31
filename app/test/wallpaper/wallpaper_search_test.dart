@@ -22,8 +22,8 @@ void main() {
     expect(ids('background').take(5), contains(Spots.wallpaper.id));
   });
 
-  test('it lives on 主题, after the launch screen', () {
-    expect(Spots.wallpaper.page, SettingsPageId.appearance);
+  test('it lives on 更多外观, after the launch screen', () {
+    expect(Spots.wallpaper.page, SettingsPageId.appearanceMore);
     final all = SettingsIndex.spots.toList();
     expect(all.indexOf(Spots.wallpaper), all.indexOf(Spots.launchScreen) + 1);
   });

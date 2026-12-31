@@ -55,6 +55,7 @@
   "hubSettingsPhoneControlHint": "Ver pantalla y tocar por ti",
   "hubSettingsPreferences": "Preferencias",
   "hubSettingsAppearance": "Apariencia",
+  "hubSettingsAppearanceMore": "Más apariencia",
   "hubSettingsChatTextSize": "Tamaño de texto del chat",
   "hubSettingsCollapseSteps": "Contraer pasos al terminar",
   "hubSettingsCollapseStepsHint": "Agrupa el razonamiento y las herramientas en una línea",

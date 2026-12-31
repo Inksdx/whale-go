@@ -55,6 +55,7 @@
   "hubSettingsPhoneControlHint": "화면을 보고 대신 탭해 드려요",
   "hubSettingsPreferences": "개인 설정",
   "hubSettingsAppearance": "외관",
+  "hubSettingsAppearanceMore": "외관 더보기",
   "hubSettingsChatTextSize": "채팅 글자 크기",
   "hubSettingsCollapseSteps": "완료 후 과정 접기",
   "hubSettingsCollapseStepsHint": "사고 과정과 도구 호출을 한 줄로 접어요",
