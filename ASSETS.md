@@ -21,7 +21,7 @@ DSH Go 原来的品牌和美术素材**不在 AGPL-3.0 授权范围内**，版�
 
 第三方的代码、字体、图标和运行时组件见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-README 里的梗图 `docs/readme/meme.png` 是漫画截图，权利属于原漫画作者，不在 AGPL-3.0 授权范围内。
+README 里的梗图 `docs/readme/meme.png` 是漫画截图，权利属于原漫画作者，不在 AGPL-3.0 授权范围内。`docs/readme/*-before.jpg` 是原版 DSH Go 的界面截图，只用来对比，里面的图标和形象归原作者。
 
 ## 端上语音模型
 

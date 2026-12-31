@@ -14,6 +14,81 @@ DSH Go 是一个非常成熟的软件。唯一的问题是，没什么苹果用�
 
 > **V0.1，先拿出来给大家看一眼。** 只有源码，没有安装包，这份改名后的源码也还没编译试过。非官方，基于 [ccch1mneyyy/dsh-go](https://github.com/ccch1mneyyy/dsh-go) 2.3.3，改动见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 改了什么，直接看图
+
+左边原版，右边现在。
+
+### 首页
+
+拿掉四张快捷卡片和一排选项，只剩问候和输入框。模型和思考深度点进输入框再换；打了字，通话键自动变发送键。开场动画也删了，打开就能用。
+
+| 原版 DSH Go | Whale Go |
+|:---:|:---:|
+| <img src="docs/readme/home-before.jpg" width="280" alt="原版：首页"> | <img src="docs/readme/home-after.jpg" width="280" alt="Whale Go：首页"> |
+
+### 切换聊天、小屋、酒馆
+
+原版要先打开侧栏，再点图标，再选模式。现在底下多了一条底栏，点一下就到，切回来页面还在原地。
+
+| 原版 DSH Go | Whale Go |
+|:---:|:---:|
+| <img src="docs/readme/switch-before.jpg" width="280" alt="原版：切换聊天、小屋、酒馆"> | <img src="docs/readme/switch-after.jpg" width="280" alt="Whale Go：切换聊天、小屋、酒馆"> |
+
+### 侧栏
+
+搜索、设置、新对话都放到底下，拇指够得着。对话按“答完的时间”排，黄点是没看过或在等你，灰点是正在跑。
+
+| 原版 DSH Go | Whale Go |
+|:---:|:---:|
+| <img src="docs/readme/sidebar-before.jpg" width="280" alt="原版：侧栏"> | <img src="docs/readme/sidebar-after.jpg" width="280" alt="Whale Go：侧栏"> |
+
+### 用量和对话信息
+
+原来挤在右侧面板里。现在点右上角的用量圈，只看用量和余额，别的收进「对话详情」。
+
+| 原版 DSH Go | Whale Go |
+|:---:|:---:|
+| <img src="docs/readme/panel-before.jpg" width="280" alt="原版：用量和对话信息"> | <img src="docs/readme/panel-after.jpg" width="280" alt="Whale Go：用量和对话信息"> |
+
+### ⋯ 菜单
+
+右侧面板里剩下的功能都在这：后台活动、置顶、改名、对话设置，不常用的放进「更多」。
+
+<p align="center"><img src="docs/readme/menu.jpg" width="280" alt="Whale Go：⋯ 菜单"></p>
+
+### 设置
+
+重新分了组，主机和引擎放到最上面，相近的几项合成一页。
+
+| 原版 DSH Go | Whale Go |
+|:---:|:---:|
+| <img src="docs/readme/settings-before.jpg" width="280" alt="原版：设置"> | <img src="docs/readme/settings-after.jpg" width="280" alt="Whale Go：设置"> |
+
+### 酒馆
+
+四个标签减成两个：书架和对话。资源库和「我的」收进右上角的齿轮。
+
+| 原版 DSH Go | Whale Go |
+|:---:|:---:|
+| <img src="docs/readme/tavern-before.jpg" width="280" alt="原版：酒馆"> | <img src="docs/readme/tavern-after.jpg" width="280" alt="Whale Go：酒馆"> |
+
+### 无痕对话
+
+原版没有。点首页右上角的小幽灵就开聊，不进列表和搜索，离开就从手机上删掉。消息仍会发给模型服务商。
+
+<p align="center"><img src="docs/readme/incognito.jpg" width="280" alt="Whale Go：无痕对话"></p>
+
+### 看不见的改动
+
+- 语音输入边说边出字，停顿一下不会被掐掉。
+- 语音通话不再把安静当成你在说话，也不再自己打断自己。
+- 输入框停在半空、被键盘挡住时，会自己归位。
+- 关掉 app 也会弹本机提醒。
+- 往回滑表格和代码块，不再把侧栏拽出来。
+- 可以接 iCTRL 操控手机，付款、密码、验证码留给你自己点。
+
+<sub>截图来自真机和测试渲染，真机的几张是改名前截的，私人内容打了码。原版截图里的图标和形象归原作者。</sub>
+
 ## 选一款适合你的
 
 | | DSH Go 安卓版 | DSH Go 苹果版 | **Whale Go** |
@@ -27,7 +102,8 @@ DSH Go 是一个非常成熟的软件。唯一的问题是，没什么苹果用�
 | 无痕对话 | — | — | 有 |
 | 操控手机 | 无障碍 / Shizuku | 靠 LocalDevVPN，它已从 App Store 下架¹ | 靠 iCTRL，刷一次脸开工² |
 | 关掉 app 后的本机提醒 | 没对比过 | — | 有 |
-| 头发 | 作者的，不清楚 | 作者的，不清楚 | 没了 |
+| 伙伴角色包 | 鲸娘素材包 | 鲸娘素材包 | 不带，自己导入 |
+| 宠物角色包 | 自带 3 只 | 自带 3 只 | 不带，自己导入或去创意工坊下载 |
 
 ¹ 以前下载过的人还能从已购里重新下载，见上游 [#4176](https://github.com/ccch1mneyyy/dsh-go/issues/4176)。<br>
 ² 要先用 Mac 把[改过的 iCTRL](https://github.com/Inksdx/ictrl) 装到手机上。
