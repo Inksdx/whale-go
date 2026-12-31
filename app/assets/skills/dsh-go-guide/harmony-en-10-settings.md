@@ -1,0 +1,97 @@
+# Settings
+
+Tap the gear at the bottom of the chat list to open Settings. In Web mode, tap the app logo and choose **App settings**.
+
+<!-- nav: commonSettings -->
+`Settings` · [Open](dshgo://open/settings)
+
+Settings are grouped into seven areas: Hosts, AI, Capabilities, Appearance and sound, Companion, General, and Help and about. Rows that open a page show their current state on the right.
+
+## Top card
+
+The top card shows your DeepSeek account or API key and balance; tap it to open your account ([Open](dshgo://open/account)). If no local runtime is installed, you aren't signed in, and a remote host is active, the card shows that host instead.
+
+## Hosts
+
+- **Switch host**: switches hosts right there; **Manage remote hosts** at the bottom (**Connect a computer or server** while you have none) opens the remote host page ([Open](dshgo://open/remote)); see [Engine and remote hosts](03-engine-hosts.md).
+- **Local engine** ([Open](dshgo://open/engine)): see [Engine and remote hosts](03-engine-hosts.md). Under **More** on that page:
+  - **Engine parameters** ([Open](dshgo://open/engine-settings)): **Runtime** (**Subagent**, **Agent loop**, **Command execution**) and **Plugins** (**Plugin inventory** and plugin-specific settings).
+  - **Diagnostics** ([Open](dshgo://open/diagnostics)): inspect the environment, export a bundle, **Let the AI read diagnostics**, or turn on **Automatic failure analysis** (off by default); when the keyboard covers the input, **This app's keyboard geometry** exports the last two minutes of keyboard positions without typed text. See [Troubleshooting](11-faq.md).
+
+## AI
+
+- **Models** ([Open](dshgo://open/models)): manage providers and default models; see [Models and providers](02-models.md).
+- **Permissions** ([Open](dshgo://open/permission)): control how chats run commands and edit files; see Permissions below.
+- **Personalization** ([Open](dshgo://open/personalization)):
+  - **Personal preferences** (local engine only): standing instructions for new chats; clear and save to remove them.
+  - **Visual replies** (local engine only): on by default, letting the AI reply with charts (line, bar, scatter, radar, gauge, heatmap, Gantt, funnel, waterfall, box plot, candlestick and more), function plots, comparison cards and tappable options, hand you a small calculator, quiz, timer or checklist you can drag and tap that works out results on the spot, or build a small web app you can use right in the chat. Cards fill in while they are written, charts and tables open full screen to zoom, and a long press on a card or chart saves or shares it as a picture or copies its data. Tap **Restart now** after changing it.
+  - **Agent presets** ([Open](dshgo://open/agent-presets)): pick the default working preset for new chats, or create, copy and edit presets. Coding presets such as **Standard mode** and **PTC mode** include `bash`, `run_code` and other command tools; pure persona presets may carry no tools at all.
+
+## Capabilities
+
+- **System actions** ([Open](dshgo://open/system-actions)): see [System actions](04-phone-control.md).
+- **Web search** ([Open](dshgo://open/web-search)): set the current host's search API key or switch to **New search API**.
+- **Plugins** ([Open](dshgo://open/plugins)): see [Plugins](08-plugins.md); some plugins add rows below.
+- **Images and video** ([Open](dshgo://open/media)): manage the current host's media providers, API keys and default models. Image and video services for the same provider and origin can share one key (consumers are listed in details). Enter the API root URL rather than a full generation endpoint; changing origin or reusing a key across origins asks for confirmation. **Check saved configuration** validates local settings only and does not check keys, balance or model permissions online. If the plugin is missing, tap **Install on this host**; see [Chat](01-chat.md) for usage.
+- **Linux environment** ([Open](dshgo://open/linux)): HarmonyOS only; runs command-line tools such as gh and Python on this phone. For the switch, proxy and usage, see [Engine and remote hosts](03-engine-hosts.md#linux-environment).
+
+## Appearance and sound
+
+- **Appearance** ([Open](dshgo://open/appearance)): the theme, with **Chat text size** and **Collapse steps when done** at the top of the page: see [Appearance](09-appearance.md).
+- **Voice** ([Open](dshgo://open/voice)): choose how voice input recognizes speech (**Automatic**, **DeepSeek**, **System** or **Another cloud service**; **Automatic** uses DeepSeek when signed in or an API key is set, otherwise system recognition; HarmonyOS's own engine has no local voice model, so **Voice model** appears only on remote hosts). Also includes **Reading voice** ([Open](dshgo://open/voice-reading), shared by read-aloud and voice calls), **Live captions** (HarmonyOS recognizer, no download needed), and voice-call options (**Call background**, **Interrupt by speaking**, **Pause before she answers**, **Spoken answers**, **Speakerphone by default**, **Thinking sound** and **Keep call in background**).
+- **Notifications** ([Open](dshgo://open/notifications)): turn on **Allow notifications**, then choose **Turn complete**, **Error or stopped**, **Needs approval**, **Questions for you** and **Show a progress notification** (a plain notification that stops updating once the system suspends the app). Alerts require the app running (and connected for remote hosts); sound, banners and lock-screen display live in system settings, with banners off by default.
+
+## Companion
+
+- **Companion room**: **Pace & privacy** — how often she goes out, whether she takes guests, and what she shares; see [Companion room, Porch and Whale Island](19-companion.md).
+- **Pets** ([Open](dshgo://open/pets)): status pets, the companion room and the Workshop; see [Pets](06-pets.md).
+- **Whale Island · 3D Diorama**: opens the offline 360° 3D diorama; see About Whale Go below.
+
+## General
+
+- **Interface and language** ([Open](dshgo://open/interface)):
+  - **Language**: **System**, **简体中文** or **English**.
+  - **All features**: every feature's way in, on one page.
+  - **Simple mode**: on that page to put away features you don't use; see below.
+  - **Mode** and home: set **Open on launch** (Work, Companion or Tavern), choose **Native** or **Web** as home, and adjust DSH Web options; see [Web mode](05-web.md).
+  - Chat: **Send with hardware Enter** and **Table tint**.
+  - **Sounds & haptics**: **Haptic feedback** and **Haptics while replying** are on by default (completion, approval prompts, questions and errors each have their own rhythm). HarmonyOS has no UI sounds or launch sound yet.
+- **Performance and background** ([Open](dshgo://open/performance)): choose **Auto**, **Full** or **Light**, adjust glass blur, interface motion, fluid motion and **Motion details** (when animations are on, toggle **Progressive edge blur**, **Thinking text shimmer**, **Text scramble reveal** and **Dynamic toolbar motion** individually), plus **Refresh rate** (Auto / Max / System) and **Frame cache**.
+  - **Background running** ([Open](dshgo://open/background)): see [Troubleshooting](11-faq.md).
+- **Privacy and permissions** ([Open](dshgo://open/privacy)):
+  - **System permissions** ([Open](dshgo://open/system-permissions)): review what each feature needs from HarmonyOS.
+  - **My shared links** ([Open](dshgo://open/shared-links)): see [Sharing and replay](07-sharing.md).
+  - **Share configuration**: select the current host's settings, plugins, Workshop items, skills and personal preferences to share as a link, QR code or file (installed Workshop items on this phone can also be shared as a setup even when no host is connected).
+  - **Send anonymous usage stats** ([Open](dshgo://open/usage-stats)): usage statistics aren't sent on HarmonyOS for now, so this switch stays off and locked.
+  - **Upload chat logs to DeepSeek**: shown when the current host provides it.
+
+## Simple mode
+
+<!-- nav: commonSettings,hubSettingsInterface,slimTitle -->
+`Settings › Interface and language › Simple mode` · [Open](dshgo://open/slim-mode)
+
+Put away what you won't use: **Companion room**, **Tavern**, **Pet**, **Whale Island card** (its row in the Companion group of Settings) and **Community**. Turn one off and it leaves the drawer, Mode, Settings, All features and the tips; in a settings search, Pet and Community settings that are put away are marked **Put away in Simple mode**, and tapping one brings you back here. Its data stays, and it comes back when you turn it on.
+
+- On first launch, after you pick **This phone** or **Remote host**, the app asks once: **Keep it simple?** **Everything** changes nothing; **Simple mode** goes on to **What won't you use?**, then **Put these away**.
+- Putting the **Companion room** away also turns off **Stay with me**; her memories and chats stay. Once the room is back, turn it on again in the room if you want it.
+- With both the Companion room and the Tavern put away, the drawer drops its Mode button and Web is switched on the Interface and language page; if the mode you open on launch is put away, the app opens in Work.
+
+## Help and about
+
+- **Help**: starts a new chat asking what the app can do so the AI answers from this guide (hidden in Web mode).
+- **Community** ([Open](dshgo://open/community)): user groups and the forum.
+- **About Whale Go** ([Open](dshgo://open/about)):
+  - **Whale Island · 3D Diorama** and Stargazer nameplate: the top card opens the offline 360° 3D diorama, where you can verify a GitHub star to claim a unique global serial number and export a six-palette **Whale Island card**; see [Companion room, Porch and Whale Island](19-companion.md).
+  - **Version**: current version and build number in parentheses, e.g. `1.8.1 (10251234)`. Shows **Update available** on the Settings hub when a release is ready.
+  - **Check for updates**: checks online and shows **What’s new**. HarmonyOS cannot install updates inside the app; follow the release page to get a package (a HarmonyOS build may not be posted yet), or tap **Skip this version**.
+  - **Check automatically**: on by default, checking on launch or resume at most once per 24 hours after a successful check; skipped versions aren't offered again and nothing downloads or installs.
+  - **Star DSH Go on GitHub** and **Open-source licenses**.
+
+## Permissions
+
+<!-- nav: commonSettings,featuresPermissions -->
+`Settings › Permissions` · [Open](dshgo://open/permission)
+
+- **Current chat**: shown when a chat is open; changes that chat only.
+- **Default for new chats**: **Read only**, **Workspace write** or **Full access**. Selecting **Full access** asks **Turn on Full access?** first; on the local engine, native new chats and automations run commands and edit files without asking (remote hosts, Web mode, Safe mode and existing chats aren't affected). Switching back leaves already-created chats unchanged.
+- System actions follow these permissions too: no asking under full access, otherwise it asks each time. See [System actions](04-phone-control.md).
