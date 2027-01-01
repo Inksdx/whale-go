@@ -67,7 +67,7 @@ class SlashCommand {
 }
 
 /// App-level commands, always available.
-List<SlashCommand> appSlashCommands({bool harmony = false}) => [
+List<SlashCommand> appSlashCommands({bool harmony = false, bool terminal = true}) => [
   SlashCommand(
     name: 'new',
     label: appL10n.commonNewChat,
@@ -90,12 +90,13 @@ List<SlashCommand> appSlashCommands({bool harmony = false}) => [
         : appL10n.stateCommandExportDescription,
     kind: SlashCommandKind.app,
   ),
-  SlashCommand(
-    name: 'terminal',
-    label: appL10n.botsTerminal,
-    description: appL10n.terminalCommandHint,
-    kind: SlashCommandKind.app,
-  ),
+  if (terminal)
+    SlashCommand(
+      name: 'terminal',
+      label: appL10n.botsTerminal,
+      description: appL10n.terminalCommandHint,
+      kind: SlashCommandKind.app,
+    ),
   SlashCommand(
     name: 'features',
     label: appL10n.stateAllFeatures,
@@ -196,8 +197,9 @@ List<SlashCommand> mergeSlashCommands(
   List<SlashCommand> plugins = const [],
   List<SlashCommand> skills = const [],
   bool harmony = false,
+  bool terminal = true,
 }) {
-  final app = appSlashCommands(harmony: harmony);
+  final app = appSlashCommands(harmony: harmony, terminal: terminal);
   final seen = <String>{for (final c in app) c.name.toLowerCase()};
   final all = <SlashCommand>[...app];
   for (final c in host) {
@@ -355,5 +357,6 @@ final slashCommandsProvider = Provider.autoDispose.family<List<SlashCommand>, St
     plugins: ref.watch(nativeSlashCommandsProvider('dsh')),
     skills: ref.watch(skillCommandsProvider(sessionId)),
     harmony: ref.watch(operatingSystemProvider) == 'ohos',
+    terminal: ref.watch(hostRunsProgramsProvider),
   );
 });

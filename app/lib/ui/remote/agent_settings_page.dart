@@ -31,6 +31,7 @@ import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/agent_install_state.dart';
 import '../../state/agent_settings_state.dart';
+import '../../state/hosts_state.dart';
 import '../../state/model_channels_state.dart';
 import '../bots/bots_page.dart' show BotTag;
 import '../chat/agent/agent_mark.dart';
@@ -193,7 +194,8 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
     final keyHint = agentApiKeyHint(l10n, _id);
     final channels = ref.watch(modelChannelsProvider).value;
     final current = ref.watch(agentBackendChoiceProvider) == _id;
-    final canInstall = agentBackendCanInstall(backend);
+    final runsPrograms = ref.watch(hostRunsProgramsProvider);
+    final canInstall = runsPrograms && agentBackendCanInstall(backend);
     final allowOverride = !_id.startsWith('acp:custom-');
     final source = agentSourceLabel(l10n, backend.source);
     final isStale = backend.stale;
@@ -261,7 +263,9 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
             ],
             if (!backend.installed) ...[
               // Nothing else applies until it is on the Host.
-              if (isStale && canInstall)
+              if (!runsPrograms)
+                FeatureNote(l10n.iosAgentsNeedComputer)
+              else if (isStale && canInstall)
                 ListPageCard(
                   children: [
                     ListPageRow(
@@ -323,7 +327,7 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
                     child: AgentCommandBox(command: hint),
                   ),
               ],
-              if (!showBrokenCard && !backend.isChecking && !isStale) FeatureNote(l10n.agentsAfterInstall),
+              if (runsPrograms && !showBrokenCard && !backend.isChecking && !isStale) FeatureNote(l10n.agentsAfterInstall),
               gap,
               AgentCliDetailsSection(backend: backend, allowOverride: allowOverride),
             ] else ...[
@@ -383,7 +387,7 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
                   ListPageRow(icon: AppIcons.info, title: l10n.commonVersion, value: backend.version ?? '—'),
                   // Only a missing or too-old agent: installing pins DSH Go's version, which
                   // would take a newer one the host already has back down.
-                  if (_installable.contains(_id) && (installing || backend.stale))
+                  if (runsPrograms && _installable.contains(_id) && (installing || backend.stale))
                     ListPageRow(
                       icon: AppIcons.refresh,
                       title: installing ? l10n.agentSettingsUpdating : l10n.agentSettingsUpdate,

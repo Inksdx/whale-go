@@ -6136,12 +6136,6 @@ class L10nEn extends L10n {
   String get catalogSubagentsSummary => 'Lineage and status; tap to chat';
 
   @override
-  String get catalogReference => 'Reference files and chats';
-
-  @override
-  String get catalogReferenceSummary => 'Use @ in the composer';
-
-  @override
   String get catalogAutomationSection => 'Automation';
 
   @override
@@ -6221,12 +6215,6 @@ class L10nEn extends L10n {
 
   @override
   String get catalogCotTranslationSummary => 'Expand thinking, then tap “Translate”';
-
-  @override
-  String get catalogVoiceInput => 'Voice input';
-
-  @override
-  String get catalogVoiceInputSummary => 'Microphone in the composer';
 
   @override
   String get catalogCommunitySharingSection => 'Community and sharing';
@@ -17910,6 +17898,9 @@ class L10nEn extends L10n {
 
   @override
   String get iosPetPipReopen => 'Get picture-in-picture ready again';
+
+  @override
+  String get iosAgentsNeedComputer => 'Available once a computer is connected';
 
   @override
   String get launchScreenTitle => 'Launch screen';

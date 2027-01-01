@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/agent_backend_state.dart';
 import 'package:dsh_app/state/agent_host_state.dart';
+import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/model_channels_state.dart';
@@ -209,6 +210,43 @@ void main() {
     expect(jsonDecode(savedMac1!), {'codex': '/opt/homebrew/bin/codex'});
     expect(prefs.getString(AgentBackendsScanController.manualPathsPrefsKey(otherHost)), isNull);
   });
+
+  for (final (host, offered) in [(HostRef.local, false), (const HostRef.ssh('mac-1'), true)]) {
+    testWidgets('iOS, ${host.kind.name}: an agent is ${offered ? 'installed from here' : 'said to need a computer'}', (
+      tester,
+    ) async {
+      usePhoneSurface(tester);
+      final carrier = _FakeRemoteCarrier(
+        (endpoint, request) async => const RpcOk({
+          'backends': [
+            {
+              'id': 'codex',
+              'label': 'Codex',
+              'kind': 'native',
+              'installed': false,
+              'install': {'version': '0.177.4'},
+            },
+          ],
+        }),
+      );
+      await tester.pumpWidget(
+        _app(const AgentsPage(), [
+          ..._overrides(carrier, host),
+          operatingSystemProvider.overrideWithValue('ios'),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Codex'), findsOneWidget);
+      expect(find.text('安装'), offered ? findsOneWidget : findsNothing);
+      expect(find.text('连接电脑后可用'), offered ? findsNothing : findsOneWidget);
+
+      await tester.tap(find.text('Codex'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AgentSettingsPage), findsOneWidget);
+      expect(find.text('安装'), offered ? findsOneWidget : findsNothing);
+      expect(find.text('连接电脑后可用'), offered ? findsNothing : findsOneWidget);
+    });
+  }
 
   testWidgets('manual path config surfaces host errors without faking success', (tester) async {
     usePhoneSurface(tester);

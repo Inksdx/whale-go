@@ -6418,12 +6418,6 @@ class L10nRu extends L10n {
   String get catalogSubagentsSummary => 'Иерархия и статус; нажмите для чата';
 
   @override
-  String get catalogReference => 'Ссылки на файлы и чаты';
-
-  @override
-  String get catalogReferenceSummary => 'Используйте @ в поле ввода';
-
-  @override
   String get catalogAutomationSection => 'Автоматизация';
 
   @override
@@ -6503,12 +6497,6 @@ class L10nRu extends L10n {
 
   @override
   String get catalogCotTranslationSummary => 'Раскройте размышления и нажмите «Перевести»';
-
-  @override
-  String get catalogVoiceInput => 'Голосовой ввод';
-
-  @override
-  String get catalogVoiceInputSummary => 'Микрофон в поле ввода';
 
   @override
   String get catalogCommunitySharingSection => 'Сообщество и обмен';
@@ -18670,6 +18658,9 @@ class L10nRu extends L10n {
 
   @override
   String get iosPetPipReopen => 'Снова подготовить «Картинку в картинке»';
+
+  @override
+  String get iosAgentsNeedComputer => 'Доступно после подключения компьютера';
 
   @override
   String get launchScreenTitle => 'Экран запуска';

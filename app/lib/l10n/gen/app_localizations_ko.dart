@@ -5917,12 +5917,6 @@ class L10nKo extends L10n {
   String get catalogSubagentsSummary => '계보와 상태 확인, 눌러서 대화 이어가기';
 
   @override
-  String get catalogReference => '파일 및 채팅 참조';
-
-  @override
-  String get catalogReferenceSummary => '입력창에서 @로 참조';
-
-  @override
   String get catalogAutomationSection => '자동화';
 
   @override
@@ -6002,12 +5996,6 @@ class L10nKo extends L10n {
 
   @override
   String get catalogCotTranslationSummary => '사고 과정을 펼친 뒤 \'번역\' 탭하기';
-
-  @override
-  String get catalogVoiceInput => '음성 입력';
-
-  @override
-  String get catalogVoiceInputSummary => '입력창의 마이크 버튼';
 
   @override
   String get catalogCommunitySharingSection => '커뮤니티 및 공유';
@@ -17178,6 +17166,9 @@ class L10nKo extends L10n {
 
   @override
   String get iosPetPipReopen => '화면 속 화면 다시 준비';
+
+  @override
+  String get iosAgentsNeedComputer => '컴퓨터에 연결하면 사용할 수 있어요';
 
   @override
   String get launchScreenTitle => '시작 화면';

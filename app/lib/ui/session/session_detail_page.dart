@@ -17,6 +17,7 @@ import '../../state/app_notes.dart';
 import '../../state/chat_reveal.dart';
 import '../../state/chat_state.dart';
 import '../../state/features_state.dart';
+import '../../state/hosts_state.dart';
 import '../../state/session_detail_state.dart';
 import '../../state/usage_state.dart';
 import '../agents/agent_widgets.dart';
@@ -287,7 +288,10 @@ class _SessionDetailPageState extends ConsumerState<SessionDetailPage> with Tick
             ),
             const SizedBox(width: 8),
             // Mirrors the back button: the title stays centred.
-            GlassIconButton(icon: AppIcons.terminal, tooltip: context.l10n.hubTerminal, onPressed: _openTerminal),
+            if (ref.watch(hostRunsProgramsProvider))
+              GlassIconButton(icon: AppIcons.terminal, tooltip: context.l10n.hubTerminal, onPressed: _openTerminal)
+            else
+              const SizedBox(width: 44),
           ],
         ),
       ),
@@ -297,7 +301,10 @@ class _SessionDetailPageState extends ConsumerState<SessionDetailPage> with Tick
   /// The panel's bar, with the terminal.
   Widget _panelBar(BuildContext context, double height) => DetailPanelBar(
     height: height,
-    actions: [GlassIconButton(icon: AppIcons.terminal, tooltip: context.l10n.hubTerminal, onPressed: _openTerminal)],
+    actions: [
+      if (ref.watch(hostRunsProgramsProvider))
+        GlassIconButton(icon: AppIcons.terminal, tooltip: context.l10n.hubTerminal, onPressed: _openTerminal),
+    ],
   );
 
   @override
@@ -477,7 +484,10 @@ class _SessionDetailPageState extends ConsumerState<SessionDetailPage> with Tick
         final drag = DetailSheetScope.maybeOf(context)?.dragArea;
         final titleBar = SheetTitleBar(
           l10n.hubSessionDetails,
-          actions: [SheetIconButton(icon: AppIcons.terminal, tooltip: l10n.hubTerminal, onPressed: _openTerminal)],
+          actions: [
+            if (ref.watch(hostRunsProgramsProvider))
+              SheetIconButton(icon: AppIcons.terminal, tooltip: l10n.hubTerminal, onPressed: _openTerminal),
+          ],
         );
         return Column(
           children: [

@@ -28,6 +28,7 @@ import '../../../state/chat_state.dart';
 import '../../../state/connection_state.dart';
 import '../../../state/drawer_view_state.dart' show drawerOrganizationProvider;
 import '../../../state/features_state.dart';
+import '../../../state/hosts_state.dart';
 import '../../../state/models_state.dart';
 import '../../../state/session_modes.dart';
 import '../../../state/session_search.dart' show folderLabel;
@@ -249,12 +250,13 @@ class _MenuState extends ConsumerState<_Menu> {
         act: (context, _) => unawaited(Navigator.of(context).push(ConversationPluginsPage.route(id))),
       ),
       _row('engine', AppIcons.engine, l10n.hubSettingsEngine, act: page(EngineScreen.new)),
-      _row(
-        'terminal',
-        AppIcons.terminal,
-        l10n.hubTerminal,
-        act: (context, _) => unawaited(Navigator.of(context).push(TerminalPage.route(id))),
-      ),
+      if (ref.watch(hostRunsProgramsProvider))
+        _row(
+          'terminal',
+          AppIcons.terminal,
+          l10n.hubTerminal,
+          act: (context, _) => unawaited(Navigator.of(context).push(TerminalPage.route(id))),
+        ),
       if (version != null) _row('version', AppIcons.info, l10n.commonVersion, value: 'DSH v$version'),
       // What plugins can do to this conversation, then their own entries, each signed
       // with whose it is.

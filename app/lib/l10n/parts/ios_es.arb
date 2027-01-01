@@ -73,5 +73,6 @@
   "iosPetPipErrorClosed": "Se cerró la imagen en imagen",
   "iosPetPipErrorOther": "Imagen en imagen se detuvo ({code})",
   "iosPetPipChoosePetHint": "Elige una en la configuración de mascotas",
-  "iosPetPipReopen": "Volver a preparar imagen en imagen"
+  "iosPetPipReopen": "Volver a preparar imagen en imagen",
+  "iosAgentsNeedComputer": "Disponible al conectar un ordenador"
 }

@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/agent_install_state.dart';
 import '../../state/agent_known_state.dart';
+import '../../state/hosts_state.dart';
 import '../chat/agent/agent_mark.dart';
 import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
@@ -179,7 +180,9 @@ class AgentBackendSection extends ConsumerWidget {
   }
 
   Future<void> _tap(BuildContext context, WidgetRef ref, AgentBackendInfo backend) async {
-    if (backend.isChecking) return _open(context, AgentSettingsPage.route(backend.id));
+    if (backend.isChecking || !backend.installed && !ref.read(hostRunsProgramsProvider)) {
+      return _open(context, AgentSettingsPage.route(backend.id));
+    }
     if (backend.stale) {
       if (agentBackendCanInstall(backend)) return installAgentWithNotice(context, ref, backend);
       return _open(context, AgentSettingsPage.route(backend.id));

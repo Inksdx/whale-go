@@ -5907,12 +5907,6 @@ class L10nJa extends L10n {
   String get catalogSubagentsSummary => '系統と状態・タップしてチャットを続行';
 
   @override
-  String get catalogReference => 'ファイルやチャットを参照';
-
-  @override
-  String get catalogReferenceSummary => '入力欄で @ を使って参照';
-
-  @override
   String get catalogAutomationSection => '自動化';
 
   @override
@@ -5992,12 +5986,6 @@ class L10nJa extends L10n {
 
   @override
   String get catalogCotTranslationSummary => '思考を展開して「翻訳」をタップ';
-
-  @override
-  String get catalogVoiceInput => '音声入力';
-
-  @override
-  String get catalogVoiceInputSummary => '入力欄のマイク';
 
   @override
   String get catalogCommunitySharingSection => 'コミュニティと共有';
@@ -17147,6 +17135,9 @@ class L10nJa extends L10n {
 
   @override
   String get iosPetPipReopen => 'ピクチャ・イン・ピクチャを再準備';
+
+  @override
+  String get iosAgentsNeedComputer => 'パソコンに接続すると使えます';
 
   @override
   String get launchScreenTitle => '起動画面';

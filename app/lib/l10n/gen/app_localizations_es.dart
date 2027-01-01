@@ -6216,12 +6216,6 @@ class L10nEs extends L10n {
   String get catalogSubagentsSummary => 'Linaje y estado; toca para chatear';
 
   @override
-  String get catalogReference => 'Referenciar archivos y chats';
-
-  @override
-  String get catalogReferenceSummary => 'Usa @ en el cuadro de entrada';
-
-  @override
   String get catalogAutomationSection => 'Automatización';
 
   @override
@@ -6301,12 +6295,6 @@ class L10nEs extends L10n {
 
   @override
   String get catalogCotTranslationSummary => 'Despliega el razonamiento y toca \"Traducir\"';
-
-  @override
-  String get catalogVoiceInput => 'Entrada de voz';
-
-  @override
-  String get catalogVoiceInputSummary => 'Micrófono en el cuadro de entrada';
 
   @override
   String get catalogCommunitySharingSection => 'Comunidad y compartir';
@@ -18118,6 +18106,9 @@ class L10nEs extends L10n {
 
   @override
   String get iosPetPipReopen => 'Volver a preparar imagen en imagen';
+
+  @override
+  String get iosAgentsNeedComputer => 'Disponible al conectar un ordenador';
 
   @override
   String get launchScreenTitle => 'Pantalla de inicio';

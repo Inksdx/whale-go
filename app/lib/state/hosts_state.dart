@@ -446,6 +446,12 @@ class ActiveHostController extends Notifier<HostRef> {
 
 final activeHostProvider = NotifierProvider<ActiveHostController, HostRef>(ActiveHostController.new);
 
+/// Whether the active Host can start programs: no terminal and no agent CLIs on the iPhone's own
+/// engine, which iOS keeps to one process. A connected computer has both.
+final hostRunsProgramsProvider = Provider<bool>(
+  (ref) => ref.watch(operatingSystemProvider) != 'ios' || !ref.watch(activeHostProvider).isLocal,
+);
+
 // ── DSH Remote (relay) account ───────────────────────────────────────────────
 
 /// The DSH Remote server: null for the hosted dsh.r2049.cn, else a

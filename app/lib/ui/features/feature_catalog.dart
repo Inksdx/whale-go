@@ -17,7 +17,7 @@ import '../../plugins/seams/seams.dart';
 import '../../state/agent_backend_state.dart' show activeAgentBackendProvider;
 import '../../state/android_features.dart';
 import '../../state/connection_state.dart' show activeConnectionProvider;
-import '../../state/hosts_state.dart' show activeHostProvider;
+import '../../state/hosts_state.dart' show activeHostProvider, hostRunsProgramsProvider;
 import '../../state/plugins_state.dart';
 import '../../state/slim_mode_state.dart';
 import '../common/feature_tile.dart';
@@ -29,7 +29,6 @@ import '../community/community_page.dart';
 import '../cordis/cordis_page.dart';
 import '../files/files_page.dart';
 import '../forum/forum_home_page.dart';
-import '../modes/back_to_chat.dart';
 import '../phone/phone_control_screen.dart';
 import '../phone/system_actions_page.dart';
 import '../plugins/native/native_taps.dart' show openNativeCanvas;
@@ -167,10 +166,6 @@ String _session(String? id) => id ?? '';
 Widget communityPage() =>
     Builder(builder: (context) => CommunityPage(onOpenForum: () => Navigator.of(context).push(ForumHomePage.route())));
 
-/// Back to the chat, where the composer does the rest (`@`, the mic).
-void _backToChat(BuildContext context, WidgetRef ref, String? _) =>
-    backToChat(Navigator.of(context));
-
 /// The settings sheet of an official optional bundle, when the host has it.
 Future<void> _bundleSheet(BuildContext context, WidgetRef ref, String name) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
@@ -287,13 +282,6 @@ final featureSections = <FeatureSection>[
       requiresDsh: true,
       action: (context, ref, id) => SessionDetailPage.open(context, _session(id), tab: SessionTab.subagents),
     ),
-    FeatureItem.localized(
-      id: 'reference',
-      title: (l10n) => l10n.catalogReference,
-      summary: (l10n) => l10n.catalogReferenceSummary,
-      icon: AppIcons.mention,
-      action: _backToChat,
-    ),
   ]),
   FeatureSection.localized((l10n) => l10n.catalogAutomationSection, [
     FeatureItem.localized(
@@ -346,15 +334,6 @@ final featureSections = <FeatureSection>[
       icon: AppIcons.translate,
       requiresDsh: true,
       action: (context, ref, _) => _bundleSheet(context, ref, cotTranslationBundle),
-    ),
-    FeatureItem.localized(
-      id: 'voice-input',
-      title: (l10n) => l10n.catalogVoiceInput,
-      summary: (l10n) => l10n.catalogVoiceInputSummary,
-      icon: AppIcons.voice,
-      action: _backToChat,
-      // l10n:keep DSH Web plugin title aliases used for deep-link matching
-      web: const DshWebTarget(pluginItem: ['语音输入', 'Voice input']),
     ),
   ]),
   FeatureSection.localized((l10n) => l10n.catalogCommunitySharingSection, [
@@ -460,9 +439,8 @@ final featureSections = <FeatureSection>[
   ], id: settingsFeatureSection),
 ];
 
-/// [featureSections] with HarmonyOS's own page where 手机操控 isn't there
-/// (androidSystemFeaturesProvider).
-final _sectionsWithoutAndroid = <FeatureSection>[
+/// [featureSections] with HarmonyOS's own page where 手机操控 isn't there.
+final _sectionsForHarmony = <FeatureSection>[
   for (final section in featureSections)
     section.items.any((item) => item.id == 'phone')
         ? FeatureSection.localized(
@@ -493,15 +471,15 @@ String get pluginFeatureSection => appL10n.catalogPlugins;
 /// What 精简模式's 社区 takes out of 全部功能.
 const _communityItems = {'forum', 'community'};
 
-/// [sections] without the forum and the groups.
-List<FeatureSection> _withoutCommunity(List<FeatureSection> sections) => [
+/// [sections] without the entries in [ids].
+List<FeatureSection> _without(Set<String> ids, List<FeatureSection> sections) => [
   for (final section in sections)
-    if (section.items.any((item) => _communityItems.contains(item.id)))
+    if (section.items.any((item) => ids.contains(item.id)))
       FeatureSection.localized(
         section.titleIn,
         [
           for (final item in section.items)
-            if (!_communityItems.contains(item.id)) item,
+            if (!ids.contains(item.id)) item,
         ],
         note: section.note,
         id: section.id,
@@ -544,9 +522,13 @@ List<FeatureSection> _withoutDsh(List<FeatureSection> sections) => [
 /// at the end of 插件, and without 社区 when 精简模式 put it away. Exactly
 /// [featureSections] without either (on Android).
 final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref) {
-  final base = ref.watch(androidSystemFeaturesProvider) ? featureSections : _sectionsWithoutAndroid;
+  final base = ref.watch(operatingSystemProvider) == 'ohos' ? _sectionsForHarmony : featureSections;
   final community = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.community)));
-  final sections = community ? base : _withoutCommunity(base);
+  final away = {
+    if (!community) ..._communityItems,
+    if (!ref.watch(hostRunsProgramsProvider)) 'terminal',
+  };
+  final sections = away.isEmpty ? base : _without(away, base);
   if (!ref.watch(dshFeaturesAvailableProvider)) return _withoutDsh(sections);
   final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
   final items = plan.visible;

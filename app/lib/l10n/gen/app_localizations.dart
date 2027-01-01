@@ -10819,18 +10819,6 @@ abstract class L10n {
   /// **'谱系与状态，点开接着聊'**
   String get catalogSubagentsSummary;
 
-  /// No description provided for @catalogReference.
-  ///
-  /// In zh, this message translates to:
-  /// **'引用文件和对话'**
-  String get catalogReference;
-
-  /// No description provided for @catalogReferenceSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'在输入框用 @ 引用'**
-  String get catalogReferenceSummary;
-
   /// No description provided for @catalogAutomationSection.
   ///
   /// In zh, this message translates to:
@@ -10992,18 +10980,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'展开思考后点「翻译」'**
   String get catalogCotTranslationSummary;
-
-  /// No description provided for @catalogVoiceInput.
-  ///
-  /// In zh, this message translates to:
-  /// **'语音输入'**
-  String get catalogVoiceInput;
-
-  /// No description provided for @catalogVoiceInputSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入框里的麦克风'**
-  String get catalogVoiceInputSummary;
 
   /// No description provided for @catalogCommunitySharingSection.
   ///
@@ -31390,6 +31366,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'重新准备画中画'**
   String get iosPetPipReopen;
+
+  /// No description provided for @iosAgentsNeedComputer.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接电脑后可用'**
+  String get iosAgentsNeedComputer;
 
   /// No description provided for @launchScreenTitle.
   ///

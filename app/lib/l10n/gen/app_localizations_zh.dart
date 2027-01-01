@@ -5897,12 +5897,6 @@ class L10nZh extends L10n {
   String get catalogSubagentsSummary => '谱系与状态，点开接着聊';
 
   @override
-  String get catalogReference => '引用文件和对话';
-
-  @override
-  String get catalogReferenceSummary => '在输入框用 @ 引用';
-
-  @override
   String get catalogAutomationSection => '自动化';
 
   @override
@@ -5982,12 +5976,6 @@ class L10nZh extends L10n {
 
   @override
   String get catalogCotTranslationSummary => '展开思考后点「翻译」';
-
-  @override
-  String get catalogVoiceInput => '语音输入';
-
-  @override
-  String get catalogVoiceInputSummary => '输入框里的麦克风';
 
   @override
   String get catalogCommunitySharingSection => '社区与分享';
@@ -17105,6 +17093,9 @@ class L10nZh extends L10n {
 
   @override
   String get iosPetPipReopen => '重新准备画中画';
+
+  @override
+  String get iosAgentsNeedComputer => '连接电脑后可用';
 
   @override
   String get launchScreenTitle => '启动画面';

@@ -144,6 +144,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
 
     final choice = ref.watch(agentBackendChoiceProvider);
     final installs = ref.watch(agentInstallsProvider);
+    final runsPrograms = ref.watch(hostRunsProgramsProvider);
     final hasNativeDsh = ref.watch(activeHostHasNativeDshProvider);
     final acpDshInstalled = backends.any((b) => b.id == acpDshBackendId && b.installed);
     final showNativeDsh = hasNativeDsh || !acpDshInstalled;
@@ -208,7 +209,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
         ].join(' · ');
         about = path == null ? primary : '$primary\n${truncateCliPath(path)}';
       } else if (!backend.installed) {
-        about = state;
+        about = runsPrograms ? state : l10n.iosAgentsNeedComputer;
       } else {
         final primary = [
           ?backend.version,
@@ -234,9 +235,10 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
         badge = AgentWslTag(backend.wslMatches);
       }
 
-      final showUpdatePill = !installing && !backend.isChecking && backend.stale && agentBackendCanInstall(backend);
+      final showUpdatePill =
+          runsPrograms && !installing && !backend.isChecking && backend.stale && agentBackendCanInstall(backend);
       final showInstallPill =
-          !installing && !backend.isChecking && !showBroken && !backend.stale && !backend.installed && backend.installVersion != null;
+          runsPrograms && !installing && !backend.isChecking && !showBroken && !backend.stale && !backend.installed && backend.installVersion != null;
 
       final tile = ListPageRow(
         leading: AgentMark(id: backend.id, label: backend.label),
@@ -276,7 +278,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
                 ],
               )
             : ProviderDot(tone),
-        chevron: !installing && !backend.isChecking && !showUpdatePill && (backend.installed || backend.installVersion == null || showBroken),
+        chevron: !installing && !backend.isChecking && !showUpdatePill && (backend.installed || backend.installVersion == null || showBroken || !runsPrograms),
         onTap: () => push(AgentSettingsPage.route(backend.id)),
       );
       return path == null ? tile : Tooltip(message: path, child: tile);
