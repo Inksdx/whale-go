@@ -135,10 +135,13 @@ class DiagnosticsPage extends ConsumerWidget {
             InfoRow(label: 'API Key', value: settings.hasApiKey ? l10n.pluginsConfigured : l10n.commonNotSet),
           ],
         ),
-        // Its failure evidence is recorded natively: Android's own, HarmonyOS's from HiAppEvent.
-        const AutomaticDiagnosticsSection(),
-        // Android reads the system log through a privileged channel; HarmonyOS, this app's own window.
-        const SystemImeDiagnosticsSection(),
+        // Nothing records or reads either on iOS.
+        if (ref.watch(operatingSystemProvider) != 'ios') ...[
+          // Its failure evidence is recorded natively: Android's own, HarmonyOS's from HiAppEvent.
+          const AutomaticDiagnosticsSection(),
+          // Android reads the system log through a privileged channel; HarmonyOS, this app's own window.
+          const SystemImeDiagnosticsSection(),
+        ],
         DiagnosticsExportCard(
           title: l10n.pluginsExport,
           extra: [
