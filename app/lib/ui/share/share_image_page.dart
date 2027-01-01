@@ -159,7 +159,10 @@ class _ShareImagePageState extends ConsumerState<ShareImagePage> {
       dismissed = busy == _Busy.saving && saveWindowDismissed(e);
       if (!dismissed) {
         error = busy == _Busy.saving
-            ? (e.code == 'permission' ? l10n.viewShareNoPermission : l10n.commonSaveFailedRetry)
+            ? switch (e.code) {
+                'permission' => wordsForIos ? l10n.iosPhotosDenied : l10n.viewShareNoPermission,
+                _ => l10n.commonSaveFailedRetry,
+              }
             : l10n.viewShareOpenFailed;
       }
     } catch (_) {

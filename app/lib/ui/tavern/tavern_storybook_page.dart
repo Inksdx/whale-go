@@ -6,12 +6,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:dsh_tavern/dsh_tavern.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -95,13 +95,14 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
   Future<void> _run(Future<void> Function() job, {String? done}) async {
     if (_busy) return;
     final messenger = ScaffoldMessenger.of(context);
-    final failed = context.l10n.tavernStorybookFailed;
+    final l10n = context.l10n;
     setState(() => _busy = true);
     try {
       await job();
       if (done != null) messenger.showSnackBar(SnackBar(content: Text(done)));
-    } on Object {
-      messenger.showSnackBar(SnackBar(content: Text(failed)));
+    } on Object catch (error) {
+      final denied = wordsForIos && error is PlatformException && error.code == 'permission';
+      messenger.showSnackBar(SnackBar(content: Text(denied ? l10n.iosPhotosDenied : l10n.tavernStorybookFailed)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

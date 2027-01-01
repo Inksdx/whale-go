@@ -2,9 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dsh_app/media/gallery.dart';
+import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/artifacts.dart';
 import 'package:dsh_app/ui/share/share_export.dart';
-import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderContainer;
 import 'package:flutter_test/flutter_test.dart';
 
 final _red = base64Decode(
@@ -45,6 +48,35 @@ void main() {
       return 'album/first.png';
     });
     expect(await out.save(_red), 'album/first.png');
+  });
+
+  test('on iOS the image goes into Photos, not the shared folder', () async {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    final calls = <MethodCall>[];
+    const channel = MethodChannel('dsh/media');
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return 'Photos';
+    });
+    addTearDown(() => binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    final out = ShareExporter(
+      files: _Album((_) async => fail('saved to the folder')),
+      album: const MediaChannel(),
+      cacheRoot: () async => cache,
+      clock: () => now,
+    );
+    expect(await out.save(_red), 'Photos');
+    expect(calls.single.method, 'saveImage');
+    expect((calls.single.arguments as Map)['bytes'], _red);
+
+    String? album(String os) {
+      final container = ProviderContainer(overrides: [operatingSystemProvider.overrideWithValue(os)]);
+      addTearDown(container.dispose);
+      return container.read(shareExporterProvider).album?.channel.name;
+    }
+
+    expect(album('ios'), 'dsh/media');
+    expect(album('android'), isNull);
   });
 
   test('two saves within a second deliver their own pixels to delayed album readers', () async {

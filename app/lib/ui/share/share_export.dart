@@ -14,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../media/gallery.dart' show MediaChannel, mediaChannelProvider;
+import '../../state/android_features.dart' show operatingSystemProvider;
 import '../../state/artifacts.dart' show FilesChannel, filesChannelProvider;
 import 'share_gallery.dart' show shareImagesSettled;
 
@@ -152,6 +154,7 @@ void _pngChunk(BytesBuilder png, String type, List<int> data) {
 class ShareExporter {
   ShareExporter({
     required this.files,
+    this.album,
     Future<Directory> Function()? cacheRoot,
     Future<void> Function(ShareParams params)? share,
     DateTime Function()? clock,
@@ -160,6 +163,9 @@ class ShareExporter {
        _clock = clock ?? DateTime.now;
 
   final FilesChannel files;
+
+  /// iOS's Photos, where a shared folder never shows up in the album.
+  final MediaChannel? album;
   final Future<Directory> Function() _cacheRoot;
   final Future<void> Function(ShareParams params) _share;
   final DateTime Function() _clock;
@@ -200,8 +206,9 @@ class ShareExporter {
   );
 
   /// Into the shared pictures the album shows (`Download/DSH-Go`, indexed as an
-  /// image by MediaStore); returns where it landed.
+  /// image by MediaStore), or [album]; returns where it landed.
   Future<String> save(Uint8List png) async {
+    if (album case final album?) return album.saveImage(png, name: fileName(), mime: 'image/png');
     final dir = await Directory('${(await _cacheRoot()).path}/share').create(recursive: true);
     // A reopened page can export again before the album reads its first source.
     final operation = await dir.createTemp('save-');
@@ -220,4 +227,9 @@ class ShareExporter {
   }
 }
 
-final shareExporterProvider = Provider<ShareExporter>((ref) => ShareExporter(files: ref.watch(filesChannelProvider)));
+final shareExporterProvider = Provider<ShareExporter>(
+  (ref) => ShareExporter(
+    files: ref.watch(filesChannelProvider),
+    album: ref.watch(operatingSystemProvider) == 'ios' ? ref.watch(mediaChannelProvider) : null,
+  ),
+);
