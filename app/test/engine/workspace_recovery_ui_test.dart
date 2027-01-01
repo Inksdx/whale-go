@@ -167,6 +167,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets('iOS has no such switch, so it is not offered', (tester) async {
+    await pump(tester);
+    expect(find.byKey(_tile, skipOffstage: false), findsNothing);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
   testWidgets('running without a RuntimeFailure still exposes the local rescue entry', (tester) async {
     final f = await pump(tester);
     expect(f.container.read(localRuntimeProvider).status.isRunning, true);

@@ -1256,6 +1256,7 @@ abstract final class Spots {
     title: (l) => l.workspaceRecoveryEnable,
     altTitle: (l) => l.workspaceRecoveryDisable,
     keywords: (l) => l.searchKwWorkspaceRecovery,
+    iosLacks: true,
   );
   static final workspaceShare = SettingSpot(
     'saf-workspace-share',

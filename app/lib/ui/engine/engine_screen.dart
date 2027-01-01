@@ -230,8 +230,9 @@ class EngineScreen extends ConsumerWidget {
             ),
             // Host-side SAF directory sharing & rootfs maintenance mode (works even if rootfs won't boot).
             const FileSharingSettings(),
-            // A way around a broken index, next to the other ways out of trouble.
-            if (!missing) const WorkspaceRecoverySettings(),
+            // A way around a broken index, next to the other ways out of trouble. The iOS engine
+            // has no such switch: asking for it would only stop the engine.
+            if (!missing && Theme.of(context).platform != TargetPlatform.iOS) const WorkspaceRecoverySettings(),
             if (!missing)
               SettingsSection(
                 children: [
