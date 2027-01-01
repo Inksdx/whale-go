@@ -51,7 +51,6 @@ import '../../pets/pet_state.dart';
 import '../../speech/speech_settings.dart';
 import '../../speech/voice_cloud.dart';
 import '../../state/agent_backend_state.dart' show agentBackendChoiceProvider;
-import '../../state/android_features.dart' show operatingSystemProvider;
 import '../../state/app_mode_state.dart';
 import '../../state/shown_mode_state.dart';
 import '../../state/slim_mode_state.dart';
@@ -4558,12 +4557,14 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
               onChanged: (value) => unawaited(ref.read(companionShowProcessProvider.notifier).set(value)),
             ),
           ),
-          SettingsTile(
-            tinted: false,
-            icon: AppIcons.search,
-            title: l10n.companionMemorySearchTitle,
-            onTap: () => run(() => unawaited(_openMemorySearch())),
-          ),
+          // Its on-device model runs only on Android.
+          if (ref.watch(operatingSystemProvider) != 'ios')
+            SettingsTile(
+              tinted: false,
+              icon: AppIcons.search,
+              title: l10n.companionMemorySearchTitle,
+              onTap: () => run(() => unawaited(_openMemorySearch())),
+            ),
           if (!light)
             SettingsTile(
               tinted: false,
