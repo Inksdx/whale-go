@@ -579,9 +579,6 @@
   "phoneSkillReplayQueue": "ルートを送信（キュー）",
   "phoneSkillReplayQueued": "ルートメッセージを受信またはキュー登録しました（実行成功を示すものではありません）。",
   "phoneSkillReplaySendUncertain": "ルートメッセージの送信結果が未確認のため自動再生しませんでした。元のチャットでご確認ください。",
-  "phoneIosServiceTitle": "iOS 自動化サービス",
-  "phoneIosServiceHint": "許可後にオンデマンドで起動し、タスク完了時に自動停止するため、システムの「Automation Running」表示も消えます。",
-  "phoneIosSetupHint": "LocalDevVPN の接続を維持し、初回利用時に 30分間の操作を許可してください。",
   "phoneIosReturnHint": "タスク完了後に現在のチャットへ戻り、スマホ操作サービスを停止します。",
-  "phoneIosNeedsSetup": "ランナーの準備ができていません。ローカルエンジンと開発者環境の設定を確認してください。"
+  "phoneIosNeedsSetup": "iCTRL とのペアリング待ち"
 }

@@ -445,7 +445,7 @@
   "activityTipIosLiveActivity": "Track runs on Dynamic Island",
   "activityTipIosPetPip": "Use Pet PiP when switching apps",
   "activityTipIosLinux": "Add Alpine Linux in Local Engine",
-  "activityTipIosPhoneControl": "Phone Control uses local dev link",
+  "activityTipIosPhoneControl": "Phone Control works through iCTRL",
   "activityTipOhosSystemActions": "System Actions opens apps for you",
   "activityTipOhosLinux": "Enable Linux in Settings for CLI",
   "activityTipOhosWidget": "Pin Companion card to home screen"

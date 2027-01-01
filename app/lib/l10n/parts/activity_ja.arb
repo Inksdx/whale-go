@@ -445,7 +445,7 @@
   "activityTipIosLiveActivity": "ライブアクティビティでDynamic Islandに進捗表示",
   "activityTipIosPetPip": "ペットPiPでバックグラウンド中も状態を確認できます",
   "activityTipIosLinux": "ローカルエンジンにAlpine Linux環境を追加できます",
-  "activityTipIosPhoneControl": "スマホ操作は端末内の開発者接続に対応しています",
+  "activityTipIosPhoneControl": "スマホ操作は iCTRL を通じて行います",
   "activityTipOhosSystemActions": "システム操作をオンにするとアプリ起動や予定登録が可能",
   "activityTipOhosLinux": "設定からLinux環境をオンにしてCLIを実行できます",
   "activityTipOhosWidget": "コンパニオンルームカードをホーム画面に追加できます"

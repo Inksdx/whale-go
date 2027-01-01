@@ -41,7 +41,6 @@ import 'always_allow_page.dart';
 import 'app_rules_page.dart';
 import 'dnd_mode_page.dart';
 import 'ios_pet_pip_section.dart';
-import 'ios_phone_link_section.dart';
 import 'phone_disclosure_sheet.dart';
 import 'phone_operator_model_picker.dart';
 import 'phone_background_guide.dart';
@@ -638,21 +637,35 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
     );
   }
 
+  static String _ictrlFailureText(L10n l10n, String code) => switch (code) {
+    'ERR_PHONE_ICTRL_PAIRING' => l10n.iosPhoneLinkErrorIctrlPairing,
+    'ERR_PHONE_BUSY' => l10n.iosPhoneLinkErrorBusy,
+    'ERR_PHONE_FOREGROUND_REQUIRED' => l10n.iosPhoneLinkErrorForeground,
+    _ => l10n.iosPhoneLinkErrorOther(code.replaceFirst('ERR_PHONE_', '')),
+  };
+
   Widget _buildIOS() {
     final l10n = context.l10n;
     final state = ref.watch(phoneProvider);
     final status = state.status;
-    final link = ref.watch(phoneLinkProvider).status;
+    final view = ref.watch(phoneLinkProvider);
+    final link = view.status;
     final returnAfterDone = ref.watch(phoneReturnPrefProvider);
+    // One switch for phone control and its route, iCTRL: either alone does nothing.
+    final on = status.enabled && (link?.ictrlEnabled ?? false);
+    final paired = link?.ictrlPaired ?? false;
+
+    /// Off keeps the pairing: on again needs no new one.
     Future<void> setEnabled(bool value) async {
+      if (value && !(link!.ictrlEnabled && paired)) {
+        await ref.read(phoneLinkProvider.notifier).run(PhoneLinkStep.ictrlOn);
+        if (!mounted || ref.read(phoneLinkProvider).status?.ictrlEnabled != true) return;
+      }
       if (await ref.read(phoneChannelProvider).setEnabled(value)) {
-        await ref.read(phoneProvider.notifier).refreshStatus();
+        if (mounted) await ref.read(phoneProvider.notifier).refreshStatus();
       }
     }
 
-    // The runner's `bridgeListening` is the XCTest or iCTRL route; the on-device connection says
-    // ready by its own switch and record.
-    final linkSet = link != null && link.enabled && link.pairingPresent;
     final taskRow = status.task.active
         ? ListPageRow(
             icon: AppIcons.phoneControl,
@@ -677,57 +690,36 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
     return AppPage.list(
       title: l10n.phoneControlTitle,
       children: [
-        const PhoneLinkClipboardCard(),
         OverviewCard(
           margin: const EdgeInsets.symmetric(horizontal: 16),
           leading: const FeatureTile(FeatureKind.phone, size: OverviewCard.avatarSize),
           title: Text(l10n.phoneControlTitle),
           subtitle: Text(
-            !status.enabled
+            !on
                 ? l10n.phoneControlNotEnabled
-                : linkSet || status.bridgeListening
-                ? l10n.phoneControlReady
+                : paired
+                ? l10n.iosPhoneLinkIctrlReady
                 : l10n.phoneIosNeedsSetup,
           ),
           trailing: Switch.adaptive(
-            value: status.enabled,
-            onChanged: feelToggle(state.loaded ? (value) => unawaited(setEnabled(value)) : null),
+            value: on,
+            onChanged: feelToggle(
+              state.loaded && link != null && !view.busy ? (value) => unawaited(setEnabled(value)) : null,
+            ),
           ),
         ),
+        if (view.failure case final failure?) PageFootnote(_ictrlFailureText(l10n, failure)),
+        if (on && !paired) PageFootnote(l10n.iosPhoneLinkIctrlPending),
+        PageFootnote(l10n.iosPhoneLinkIctrlHint),
         const SizedBox(height: 24),
-        if (link == null) ...[
-          // A build without the on-device connection: the runner alone.
-          ListPageCard(
-            title: l10n.phoneIosServiceTitle,
-            children: [
-              ListPageRow(
-                icon: AppIcons.phoneControl,
-                title: l10n.phoneIosServiceTitle,
-                subtitle: l10n.phoneIosServiceHint,
-                subtitleMaxLines: 4,
-              ),
-              returnRow,
-              ?taskRow,
-            ],
-          ),
-          PageFootnote(l10n.phoneIosSetupHint),
-        ] else ...[
-          if (taskRow != null) ...[
-            ListPageCard(children: [taskRow]),
-            const SizedBox(height: 24),
-          ],
-          const PhoneLinkIctrlCard(),
+        if (taskRow != null) ...[
+          ListPageCard(children: [taskRow]),
           const SizedBox(height: 24),
-          const PhoneLinkSection(),
-          PageFootnote(l10n.iosPhoneLinkIntro),
-          const SizedBox(height: 24),
-          const IosPetPipSection(),
-          PageFootnote(l10n.iosPetPipHint),
-          const SizedBox(height: 24),
-          ListPageCard(children: [returnRow]),
-          const SizedBox(height: 24),
-          const PhoneLinkExtrasSection(),
         ],
+        const IosPetPipSection(),
+        PageFootnote(l10n.iosPetPipHint),
+        const SizedBox(height: 24),
+        ListPageCard(children: [returnRow]),
       ],
     );
   }

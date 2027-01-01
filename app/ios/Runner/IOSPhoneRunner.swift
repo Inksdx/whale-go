@@ -192,11 +192,13 @@ final class IOSPhoneRunner {
       && request.expiresAt > Date().timeIntervalSince1970 * 1000 }
     guard live() else { return .failure(IOSPhoneSelfRunnerError.cancelled.message) }
     guard !link.isPreparing else {
-      return .failure("连接设置正在处理另一项准备，请等待完成后重新发起；不是增强开关未开启。")
+      return .failure("手机操控正在做另一项准备，请等待完成后重新发起。")
     }
     let useICTRL = ictrl.isRoute
-    guard useICTRL || link.enabled || link.xctestEnabled else {
-      return .failure("手机连接和 XCTest 增强均未启用。请由用户在设置中选择；已保存配对不等于授权操控。")
+    // The CoreDevice and XCTest routes below have no switch in the settings any more, and one
+    // left on by an earlier version must not choose them.
+    guard useICTRL else {
+      return .failure("手机操控还没有开好。请用户到「设置 › 手机操控」打开开关，它会通过 iCTRL 操作手机；不要自动重试。")
     }
     let plan: IOSPhoneOperation
     do { plan = try IOSPhoneOperation(request) }
@@ -221,7 +223,7 @@ final class IOSPhoneRunner {
     } ?? ""
     let description = plan.consentDescription(targetLabel: coreActions.targetLabel(plan, ownerID: ownerID,
       sessionID: request.owner.sessionId))
-      + "\n\n路线由你的设置和可用性决定；XCTest 只在已启用时使用。已经派发或结果不明时不切换重试。"
+      + "\n\n通过你装好的 iCTRL 操作。已经派发或结果不明时不自动重试。"
       + returnDescription
     if IOSPhoneClipboard.shared.hasPendingRestore {
       guard await consent.prepareForeground(request, current: live), live(),

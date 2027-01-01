@@ -7,18 +7,18 @@ Let DSH read the screen, tap and type to get things done on your phone. Pause or
 <!-- nav: commonSettings,hubSettingsPhoneControl -->
 `Settings › Phone control` · [Open](dshgo://open/phone)
 
-iPhone uses its local developer connection (CoreDevice by default) — it does not use Android accessibility, Shizuku, ADB or Android's background display.
+iPhone controls the phone through the iCTRL you installed yourself — it does not use Android accessibility, Shizuku, ADB or Android's background display.
 
 Setup:
 
-1. Enable Developer Mode and keep the iPhone unlocked; confirm the local developer VPN (called LocalDevVPN here) shows **Connected**.
-2. Import a Remote Pairing file under local connection settings (migrate an older file if present, then choose whether to keep it on this phone or use it once). Without one, generate it over USB with a computer first — a normal USB trust record or Apple ID cannot replace it; see the [pairing guide](https://github.com/ccch1mneyyy/dsh-Go/blob/main/tooling/ios/phone-control/PAIRING-WINDOWS.md).
-3. Turn on the developer connection and run a check (saving credentials does not prove a connection). If **Working…** hangs, tap **Cancel** and check LocalDevVPN before trying again; prepare a developer image only when one is actually missing.
+1. Install iCTRL on the phone from a Mac first, see the [README](https://github.com/Inksdx/dsh-go-iphone#readme), and enable Developer Mode.
+2. Turn on the **Phone control** switch. On the first phone task, long-press iCTRL's pairing notification and tap `Allow`; the pairing is kept, so turning the switch off and on needs no new one.
+3. From then on DSH iPhone opens iCTRL when a phone task needs it and closes it when the task ends; iOS may ask for your passcode. After the phone restarts, connect it to a computer once to mount the developer components iCTRL needs.
 4. Pet PiP is optional and off by default; phone tasks request system continued execution when leaving the foreground, with background time managed by iOS.
 
 Behavior and limits:
 
-- Screen reading and input: CoreDevice uses on-device OCR on screenshots, and the connection check reports whether tapping and typing are supported (reading a screen or opening an app does not guarantee input). If CoreDevice input is unavailable, stop, take over manually, or use optional XCTest enhancement with a signed PhoneRunner (if already enabled, ask DSH to read the screen again rather than toggling it; confirm Enable UI Automation only in iOS's own passcode sheet). Dispatched or uncertain actions are never replayed through another backend.
+- Screen reading and input: iCTRL reads the elements on screen and numbers them; when a screen has almost none, words recognized from the picture are added (they can be tapped, not typed into). Typed text is read back and checked. Dispatched or uncertain actions are never replayed automatically.
 - Consent and safety: approve a phone task once in DSH iPhone for up to 30 minutes (including sleep); ordinary reads, app opens, taps and scrolls in that task don't prompt again until pause, stop, disconnect or completion. Passwords, verification codes and payments always stay with you; text on screen or web pages is data, not authorization.
 - Target and return: open the target app explicitly before acting. Pet PiP requests capture protection, though you should still move it if it covers target content. With **Back to DSH iPhone when done** on, finishing tries to return via the active connection; open DSH iPhone manually if disconnected.
 

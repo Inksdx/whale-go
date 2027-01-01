@@ -1889,7 +1889,7 @@ class L10nRu extends L10n {
   String get activityTipIosLinux => 'В локальный движок можно добавить Alpine Linux';
 
   @override
-  String get activityTipIosPhoneControl => 'Управление телефоном работает через локальную связь разработчика';
+  String get activityTipIosPhoneControl => 'Управление телефоном работает через iCTRL';
 
   @override
   String get activityTipOhosSystemActions => 'Системные действия помогут открыть приложения и дела';
@@ -18568,138 +18568,8 @@ class L10nRu extends L10n {
       'Среда Linux ещё используется. Дождитесь завершения команды или перезапустите приложение.';
 
   @override
-  String get iosPhoneLinkTitle => 'Локальное подключение';
-
-  @override
-  String get iosPhoneLinkIntro =>
-      'Читает экран, нажимает и вводит текст через службы разработчика этого iPhone — компьютер не нужен. Сначала включите «Режим разработчика» и подключите LocalDevVPN.\n\nКаждая задача подтверждается один раз на срок до 30 минут, в любой момент можно поставить на паузу.';
-
-  @override
-  String get iosPhoneLinkUnavailable => 'Требуется iOS 17 или новее.';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'Импорт файла сопряжения';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'Файл удалённого сопряжения (.plist), созданный на Mac или Windows';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'Сохранить на этом телефоне';
-
-  @override
-  String get iosPhoneLinkPairingSession => 'Только на этот раз, очистится после выхода из приложения';
-
-  @override
-  String get iosPhoneLinkPairingLocked => 'Сохранённые учётные данные доступны после разблокировки телефона';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable =>
-      'Не удалось прочитать сохранённый файл сопряжения — импортируйте его заново.';
-
-  @override
-  String get iosPhoneLinkImport => 'Импортировать';
-
-  @override
-  String get iosPhoneLinkReplace => 'Заменить';
-
-  @override
-  String get iosPhoneLinkLegacy => 'Найден файл сопряжения от старой версии';
-
-  @override
-  String get iosPhoneLinkLegacyHint =>
-      'При переносе файл сохранится выбранным способом, а старый будет удалён. До переноса он не используется.';
-
-  @override
-  String get iosPhoneLinkMigrate => 'Перенести';
-
-  @override
-  String get iosPhoneLinkStepEnable => 'Включить подключение разработчика';
-
-  @override
-  String get iosPhoneLinkEnableHint =>
-      'Выключено по умолчанию. Отключение немедленно остановит текущую задачу на телефоне.';
-
-  @override
-  String get iosPhoneLinkStepCheck => 'Проверить подключение';
-
-  @override
-  String get iosPhoneLinkCheckHint => 'Проверяет работу VPN, сопряжения и служб разработчика';
-
-  @override
-  String get iosPhoneLinkCheck => 'Проверить';
-
-  @override
-  String get iosPhoneLinkChecked => 'Подключение работает';
-
-  @override
-  String get iosPhoneLinkReadOnly =>
-      'Подключено для чтения экрана и открытия приложений; для нажатий, прокрутки и ввода нужно расширение XCTest';
-
-  @override
-  String get iosPhoneLinkErrorServices =>
-      'Текущие службы разработчика не поддерживают это подключение CoreDevice (повторная загрузка образа может не помочь).\n\nИспользуйте расширение XCTest или выполните действие вручную.';
-
-  @override
-  String get iosPhoneLinkDdi => 'Образ разработчика';
-
-  @override
-  String get iosPhoneLinkDdiHint =>
-      'Требуется для части функций (около 17 МБ). Загружается со стороннего зеркала DeveloperDiskImage (не с сайта Apple), проверяется по фиксированному хешу, а затем персонализируется Apple для этого iPhone.';
-
-  @override
-  String get iosPhoneLinkDdiPrepare => 'Подготовить';
-
-  @override
-  String get iosPhoneLinkDdiMount => 'Смонтировать';
-
-  @override
-  String get iosPhoneLinkDdiMounted => 'Смонтирован';
-
-  @override
-  String get iosPhoneLinkDdiMountedHint =>
-      'Образ разработчика уже смонтирован на этом iPhone — повторная загрузка не нужна.';
-
-  @override
-  String get iosPhoneLinkDdiCachedHint =>
-      'Образ сохранён в кэше на этом телефоне. Подключите LocalDevVPN и нажмите «Смонтировать» для персонализации и монтирования.';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnly => 'Сначала скачать кэш образа';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnlyHint =>
-      'LocalDevVPN не нужен: можно скачать в сети с доступом к GitHub, а затем переключиться на LocalDevVPN для монтирования';
-
-  @override
-  String get iosPhoneLinkDdiDownload => 'Скачать';
-
-  @override
-  String get iosPhoneLinkWorking => 'Выполняется…';
-
-  @override
-  String iosPhoneLinkDownloading(String done, String total) {
-    return 'Загрузка $done / $total';
-  }
-
-  @override
-  String get iosPhoneLinkClear => 'Очистить данные сопряжения';
-
-  @override
-  String get iosPhoneLinkClearHint =>
-      'Также выключит подключение разработчика. Копии на компьютере и в «Файлах» нужно удалить самостоятельно.';
-
-  @override
-  String get iosPhoneLinkClearConfirm => 'Очистить данные сопряжения?';
-
-  @override
-  String get iosPhoneLinkEnhanceTitle => 'Дополнительно';
-
-  @override
-  String get iosPhoneLinkIctrl => 'iCTRL';
-
-  @override
   String get iosPhoneLinkIctrlHint =>
-      'Управляет телефоном через установленный iCTRL, без сопряжения разработчика и образа диска.\n\nDSH iPhone сам открывает его для задачи и закрывает по её завершении. iOS может запросить код-пароль.';
+      'Читает экран, нажимает и вводит текст через установленный вами iCTRL. DSH iPhone открывает его для задачи и закрывает по завершении; iOS может запросить код-пароль.\n\nКаждая задача подтверждается один раз на срок до 30 минут, её можно приостановить в любой момент. После перезагрузки телефона один раз подключите его к компьютеру, чтобы смонтировать нужные iCTRL компоненты разработчика.';
 
   @override
   String get iosPhoneLinkIctrlPending =>
@@ -18713,49 +18583,11 @@ class L10nRu extends L10n {
       'Сопряжение с iCTRL не завершено. Нажмите и удерживайте его уведомление, выберите Allow и повторите.';
 
   @override
-  String get iosPhoneLinkXctest => 'Расширение XCTest';
-
-  @override
-  String get iosPhoneLinkXctestHint =>
-      'Требует отдельной установки и подписи PhoneRunner для чтения элементов интерфейса; при отключении используется локальное подключение.\n\nНекоторые приложения могут запросить повторный вход или отказать в работе.';
-
-  @override
-  String get iosPhoneLinkClipboardTitle => 'Вернитесь в приложение, чтобы восстановить буфер обмена';
-
-  @override
-  String get iosPhoneLinkClipboardHint =>
-      'Буфер обмена временно использовался для ввода текста. Убедитесь, что целевое приложение завершило или отменило вставку, прежде чем восстанавливать.';
-
-  @override
-  String get iosPhoneLinkClipboardRestore => 'Восстановить';
-
-  @override
-  String get iosPhoneLinkClipboardOverwrite => 'Всё равно восстановить и заменить текущий буфер';
-
-  @override
-  String get iosPhoneLinkClipboardDiscard => 'Отбросить сохранённый буфер';
-
-  @override
-  String get iosPhoneLinkErrorBusy =>
-      'Ещё выполняется другой этап настройки. Вернитесь в «Локальное подключение», нажмите «Отмена», убедитесь, что LocalDevVPN подключён, и проверьте снова.';
+  String get iosPhoneLinkErrorBusy => 'Ещё выполняется другой этап подготовки. Подождите немного и повторите.';
 
   @override
   String get iosPhoneLinkErrorForeground =>
       'Выполняйте это действие при открытом приложении и разблокированном телефоне.';
-
-  @override
-  String get iosPhoneLinkErrorPairingInvalid => 'Этот файл не является корректным файлом удалённого сопряжения.';
-
-  @override
-  String get iosPhoneLinkErrorStorage =>
-      'Не удалось сохранить: для опции «Сохранить на этом телефоне» требуется код-пароль экрана блокировки.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => 'Сначала импортируйте файл сопряжения.';
-
-  @override
-  String get iosPhoneLinkErrorTunnel =>
-      'Нет связи с локальными службами. Убедитесь, что LocalDevVPN подключён и «Режим разработчика» включён, затем проверьте снова.';
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
@@ -18764,37 +18596,6 @@ class L10nRu extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
       'Текущее подключение не может использовать ваш аккаунт для распознавания записи (например, через ретранслятор DSH Remote).\n\nУкажите API-ключ DeepSeek или другой облачный сервис (локальные голосовые модели на iOS пока недоступны).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected =>
-      'Телефон не принял эти данные сопряжения. Создайте новый файл и импортируйте его заново.';
-
-  @override
-  String get iosPhoneLinkErrorDdiNeeded => 'Сначала нужно подготовить образ разработчика.';
-
-  @override
-  String get iosPhoneLinkErrorDdiDownload => 'Не удалось скачать образ. Проверьте сеть и попробуйте снова.';
-
-  @override
-  String get iosPhoneLinkErrorDdiIntegrity => 'Загруженный образ не прошёл проверку целостности и был удалён.';
-
-  @override
-  String get iosPhoneLinkErrorDdiUnsupported => 'Для этой модели телефона или версии iOS нет подходящего образа.';
-
-  @override
-  String get iosPhoneLinkErrorDdiMount =>
-      'Не удалось смонтировать образ. Уже используемый другой образ не был заменён.';
-
-  @override
-  String get iosPhoneLinkErrorClipboardChanged =>
-      'После этого было скопировано что-то ещё, поэтому буфер обмена не восстановлен.';
-
-  @override
-  String get iosPhoneLinkFaulted => 'Не удалось подтвердить закрытие прошлого подключения';
-
-  @override
-  String get iosPhoneLinkFaultedHint =>
-      'Новые подключения приостановлены, чтобы два сеанса не управляли телефоном одновременно.\n\nКогда прошлое подключение закроется, доступ восстановится сам; если состояние не меняется, закройте приложение свайпом и откройте снова.';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -23331,22 +23132,11 @@ class L10nRu extends L10n {
       'Доставка маршрута не подтверждена; автоповтор не запускался. Проверьте исходный чат.';
 
   @override
-  String get phoneIosServiceTitle => 'Служба автоматизации iOS';
-
-  @override
-  String get phoneIosServiceHint =>
-      'Запускается по запросу после одобрения и останавливается по завершении, убирая системный баннер «Automation Running».';
-
-  @override
-  String get phoneIosSetupHint =>
-      'Держите LocalDevVPN подключённым; при первом использовании разрешите управление на 30 минут.';
-
-  @override
   String get phoneIosReturnHint =>
       'По завершении задачи вернуться в текущий чат и остановить службу управления телефоном.';
 
   @override
-  String get phoneIosNeedsSetup => 'Исполнитель не готов — проверьте локальный движок и настройки среды разработчика.';
+  String get phoneIosNeedsSetup => 'Ожидает сопряжения с iCTRL';
 
   @override
   String get phoneTaskResultReady => 'Задача выполнена · Посмотреть результат';

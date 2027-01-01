@@ -225,7 +225,7 @@ final class IOSPhoneTaskConsent {
       switch decision {
       case .refused:
         if !unlocked { targetWaitFailureMessage = "手机已锁定，没有派发动作；请解锁后重新发起。" }
-        else if !eligible { targetWaitFailureMessage = "本次请求已取消、过期或暂停，没有派发动作；这不表示增强开关关闭。" }
+        else if !eligible { targetWaitFailureMessage = "本次请求已取消、过期或暂停，没有派发动作。" }
         else if !background { targetWaitFailureMessage = "DSH iPhone 仍在前台，未取得目标画面，没有派发动作。" }
         #if DSH_PHONE_SELF_RUNNER_DIAGNOSTICS
         IOSPhoneSelfRunner.diagnostic("target wait refused bg=\(background) eligible=\(eligible)")

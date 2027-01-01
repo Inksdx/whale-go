@@ -1730,7 +1730,7 @@ class L10nKo extends L10n {
   String get activityTipIosLinux => '로컬 엔진에 Alpine Linux 환경을 추가할 수 있어요';
 
   @override
-  String get activityTipIosPhoneControl => '휴대폰 제어는 로컬 개발자 연결을 지원해요';
+  String get activityTipIosPhoneControl => '휴대폰 제어는 iCTRL을 통해 작동해요';
 
   @override
   String get activityTipOhosSystemActions => '시스템 작업을 켜면 앱 열기와 일정 설정을 도와줘요';
@@ -17080,131 +17080,8 @@ class L10nKo extends L10n {
   String get iosLinuxErrorBusy => 'Linux 환경이 아직 사용 중이에요. 명령이 끝난 뒤 다시 시도하거나 앱을 다시 열어주세요.';
 
   @override
-  String get iosPhoneLinkTitle => '온디바이스 연결';
-
-  @override
-  String get iosPhoneLinkIntro =>
-      '컴퓨터에 계속 연결하지 않고도 이 iPhone의 개발자 서비스를 통해 화면 읽기, 탭, 입력을 수행해요. 먼저 개발자 모드를 켜고 LocalDevVPN에 연결해 주세요.\n\n작업당 처음 한 번만 승인하면 최대 30분 동안 사용할 수 있으며 언제든 일시 중지할 수 있어요.';
-
-  @override
-  String get iosPhoneLinkUnavailable => 'iOS 17 이상이 필요해요.';
-
-  @override
-  String get iosPhoneLinkStepPairing => '페어링 자격 증명 가져오기';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'Mac 또는 Windows 컴퓨터에서 생성한 원격 페어링 파일(.plist)';
-
-  @override
-  String get iosPhoneLinkPairingDevice => '이 기기에 저장';
-
-  @override
-  String get iosPhoneLinkPairingSession => '이번 한 번만 사용(앱 종료 시 삭제)';
-
-  @override
-  String get iosPhoneLinkPairingLocked => '저장된 자격 증명은 기기 잠금을 해제해야 읽을 수 있어요';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => '저장된 자격 증명을 읽을 수 없어요. 다시 가져와 주세요.';
-
-  @override
-  String get iosPhoneLinkImport => '가져오기';
-
-  @override
-  String get iosPhoneLinkReplace => '교체';
-
-  @override
-  String get iosPhoneLinkLegacy => '이전 버전에서 남은 페어링 파일을 찾았어요';
-
-  @override
-  String get iosPhoneLinkLegacyHint => '마이그레이션하면 선택한 방식으로 저장한 뒤 기존 파일을 삭제해요. 그전에는 사용하지 않아요.';
-
-  @override
-  String get iosPhoneLinkMigrate => '마이그레이션';
-
-  @override
-  String get iosPhoneLinkStepEnable => '개발자 연결 켜기';
-
-  @override
-  String get iosPhoneLinkEnableHint => '기본적으로 꺼져 있어요. 끄면 진행 중인 휴대폰 작업이 즉시 중지돼요.';
-
-  @override
-  String get iosPhoneLinkStepCheck => '연결 확인';
-
-  @override
-  String get iosPhoneLinkCheckHint => 'VPN, 페어링, 개발자 서비스가 모두 정상인지 확인해요';
-
-  @override
-  String get iosPhoneLinkCheck => '확인';
-
-  @override
-  String get iosPhoneLinkChecked => '연결 정상';
-
-  @override
-  String get iosPhoneLinkReadOnly => '연결은 정상이며 화면 읽기와 앱 열기가 가능해요. 탭, 스크롤, 입력에는 XCTest 확장이 필요해요.';
-
-  @override
-  String get iosPhoneLinkErrorServices =>
-      '현재 개발자 서비스가 이 CoreDevice 연결을 지원하지 않아요(이미지가 이미 마운트된 경우 다시 다운로드해도 해결되지 않을 수 있어요).\n\nXCTest 확장을 사용하거나 직접 조작해 주세요.';
-
-  @override
-  String get iosPhoneLinkDdi => '개발자 디스크 이미지';
-
-  @override
-  String get iosPhoneLinkDdiHint =>
-      '일부 기능에 필요해요(약 17 MB). Apple 공식 사이트가 아닌 서드파티 DeveloperDiskImage 미러에서 다운로드하며, 고정 해시 검증 후 Apple이 이 기기에 맞게 개인화해요.';
-
-  @override
-  String get iosPhoneLinkDdiPrepare => '준비';
-
-  @override
-  String get iosPhoneLinkDdiMount => '마운트';
-
-  @override
-  String get iosPhoneLinkDdiMounted => '마운트됨';
-
-  @override
-  String get iosPhoneLinkDdiMountedHint => '이 기기에서 개발자 디스크 이미지가 감지되었어요. 다시 다운로드할 필요가 없어요.';
-
-  @override
-  String get iosPhoneLinkDdiCachedHint => '이미지가 기기에 캐시되었어요. LocalDevVPN에 연결한 뒤 \'마운트\'를 누르면 Apple이 개인화하고 마운트해요.';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnly => '이미지 캐시 먼저 다운로드';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnlyHint =>
-      'LocalDevVPN 없이도 GitHub에 접속 가능한 네트워크에서 먼저 다운로드한 뒤 LocalDevVPN으로 전환해 마운트할 수 있어요';
-
-  @override
-  String get iosPhoneLinkDdiDownload => '다운로드';
-
-  @override
-  String get iosPhoneLinkWorking => '처리 중…';
-
-  @override
-  String iosPhoneLinkDownloading(String done, String total) {
-    return '다운로드 중 $done / $total';
-  }
-
-  @override
-  String get iosPhoneLinkClear => '페어링 자격 증명 지우기';
-
-  @override
-  String get iosPhoneLinkClearHint => '개발자 연결도 함께 꺼져요. 컴퓨터나 \'파일\'에 있는 원본 파일은 직접 삭제해 주세요.';
-
-  @override
-  String get iosPhoneLinkClearConfirm => '페어링 자격 증명을 지울까요?';
-
-  @override
-  String get iosPhoneLinkEnhanceTitle => '선택 확장';
-
-  @override
-  String get iosPhoneLinkIctrl => 'iCTRL';
-
-  @override
   String get iosPhoneLinkIctrlHint =>
-      '설치된 iCTRL로 휴대폰을 조작합니다. 개발자 연결 페어링이나 디스크 이미지가 필요 없습니다.\n\n작업에 필요할 때 DSH iPhone이 자동으로 열고 작업이 끝나면 닫습니다. iOS가 암호를 요청할 수 있습니다.';
+      '설치한 iCTRL을 통해 화면을 읽고 탭하고 입력해요. 휴대폰 작업이 있으면 DSH iPhone이 자동으로 열고 작업이 끝나면 닫아요. iOS가 암호를 요청할 수 있어요.\n\n작업마다 처음 한 번만 승인하면 최대 30분 동안 쓸 수 있고 언제든 일시 중지할 수 있어요. 휴대폰을 다시 시작한 뒤에는 컴퓨터에 한 번 연결해 iCTRL에 필요한 개발자 구성 요소를 마운트해 주세요.';
 
   @override
   String get iosPhoneLinkIctrlPending => '선택됨. 첫 조작 작업 때 iCTRL의 페어링 알림을 길게 눌러 Allow를 탭하세요.';
@@ -17216,45 +17093,10 @@ class L10nKo extends L10n {
   String get iosPhoneLinkErrorIctrlPairing => 'iCTRL 페어링이 완료되지 않았습니다. 페어링 알림을 길게 눌러 Allow를 탭한 뒤 다시 시도하세요.';
 
   @override
-  String get iosPhoneLinkXctest => 'XCTest 확장';
-
-  @override
-  String get iosPhoneLinkXctestHint =>
-      'UI 요소를 읽으려면 PhoneRunner를 별도로 설치하고 서명해야 해요. 끄면 온디바이스 연결을 사용해요.\n\n일부 앱은 재로그인을 요구하거나 실행을 거부할 수 있어요.';
-
-  @override
-  String get iosPhoneLinkClipboardTitle => '앱으로 돌아와 기존 클립보드 복원';
-
-  @override
-  String get iosPhoneLinkClipboardHint => '입력 시 클립보드를 임시로 사용했어요. 대상 앱에서 붙여넣기가 끝났거나 취소되었는지 확인한 뒤 복원해 주세요.';
-
-  @override
-  String get iosPhoneLinkClipboardRestore => '복원';
-
-  @override
-  String get iosPhoneLinkClipboardOverwrite => '현재 클립보드를 덮어쓰고 복원';
-
-  @override
-  String get iosPhoneLinkClipboardDiscard => '저장된 이전 클립보드 버리기';
-
-  @override
-  String get iosPhoneLinkErrorBusy =>
-      '다른 연결 준비 작업이 아직 진행 중이에요. \'온디바이스 연결\'로 돌아가 취소를 누르고 LocalDevVPN 연결을 확인한 뒤 다시 점검하세요.';
+  String get iosPhoneLinkErrorBusy => '다른 준비 작업이 아직 진행 중이에요. 잠시 후 다시 시도해 주세요.';
 
   @override
   String get iosPhoneLinkErrorForeground => '앱이 열려 있고 기기 잠금이 해제된 상태에서 진행해 주세요.';
-
-  @override
-  String get iosPhoneLinkErrorPairingInvalid => '사용할 수 있는 원격 페어링 자격 증명 파일이 아니에요.';
-
-  @override
-  String get iosPhoneLinkErrorStorage => '저장 실패: \'이 기기에 저장\'을 사용하려면 기기 암호를 설정해야 해요.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => '먼저 페어링 자격 증명을 가져와 주세요.';
-
-  @override
-  String get iosPhoneLinkErrorTunnel => '온디바이스 서비스에 연결할 수 없어요. LocalDevVPN이 연결되어 있고 개발자 모드가 켜져 있는지 확인한 뒤 다시 확인해 주세요.';
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
@@ -17263,34 +17105,6 @@ class L10nKo extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
       '현재 연결에서는 로그인한 계정으로 통화 녹음을 인식할 수 없어요(예: DSH Remote 중계 사용 시).\n\nDeepSeek API 키를 입력하거나 다른 클라우드 음성 인식을 설정해 주세요(iOS에서는 로컬 음성 모델을 지원하지 않아요).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected => '기기에서 이 페어링 자격 증명을 수락하지 않았어요. 새로 생성해 다시 가져와 주세요.';
-
-  @override
-  String get iosPhoneLinkErrorDdiNeeded => '먼저 개발자 디스크 이미지를 준비해야 해요.';
-
-  @override
-  String get iosPhoneLinkErrorDdiDownload => '이미지 다운로드에 실패했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.';
-
-  @override
-  String get iosPhoneLinkErrorDdiIntegrity => '다운로드한 이미지가 무결성 검증을 통과하지 못해 삭제했어요.';
-
-  @override
-  String get iosPhoneLinkErrorDdiUnsupported => '이 기기 모델이나 iOS 버전에 맞는 이미지가 없어요.';
-
-  @override
-  String get iosPhoneLinkErrorDdiMount => '마운트에 실패했어요. 이미 사용 중인 다른 이미지는 덮어쓰지 않아요.';
-
-  @override
-  String get iosPhoneLinkErrorClipboardChanged => '이후 다른 내용이 복사되어 복원하지 않았어요.';
-
-  @override
-  String get iosPhoneLinkFaulted => '이전 연결이 정상 종료되었는지 확인하지 못했어요';
-
-  @override
-  String get iosPhoneLinkFaultedHint =>
-      '두 연결이 동시에 기기를 제어하지 않도록 새 연결을 일시 중지했어요.\n\n이전 연결 종료가 확인되면 자동으로 복구되며, 계속 복구되지 않으면 백그라운드에서 앱을 강제 종료한 뒤 다시 열어주세요.';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -21599,19 +21413,10 @@ class L10nKo extends L10n {
   String get phoneSkillReplaySendUncertain => '경로 메시지 전송 결과가 확인되지 않아 자동 재생하지 않았어요. 원래 대화에서 확인해 주세요.';
 
   @override
-  String get phoneIosServiceTitle => 'iOS 자동화 서비스';
-
-  @override
-  String get phoneIosServiceHint => '허용 후 필요할 때만 시작되며 작업이 끝나면 자동으로 중지되어 시스템의 \'Automation Running\' 배너도 사라져요.';
-
-  @override
-  String get phoneIosSetupHint => 'LocalDevVPN 연결을 유지하세요. 처음 사용할 때 30분 동안 제어를 허용해 주세요.';
-
-  @override
   String get phoneIosReturnHint => '작업이 끝나면 현재 대화로 돌아오고 휴대폰 제어 서비스를 중지해요.';
 
   @override
-  String get phoneIosNeedsSetup => '러너가 준비되지 않았어요. 로컬 엔진과 개발자 환경 설정을 확인해 주세요.';
+  String get phoneIosNeedsSetup => 'iCTRL 페어링 대기 중';
 
   @override
   String get phoneTaskResultReady => '작업 완료 · 결과 보기';

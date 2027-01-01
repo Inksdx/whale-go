@@ -579,9 +579,6 @@
   "phoneSkillReplayQueue": "경로 전송 (대기열)",
   "phoneSkillReplayQueued": "경로 메시지가 접수되었거나 대기열에 추가됐어요. 아직 실행 성공을 뜻하지는 않아요.",
   "phoneSkillReplaySendUncertain": "경로 메시지 전송 결과가 확인되지 않아 자동 재생하지 않았어요. 원래 대화에서 확인해 주세요.",
-  "phoneIosServiceTitle": "iOS 자동화 서비스",
-  "phoneIosServiceHint": "허용 후 필요할 때만 시작되며 작업이 끝나면 자동으로 중지되어 시스템의 'Automation Running' 배너도 사라져요.",
-  "phoneIosSetupHint": "LocalDevVPN 연결을 유지하세요. 처음 사용할 때 30분 동안 제어를 허용해 주세요.",
   "phoneIosReturnHint": "작업이 끝나면 현재 대화로 돌아오고 휴대폰 제어 서비스를 중지해요.",
-  "phoneIosNeedsSetup": "러너가 준비되지 않았어요. 로컬 엔진과 개발자 환경 설정을 확인해 주세요."
+  "phoneIosNeedsSetup": "iCTRL 페어링 대기 중"
 }

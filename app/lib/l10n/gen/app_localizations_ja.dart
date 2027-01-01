@@ -1730,7 +1730,7 @@ class L10nJa extends L10n {
   String get activityTipIosLinux => 'ローカルエンジンにAlpine Linux環境を追加できます';
 
   @override
-  String get activityTipIosPhoneControl => 'スマホ操作は端末内の開発者接続に対応しています';
+  String get activityTipIosPhoneControl => 'スマホ操作は iCTRL を通じて行います';
 
   @override
   String get activityTipOhosSystemActions => 'システム操作をオンにするとアプリ起動や予定登録が可能';
@@ -17049,132 +17049,8 @@ class L10nJa extends L10n {
   String get iosLinuxErrorBusy => 'Linux環境がまだ使用中です。コマンド終了後に再試行するか、アプリを開き直してください。';
 
   @override
-  String get iosPhoneLinkTitle => '端末内接続';
-
-  @override
-  String get iosPhoneLinkIntro =>
-      'このiPhoneの開発者サービスを使って画面読み取り・タップ・入力を行います（PC常時接続は不要）。先にデベロッパモードを有効にし、LocalDevVPNを接続してください。\n\nタスクごとに初回承認が必要で、1回あたり最大30分、いつでも一時停止できます。';
-
-  @override
-  String get iosPhoneLinkUnavailable => 'iOS 17以降が必要です。';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'ペアリング認証情報をインポート';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'MacまたはWindows PCで作成したリモートペアリングファイル（.plist）';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'このiPhoneに保存済み';
-
-  @override
-  String get iosPhoneLinkPairingSession => '今回のみ使用（アプリ終了時に消去）';
-
-  @override
-  String get iosPhoneLinkPairingLocked => '保存済みの認証情報を読み込むにはロックを解除してください';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => '保存済みの認証情報を読み込めません。もう一度インポートしてください。';
-
-  @override
-  String get iosPhoneLinkImport => 'インポート';
-
-  @override
-  String get iosPhoneLinkReplace => '差し替え';
-
-  @override
-  String get iosPhoneLinkLegacy => '旧バージョンのペアリングファイルが見つかりました';
-
-  @override
-  String get iosPhoneLinkLegacyHint => '移行時に選択した方法で保存し、旧ファイルを削除します。移行するまで使用しません。';
-
-  @override
-  String get iosPhoneLinkMigrate => '移行';
-
-  @override
-  String get iosPhoneLinkStepEnable => '開発者接続をオンにする';
-
-  @override
-  String get iosPhoneLinkEnableHint => 'デフォルトはオフです。オフにすると進行中のスマホタスクが即座に停止します。';
-
-  @override
-  String get iosPhoneLinkStepCheck => '接続を確認';
-
-  @override
-  String get iosPhoneLinkCheckHint => 'VPN・ペアリング・開発者サービスがすべて疎通しているか確認します';
-
-  @override
-  String get iosPhoneLinkCheck => '確認';
-
-  @override
-  String get iosPhoneLinkChecked => '接続正常';
-
-  @override
-  String get iosPhoneLinkReadOnly => '接続正常（画面読み取りとアプリ起動が可能）。タップ・スクロール・入力にはXCTest拡張が必要です';
-
-  @override
-  String get iosPhoneLinkErrorServices =>
-      '現在の開発者サービスはこのCoreDevice接続に対応していません（マウント済みの場合、再ダウンロードしても解消しないことがあります）。\n\nXCTest拡張を使うか手動で操作してください。';
-
-  @override
-  String get iosPhoneLinkDdi => 'デベロッパディスクイメージ';
-
-  @override
-  String get iosPhoneLinkDdiHint =>
-      '一部機能に必要（約17 MB）。サードパーティのDeveloperDiskImageミラー（Apple公式ではありません）から取得し、固定ハッシュで検証後、AppleによりこのiPhone向けにパーソナライズされます。';
-
-  @override
-  String get iosPhoneLinkDdiPrepare => '準備';
-
-  @override
-  String get iosPhoneLinkDdiMount => 'マウント';
-
-  @override
-  String get iosPhoneLinkDdiMounted => 'マウント済み';
-
-  @override
-  String get iosPhoneLinkDdiMountedHint => 'このiPhoneにデベロッパディスクイメージがマウントされているため、再ダウンロード不要です。';
-
-  @override
-  String get iosPhoneLinkDdiCachedHint =>
-      'イメージはこの端末にキャッシュ済みです。LocalDevVPNを接続して「マウント」をタップすると、Appleによるパーソナライズ後にマウントされます。';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnly => '先にイメージをキャッシュ保存';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnlyHint =>
-      'LocalDevVPN不要。GitHubに接続できるネットワークで先にダウンロードしておき、後でLocalDevVPNに切り替えてマウントできます';
-
-  @override
-  String get iosPhoneLinkDdiDownload => 'ダウンロード';
-
-  @override
-  String get iosPhoneLinkWorking => '処理中…';
-
-  @override
-  String iosPhoneLinkDownloading(String done, String total) {
-    return 'ダウンロード中 $done / $total';
-  }
-
-  @override
-  String get iosPhoneLinkClear => 'ペアリング認証情報を消去';
-
-  @override
-  String get iosPhoneLinkClearHint => '開発者接続も同時にオフにします。PCや「ファイル」内の元ファイルは手動で削除してください。';
-
-  @override
-  String get iosPhoneLinkClearConfirm => 'ペアリング認証情報を消去しますか？';
-
-  @override
-  String get iosPhoneLinkEnhanceTitle => '任意拡張';
-
-  @override
-  String get iosPhoneLinkIctrl => 'iCTRL';
-
-  @override
   String get iosPhoneLinkIctrlHint =>
-      'インストール済みの iCTRL でiPhoneを操作します。開発者接続のペアリングやディスクイメージは不要です。\n\n操作タスクが必要なときに DSH iPhone が自動で開き、終了時に閉じます。パスコードを求められることがあります。';
+      'インストール済みの iCTRL を通じて画面の読み取り・タップ・入力を行います。操作タスクがあると DSH iPhone が自動で開き、終了時に閉じます。パスコードを求められることがあります。\n\nタスクごとに初回のみ承認（最大30分）、いつでも一時停止できます。iPhoneの再起動後は、一度パソコンに接続して iCTRL に必要な開発者コンポーネントをマウントしてください。';
 
   @override
   String get iosPhoneLinkIctrlPending => '選択済み。最初の操作タスクで、iCTRL のペアリング通知を長押しして Allow をタップしてください。';
@@ -17186,44 +17062,10 @@ class L10nJa extends L10n {
   String get iosPhoneLinkErrorIctrlPairing => 'iCTRL のペアリングが完了しませんでした。ペアリング通知を長押しして Allow をタップし、もう一度お試しください。';
 
   @override
-  String get iosPhoneLinkXctest => 'XCTest拡張';
-
-  @override
-  String get iosPhoneLinkXctestHint =>
-      'UI要素を読み取るにはPhoneRunnerを別途署名インストールする必要があります。オフ時は端末内接続を使用します。\n\n一部アプリは再ログインを求めたり利用を拒否したりする場合があります。';
-
-  @override
-  String get iosPhoneLinkClipboardTitle => 'アプリに戻って元のクリップボードを復元';
-
-  @override
-  String get iosPhoneLinkClipboardHint => '文字入力のために一時的にクリップボードを使用しました。対象アプリ側で貼り付け完了またはキャンセルを確認してから復元してください。';
-
-  @override
-  String get iosPhoneLinkClipboardRestore => '復元';
-
-  @override
-  String get iosPhoneLinkClipboardOverwrite => '現在のクリップボードを上書きして復元';
-
-  @override
-  String get iosPhoneLinkClipboardDiscard => '退避した旧クリップボードを破棄';
-
-  @override
-  String get iosPhoneLinkErrorBusy => '別の接続準備が進行中です。「端末内接続」に戻ってキャンセルし、LocalDevVPN接続を確認してから再確認してください。';
+  String get iosPhoneLinkErrorBusy => '別の準備がまだ進行中です。少し待ってからもう一度お試しください。';
 
   @override
   String get iosPhoneLinkErrorForeground => 'アプリを開き、端末のロックを解除した状態で操作してください。';
-
-  @override
-  String get iosPhoneLinkErrorPairingInvalid => 'このファイルは利用可能なリモートペアリング認証情報ではありません。';
-
-  @override
-  String get iosPhoneLinkErrorStorage => '保存に失敗しました：「このiPhoneに保存」を使うには端末パスコードの設定が必要です。';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => '先にペアリング認証情報をインポートしてください。';
-
-  @override
-  String get iosPhoneLinkErrorTunnel => '端末内サービスに接続できません。LocalDevVPNが接続済みでデベロッパモードがオンになっているか確認してから再確認してください。';
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
@@ -17232,34 +17074,6 @@ class L10nJa extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
       '現在の接続（DSH Remoteリレー経由など）ではログイン中のアカウントで通話音声を認識できません。\n\nDeepSeek APIキーまたは他のクラウド音声認識を設定してください（iOSはローカル音声モデル非対応）。';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected => 'このiPhoneがペアリング認証情報を受け入れませんでした。新しく作成してインポートし直してください。';
-
-  @override
-  String get iosPhoneLinkErrorDdiNeeded => '先にデベロッパディスクイメージの準備が必要です。';
-
-  @override
-  String get iosPhoneLinkErrorDdiDownload => 'イメージのダウンロードに失敗しました。ネットワークを確認して再試行してください。';
-
-  @override
-  String get iosPhoneLinkErrorDdiIntegrity => 'ダウンロードしたイメージは検証に失敗したため破棄しました。';
-
-  @override
-  String get iosPhoneLinkErrorDdiUnsupported => 'このiPhoneの機種またはiOSバージョンに対応するイメージがありません。';
-
-  @override
-  String get iosPhoneLinkErrorDdiMount => 'マウントに失敗しました。すでに使用中の別イメージは上書きされません。';
-
-  @override
-  String get iosPhoneLinkErrorClipboardChanged => 'その後別の内容がコピーされたため、復元しませんでした。';
-
-  @override
-  String get iosPhoneLinkFaulted => '前回の接続終了を確認できませんでした';
-
-  @override
-  String get iosPhoneLinkFaultedHint =>
-      '2つの接続が同時に端末を操作するのを防ぐため、新規接続を一時停止しています。\n\n前のセッション終了が確認されると自動復旧します。復旧しない場合はアプリをタスク終了して開き直してください。';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -21562,19 +21376,10 @@ class L10nJa extends L10n {
   String get phoneSkillReplaySendUncertain => 'ルートメッセージの送信結果が未確認のため自動再生しませんでした。元のチャットでご確認ください。';
 
   @override
-  String get phoneIosServiceTitle => 'iOS 自動化サービス';
-
-  @override
-  String get phoneIosServiceHint => '許可後にオンデマンドで起動し、タスク完了時に自動停止するため、システムの「Automation Running」表示も消えます。';
-
-  @override
-  String get phoneIosSetupHint => 'LocalDevVPN の接続を維持し、初回利用時に 30分間の操作を許可してください。';
-
-  @override
   String get phoneIosReturnHint => 'タスク完了後に現在のチャットへ戻り、スマホ操作サービスを停止します。';
 
   @override
-  String get phoneIosNeedsSetup => 'ランナーの準備ができていません。ローカルエンジンと開発者環境の設定を確認してください。';
+  String get phoneIosNeedsSetup => 'iCTRL とのペアリング待ち';
 
   @override
   String get phoneTaskResultReady => 'タスク完了 · 結果を見る';

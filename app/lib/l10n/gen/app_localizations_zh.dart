@@ -1730,7 +1730,7 @@ class L10nZh extends L10n {
   String get activityTipIosLinux => '本机引擎可装 Alpine Linux 环境';
 
   @override
-  String get activityTipIosPhoneControl => '手机操控支持本机开发者连接';
+  String get activityTipIosPhoneControl => '手机操控通过 iCTRL 帮你操作手机';
 
   @override
   String get activityTipOhosSystemActions => '开启系统操作，可帮开应用设日程';
@@ -17008,129 +17008,8 @@ class L10nZh extends L10n {
   String get iosLinuxErrorBusy => 'Linux 环境还在使用。等命令停下再试，不行就重新打开 App。';
 
   @override
-  String get iosPhoneLinkTitle => '本机连接';
-
-  @override
-  String get iosPhoneLinkIntro =>
-      '通过本机开发者服务读屏、点按与输入，无需一直连电脑。请先开启开发者模式，并接通 LocalDevVPN。\n\n每个任务首次授权一次，单次最长 30 分钟，可随时暂停。';
-
-  @override
-  String get iosPhoneLinkUnavailable => '需要 iOS 17 或更高版本。';
-
-  @override
-  String get iosPhoneLinkStepPairing => '导入配对凭据';
-
-  @override
-  String get iosPhoneLinkPairingHint => '用 Mac 或 Windows 电脑生成的远程配对文件（.plist）';
-
-  @override
-  String get iosPhoneLinkPairingDevice => '已记住在这台手机上';
-
-  @override
-  String get iosPhoneLinkPairingSession => '只用这一次，退出 App 后清除';
-
-  @override
-  String get iosPhoneLinkPairingLocked => '手机解锁后才能读取保存的凭据';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => '保存的凭据读不出来，重新导入一次';
-
-  @override
-  String get iosPhoneLinkImport => '导入';
-
-  @override
-  String get iosPhoneLinkReplace => '更换';
-
-  @override
-  String get iosPhoneLinkLegacy => '发现旧版本留下的配对文件';
-
-  @override
-  String get iosPhoneLinkLegacyHint => '迁移时按你选的方式保存，然后删掉旧文件。迁移前不会用它。';
-
-  @override
-  String get iosPhoneLinkMigrate => '迁移';
-
-  @override
-  String get iosPhoneLinkStepEnable => '打开开发者连接';
-
-  @override
-  String get iosPhoneLinkEnableHint => '默认关闭。关掉会立刻停下正在进行的手机任务。';
-
-  @override
-  String get iosPhoneLinkStepCheck => '检查连接';
-
-  @override
-  String get iosPhoneLinkCheckHint => '确认 VPN、配对和开发者服务都通';
-
-  @override
-  String get iosPhoneLinkCheck => '检查';
-
-  @override
-  String get iosPhoneLinkChecked => '连接正常';
-
-  @override
-  String get iosPhoneLinkReadOnly => '连接正常，可读屏和打开应用；点按、滚动和输入需使用 XCTest 增强';
-
-  @override
-  String get iosPhoneLinkErrorServices => '当前开发者服务不支持此 CoreDevice 连接（已有镜像时重下未必有效）。\n\n请改用 XCTest 增强或手动操作。';
-
-  @override
-  String get iosPhoneLinkDdi => '开发者镜像';
-
-  @override
-  String get iosPhoneLinkDdiHint =>
-      '部分功能需要，约 17 MB。下载自第三方 DeveloperDiskImage 镜像仓库（非 Apple 官网），经固定哈希校验后再由 Apple 为本机个性化。';
-
-  @override
-  String get iosPhoneLinkDdiPrepare => '准备';
-
-  @override
-  String get iosPhoneLinkDdiMount => '挂载';
-
-  @override
-  String get iosPhoneLinkDdiMounted => '已挂载';
-
-  @override
-  String get iosPhoneLinkDdiMountedHint => '已检测到本机开发者镜像，无需重复下载。';
-
-  @override
-  String get iosPhoneLinkDdiCachedHint => '镜像已缓存在本机。接通 LocalDevVPN 后点「挂载」，由 Apple 个性化并挂载。';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnly => '先下载镜像缓存';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnlyHint => '无需 LocalDevVPN；可先在能访问 GitHub 的网络下下载，再切回 LocalDevVPN 挂载';
-
-  @override
-  String get iosPhoneLinkDdiDownload => '下载';
-
-  @override
-  String get iosPhoneLinkWorking => '正在处理…';
-
-  @override
-  String iosPhoneLinkDownloading(String done, String total) {
-    return '正在下载 $done / $total';
-  }
-
-  @override
-  String get iosPhoneLinkClear => '清除配对凭据';
-
-  @override
-  String get iosPhoneLinkClearHint => '同时关掉开发者连接。电脑和「文件」里的原文件需要你自己删。';
-
-  @override
-  String get iosPhoneLinkClearConfirm => '清除配对凭据？';
-
-  @override
-  String get iosPhoneLinkEnhanceTitle => '可选增强';
-
-  @override
-  String get iosPhoneLinkIctrl => 'iCTRL';
-
-  @override
   String get iosPhoneLinkIctrlHint =>
-      '用已安装的 iCTRL 操控手机，不需要开发者连接的配对和磁盘映像。\n\n有手机任务时 DSH iPhone 自动打开它，任务结束自动关闭；系统可能要求输入锁屏密码。';
+      '通过你装好的 iCTRL 读屏、点按和输入。有手机任务时 DSH iPhone 自动打开它，任务结束自动关闭；系统可能要求输入锁屏密码。\n\n每个任务首次授权一次，最长 30 分钟，可随时暂停。手机重启后，要先连一次电脑，重新挂载 iCTRL 用的开发者组件。';
 
   @override
   String get iosPhoneLinkIctrlPending => '已选用。第一次手机任务时，长按 iCTRL 的配对通知并点 Allow。';
@@ -17142,43 +17021,10 @@ class L10nZh extends L10n {
   String get iosPhoneLinkErrorIctrlPairing => 'iCTRL 配对没有完成。请长按它的配对通知并点 Allow，再试一次。';
 
   @override
-  String get iosPhoneLinkXctest => 'XCTest 增强';
-
-  @override
-  String get iosPhoneLinkXctestHint => '需另装并签名 PhoneRunner 以读取界面元素，关闭时用本机连接。\n\n部分 App 可能要求重登或拒用。';
-
-  @override
-  String get iosPhoneLinkClipboardTitle => '回到 App 恢复原剪贴板';
-
-  @override
-  String get iosPhoneLinkClipboardHint => '输入时临时借用了剪贴板，请确认目标 App 已粘贴完毕或取消后再恢复。';
-
-  @override
-  String get iosPhoneLinkClipboardRestore => '恢复';
-
-  @override
-  String get iosPhoneLinkClipboardOverwrite => '仍要恢复，覆盖现在的剪贴板';
-
-  @override
-  String get iosPhoneLinkClipboardDiscard => '丢弃保存的旧剪贴板';
-
-  @override
-  String get iosPhoneLinkErrorBusy => '另一项连接准备仍在进行。请回「本机连接」点取消，确认 LocalDevVPN 接通后再检查。';
+  String get iosPhoneLinkErrorBusy => '另一项准备还没完成，稍等一下再试。';
 
   @override
   String get iosPhoneLinkErrorForeground => '要在 App 打开、手机解锁时操作。';
-
-  @override
-  String get iosPhoneLinkErrorPairingInvalid => '这个文件不是可用的远程配对凭据。';
-
-  @override
-  String get iosPhoneLinkErrorStorage => '保存失败：「记住在这台手机上」需设手机锁屏密码。';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => '先导入配对凭据。';
-
-  @override
-  String get iosPhoneLinkErrorTunnel => '连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。';
 
   @override
   String get iosSpeechCallEndNoRecognizer => '尚无可用的语音识别方式：请登录 DeepSeek 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。';
@@ -17186,33 +17032,6 @@ class L10nZh extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
       '当前连接无法用已登录账号识别录音（如经 DSH Remote 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected => '手机不认这份配对凭据。重新生成一份再导入。';
-
-  @override
-  String get iosPhoneLinkErrorDdiNeeded => '需要先准备开发者镜像。';
-
-  @override
-  String get iosPhoneLinkErrorDdiDownload => '镜像下载没成功。检查网络后再试。';
-
-  @override
-  String get iosPhoneLinkErrorDdiIntegrity => '下载的镜像没通过校验，已经丢掉了。';
-
-  @override
-  String get iosPhoneLinkErrorDdiUnsupported => '没有适合这台手机型号或系统版本的镜像。';
-
-  @override
-  String get iosPhoneLinkErrorDdiMount => '挂载没成功。已经在用的其他镜像不会被替换。';
-
-  @override
-  String get iosPhoneLinkErrorClipboardChanged => '之后又复制过别的内容，所以没有恢复。';
-
-  @override
-  String get iosPhoneLinkFaulted => '上一次连接没能确认已经关掉';
-
-  @override
-  String get iosPhoneLinkFaultedHint => '为避免两条连接同时控机，已暂停新连接。\n\n若旧连接稍后确认关闭会自动恢复；若一直未恢复，请从后台划掉 App 并重新打开。';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -21496,19 +21315,10 @@ class L10nZh extends L10n {
   String get phoneSkillReplaySendUncertain => '路线消息发送结果未确认，未自动重放。请回原对话核对。';
 
   @override
-  String get phoneIosServiceTitle => 'iOS 自动化服务';
-
-  @override
-  String get phoneIosServiceHint => '授权后按需启动；任务结束自动停服，系统的「Automation Running」提示随之消失。';
-
-  @override
-  String get phoneIosSetupHint => '保持 LocalDevVPN 已连接，首次使用时允许 30 分钟操控。';
-
-  @override
   String get phoneIosReturnHint => '任务完成后回到当前对话，并停止手机操控服务。';
 
   @override
-  String get phoneIosNeedsSetup => '运行器未就绪，请检查本机引擎和开发者环境配置。';
+  String get phoneIosNeedsSetup => '等待配对 iCTRL';
 
   @override
   String get phoneTaskResultReady => '任务完成 · 查看结果';

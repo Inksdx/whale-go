@@ -579,9 +579,6 @@
   "phoneSkillReplayQueue": "Enviar ruta (en cola)",
   "phoneSkillReplayQueued": "Mensaje de ruta aceptado o en cola; aún no indica ejecución exitosa.",
   "phoneSkillReplaySendUncertain": "No se confirmó el envío del mensaje de ruta; no se reprodujo automáticamente. Revísalo en el chat original.",
-  "phoneIosServiceTitle": "Servicio de automatización de iOS",
-  "phoneIosServiceHint": "Se inicia bajo demanda tras tu autorización y se detiene al terminar, eliminando el aviso del sistema \"Automation Running\".",
-  "phoneIosSetupHint": "Mantén conectado LocalDevVPN; la primera vez permite el control durante 30 minutos.",
   "phoneIosReturnHint": "Vuelve a esta conversación al finalizar la tarea y detén el servicio de Control del teléfono.",
-  "phoneIosNeedsSetup": "El ejecutor no está listo; revisa el motor local y la configuración de desarrollador."
+  "phoneIosNeedsSetup": "Pendiente de emparejar con iCTRL"
 }

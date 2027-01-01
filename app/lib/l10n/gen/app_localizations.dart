@@ -3298,7 +3298,7 @@ abstract class L10n {
   /// No description provided for @activityTipIosPhoneControl.
   ///
   /// In zh, this message translates to:
-  /// **'手机操控支持本机开发者连接'**
+  /// **'手机操控通过 iCTRL 帮你操作手机'**
   String get activityTipIosPhoneControl;
 
   /// No description provided for @activityTipOhosSystemActions.
@@ -31205,244 +31205,10 @@ abstract class L10n {
   /// **'Linux 环境还在使用。等命令停下再试，不行就重新打开 App。'**
   String get iosLinuxErrorBusy;
 
-  /// No description provided for @iosPhoneLinkTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机连接'**
-  String get iosPhoneLinkTitle;
-
-  /// No description provided for @iosPhoneLinkIntro.
-  ///
-  /// In zh, this message translates to:
-  /// **'通过本机开发者服务读屏、点按与输入，无需一直连电脑。请先开启开发者模式，并接通 LocalDevVPN。\n\n每个任务首次授权一次，单次最长 30 分钟，可随时暂停。'**
-  String get iosPhoneLinkIntro;
-
-  /// No description provided for @iosPhoneLinkUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'需要 iOS 17 或更高版本。'**
-  String get iosPhoneLinkUnavailable;
-
-  /// No description provided for @iosPhoneLinkStepPairing.
-  ///
-  /// In zh, this message translates to:
-  /// **'导入配对凭据'**
-  String get iosPhoneLinkStepPairing;
-
-  /// No description provided for @iosPhoneLinkPairingHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'用 Mac 或 Windows 电脑生成的远程配对文件（.plist）'**
-  String get iosPhoneLinkPairingHint;
-
-  /// No description provided for @iosPhoneLinkPairingDevice.
-  ///
-  /// In zh, this message translates to:
-  /// **'已记住在这台手机上'**
-  String get iosPhoneLinkPairingDevice;
-
-  /// No description provided for @iosPhoneLinkPairingSession.
-  ///
-  /// In zh, this message translates to:
-  /// **'只用这一次，退出 App 后清除'**
-  String get iosPhoneLinkPairingSession;
-
-  /// No description provided for @iosPhoneLinkPairingLocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机解锁后才能读取保存的凭据'**
-  String get iosPhoneLinkPairingLocked;
-
-  /// No description provided for @iosPhoneLinkPairingUnreadable.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存的凭据读不出来，重新导入一次'**
-  String get iosPhoneLinkPairingUnreadable;
-
-  /// No description provided for @iosPhoneLinkImport.
-  ///
-  /// In zh, this message translates to:
-  /// **'导入'**
-  String get iosPhoneLinkImport;
-
-  /// No description provided for @iosPhoneLinkReplace.
-  ///
-  /// In zh, this message translates to:
-  /// **'更换'**
-  String get iosPhoneLinkReplace;
-
-  /// No description provided for @iosPhoneLinkLegacy.
-  ///
-  /// In zh, this message translates to:
-  /// **'发现旧版本留下的配对文件'**
-  String get iosPhoneLinkLegacy;
-
-  /// No description provided for @iosPhoneLinkLegacyHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'迁移时按你选的方式保存，然后删掉旧文件。迁移前不会用它。'**
-  String get iosPhoneLinkLegacyHint;
-
-  /// No description provided for @iosPhoneLinkMigrate.
-  ///
-  /// In zh, this message translates to:
-  /// **'迁移'**
-  String get iosPhoneLinkMigrate;
-
-  /// No description provided for @iosPhoneLinkStepEnable.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开开发者连接'**
-  String get iosPhoneLinkStepEnable;
-
-  /// No description provided for @iosPhoneLinkEnableHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'默认关闭。关掉会立刻停下正在进行的手机任务。'**
-  String get iosPhoneLinkEnableHint;
-
-  /// No description provided for @iosPhoneLinkStepCheck.
-  ///
-  /// In zh, this message translates to:
-  /// **'检查连接'**
-  String get iosPhoneLinkStepCheck;
-
-  /// No description provided for @iosPhoneLinkCheckHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认 VPN、配对和开发者服务都通'**
-  String get iosPhoneLinkCheckHint;
-
-  /// No description provided for @iosPhoneLinkCheck.
-  ///
-  /// In zh, this message translates to:
-  /// **'检查'**
-  String get iosPhoneLinkCheck;
-
-  /// No description provided for @iosPhoneLinkChecked.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接正常'**
-  String get iosPhoneLinkChecked;
-
-  /// No description provided for @iosPhoneLinkReadOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接正常，可读屏和打开应用；点按、滚动和输入需使用 XCTest 增强'**
-  String get iosPhoneLinkReadOnly;
-
-  /// No description provided for @iosPhoneLinkErrorServices.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前开发者服务不支持此 CoreDevice 连接（已有镜像时重下未必有效）。\n\n请改用 XCTest 增强或手动操作。'**
-  String get iosPhoneLinkErrorServices;
-
-  /// No description provided for @iosPhoneLinkDdi.
-  ///
-  /// In zh, this message translates to:
-  /// **'开发者镜像'**
-  String get iosPhoneLinkDdi;
-
-  /// No description provided for @iosPhoneLinkDdiHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'部分功能需要，约 17 MB。下载自第三方 DeveloperDiskImage 镜像仓库（非 Apple 官网），经固定哈希校验后再由 Apple 为本机个性化。'**
-  String get iosPhoneLinkDdiHint;
-
-  /// No description provided for @iosPhoneLinkDdiPrepare.
-  ///
-  /// In zh, this message translates to:
-  /// **'准备'**
-  String get iosPhoneLinkDdiPrepare;
-
-  /// No description provided for @iosPhoneLinkDdiMount.
-  ///
-  /// In zh, this message translates to:
-  /// **'挂载'**
-  String get iosPhoneLinkDdiMount;
-
-  /// No description provided for @iosPhoneLinkDdiMounted.
-  ///
-  /// In zh, this message translates to:
-  /// **'已挂载'**
-  String get iosPhoneLinkDdiMounted;
-
-  /// No description provided for @iosPhoneLinkDdiMountedHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'已检测到本机开发者镜像，无需重复下载。'**
-  String get iosPhoneLinkDdiMountedHint;
-
-  /// No description provided for @iosPhoneLinkDdiCachedHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'镜像已缓存在本机。接通 LocalDevVPN 后点「挂载」，由 Apple 个性化并挂载。'**
-  String get iosPhoneLinkDdiCachedHint;
-
-  /// No description provided for @iosPhoneLinkDdiDownloadOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'先下载镜像缓存'**
-  String get iosPhoneLinkDdiDownloadOnly;
-
-  /// No description provided for @iosPhoneLinkDdiDownloadOnlyHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'无需 LocalDevVPN；可先在能访问 GitHub 的网络下下载，再切回 LocalDevVPN 挂载'**
-  String get iosPhoneLinkDdiDownloadOnlyHint;
-
-  /// No description provided for @iosPhoneLinkDdiDownload.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载'**
-  String get iosPhoneLinkDdiDownload;
-
-  /// No description provided for @iosPhoneLinkWorking.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在处理…'**
-  String get iosPhoneLinkWorking;
-
-  /// No description provided for @iosPhoneLinkDownloading.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在下载 {done} / {total}'**
-  String iosPhoneLinkDownloading(String done, String total);
-
-  /// No description provided for @iosPhoneLinkClear.
-  ///
-  /// In zh, this message translates to:
-  /// **'清除配对凭据'**
-  String get iosPhoneLinkClear;
-
-  /// No description provided for @iosPhoneLinkClearHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'同时关掉开发者连接。电脑和「文件」里的原文件需要你自己删。'**
-  String get iosPhoneLinkClearHint;
-
-  /// No description provided for @iosPhoneLinkClearConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'清除配对凭据？'**
-  String get iosPhoneLinkClearConfirm;
-
-  /// No description provided for @iosPhoneLinkEnhanceTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'可选增强'**
-  String get iosPhoneLinkEnhanceTitle;
-
-  /// No description provided for @iosPhoneLinkIctrl.
-  ///
-  /// In zh, this message translates to:
-  /// **'iCTRL'**
-  String get iosPhoneLinkIctrl;
-
   /// No description provided for @iosPhoneLinkIctrlHint.
   ///
   /// In zh, this message translates to:
-  /// **'用已安装的 iCTRL 操控手机，不需要开发者连接的配对和磁盘映像。\n\n有手机任务时 DSH iPhone 自动打开它，任务结束自动关闭；系统可能要求输入锁屏密码。'**
+  /// **'通过你装好的 iCTRL 读屏、点按和输入。有手机任务时 DSH iPhone 自动打开它，任务结束自动关闭；系统可能要求输入锁屏密码。\n\n每个任务首次授权一次，最长 30 分钟，可随时暂停。手机重启后，要先连一次电脑，重新挂载 iCTRL 用的开发者组件。'**
   String get iosPhoneLinkIctrlHint;
 
   /// No description provided for @iosPhoneLinkIctrlPending.
@@ -31463,52 +31229,10 @@ abstract class L10n {
   /// **'iCTRL 配对没有完成。请长按它的配对通知并点 Allow，再试一次。'**
   String get iosPhoneLinkErrorIctrlPairing;
 
-  /// No description provided for @iosPhoneLinkXctest.
-  ///
-  /// In zh, this message translates to:
-  /// **'XCTest 增强'**
-  String get iosPhoneLinkXctest;
-
-  /// No description provided for @iosPhoneLinkXctestHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'需另装并签名 PhoneRunner 以读取界面元素，关闭时用本机连接。\n\n部分 App 可能要求重登或拒用。'**
-  String get iosPhoneLinkXctestHint;
-
-  /// No description provided for @iosPhoneLinkClipboardTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'回到 App 恢复原剪贴板'**
-  String get iosPhoneLinkClipboardTitle;
-
-  /// No description provided for @iosPhoneLinkClipboardHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入时临时借用了剪贴板，请确认目标 App 已粘贴完毕或取消后再恢复。'**
-  String get iosPhoneLinkClipboardHint;
-
-  /// No description provided for @iosPhoneLinkClipboardRestore.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复'**
-  String get iosPhoneLinkClipboardRestore;
-
-  /// No description provided for @iosPhoneLinkClipboardOverwrite.
-  ///
-  /// In zh, this message translates to:
-  /// **'仍要恢复，覆盖现在的剪贴板'**
-  String get iosPhoneLinkClipboardOverwrite;
-
-  /// No description provided for @iosPhoneLinkClipboardDiscard.
-  ///
-  /// In zh, this message translates to:
-  /// **'丢弃保存的旧剪贴板'**
-  String get iosPhoneLinkClipboardDiscard;
-
   /// No description provided for @iosPhoneLinkErrorBusy.
   ///
   /// In zh, this message translates to:
-  /// **'另一项连接准备仍在进行。请回「本机连接」点取消，确认 LocalDevVPN 接通后再检查。'**
+  /// **'另一项准备还没完成，稍等一下再试。'**
   String get iosPhoneLinkErrorBusy;
 
   /// No description provided for @iosPhoneLinkErrorForeground.
@@ -31516,30 +31240,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'要在 App 打开、手机解锁时操作。'**
   String get iosPhoneLinkErrorForeground;
-
-  /// No description provided for @iosPhoneLinkErrorPairingInvalid.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个文件不是可用的远程配对凭据。'**
-  String get iosPhoneLinkErrorPairingInvalid;
-
-  /// No description provided for @iosPhoneLinkErrorStorage.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存失败：「记住在这台手机上」需设手机锁屏密码。'**
-  String get iosPhoneLinkErrorStorage;
-
-  /// No description provided for @iosPhoneLinkErrorPairingRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'先导入配对凭据。'**
-  String get iosPhoneLinkErrorPairingRequired;
-
-  /// No description provided for @iosPhoneLinkErrorTunnel.
-  ///
-  /// In zh, this message translates to:
-  /// **'连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。'**
-  String get iosPhoneLinkErrorTunnel;
 
   /// No description provided for @iosSpeechCallEndNoRecognizer.
   ///
@@ -31552,60 +31252,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'当前连接无法用已登录账号识别录音（如经 DSH Remote 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
   String get iosSpeechCallEndNoRecognizerSignedIn;
-
-  /// No description provided for @iosPhoneLinkErrorPairingRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机不认这份配对凭据。重新生成一份再导入。'**
-  String get iosPhoneLinkErrorPairingRejected;
-
-  /// No description provided for @iosPhoneLinkErrorDdiNeeded.
-  ///
-  /// In zh, this message translates to:
-  /// **'需要先准备开发者镜像。'**
-  String get iosPhoneLinkErrorDdiNeeded;
-
-  /// No description provided for @iosPhoneLinkErrorDdiDownload.
-  ///
-  /// In zh, this message translates to:
-  /// **'镜像下载没成功。检查网络后再试。'**
-  String get iosPhoneLinkErrorDdiDownload;
-
-  /// No description provided for @iosPhoneLinkErrorDdiIntegrity.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载的镜像没通过校验，已经丢掉了。'**
-  String get iosPhoneLinkErrorDdiIntegrity;
-
-  /// No description provided for @iosPhoneLinkErrorDdiUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有适合这台手机型号或系统版本的镜像。'**
-  String get iosPhoneLinkErrorDdiUnsupported;
-
-  /// No description provided for @iosPhoneLinkErrorDdiMount.
-  ///
-  /// In zh, this message translates to:
-  /// **'挂载没成功。已经在用的其他镜像不会被替换。'**
-  String get iosPhoneLinkErrorDdiMount;
-
-  /// No description provided for @iosPhoneLinkErrorClipboardChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'之后又复制过别的内容，所以没有恢复。'**
-  String get iosPhoneLinkErrorClipboardChanged;
-
-  /// No description provided for @iosPhoneLinkFaulted.
-  ///
-  /// In zh, this message translates to:
-  /// **'上一次连接没能确认已经关掉'**
-  String get iosPhoneLinkFaulted;
-
-  /// No description provided for @iosPhoneLinkFaultedHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'为避免两条连接同时控机，已暂停新连接。\n\n若旧连接稍后确认关闭会自动恢复；若一直未恢复，请从后台划掉 App 并重新打开。'**
-  String get iosPhoneLinkFaultedHint;
 
   /// No description provided for @iosPhoneLinkErrorOther.
   ///
@@ -39491,24 +39137,6 @@ abstract class L10n {
   /// **'路线消息发送结果未确认，未自动重放。请回原对话核对。'**
   String get phoneSkillReplaySendUncertain;
 
-  /// No description provided for @phoneIosServiceTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'iOS 自动化服务'**
-  String get phoneIosServiceTitle;
-
-  /// No description provided for @phoneIosServiceHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'授权后按需启动；任务结束自动停服，系统的「Automation Running」提示随之消失。'**
-  String get phoneIosServiceHint;
-
-  /// No description provided for @phoneIosSetupHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'保持 LocalDevVPN 已连接，首次使用时允许 30 分钟操控。'**
-  String get phoneIosSetupHint;
-
   /// No description provided for @phoneIosReturnHint.
   ///
   /// In zh, this message translates to:
@@ -39518,7 +39146,7 @@ abstract class L10n {
   /// No description provided for @phoneIosNeedsSetup.
   ///
   /// In zh, this message translates to:
-  /// **'运行器未就绪，请检查本机引擎和开发者环境配置。'**
+  /// **'等待配对 iCTRL'**
   String get phoneIosNeedsSetup;
 
   /// No description provided for @phoneTaskResultReady.

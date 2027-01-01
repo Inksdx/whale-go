@@ -445,7 +445,7 @@
   "activityTipIosLiveActivity": "Живая активность показывает ход на Dynamic Island",
   "activityTipIosPetPip": "Режим «Картинка в картинке» покажет статус в фоне",
   "activityTipIosLinux": "В локальный движок можно добавить Alpine Linux",
-  "activityTipIosPhoneControl": "Управление телефоном работает через локальную связь разработчика",
+  "activityTipIosPhoneControl": "Управление телефоном работает через iCTRL",
   "activityTipOhosSystemActions": "Системные действия помогут открыть приложения и дела",
   "activityTipOhosLinux": "Включите Linux в настройках для работы в CLI",
   "activityTipOhosWidget": "Добавьте виджет Комнаты компаньона на рабочий стол"

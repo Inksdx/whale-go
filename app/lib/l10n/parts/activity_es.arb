@@ -445,7 +445,7 @@
   "activityTipIosLiveActivity": "Sigue el progreso en la Isla Dinámica",
   "activityTipIosPetPip": "Usa PiP de mascota al cambiar de app",
   "activityTipIosLinux": "Agrega Alpine Linux en el motor local",
-  "activityTipIosPhoneControl": "Control del teléfono usa enlace de desarrollo",
+  "activityTipIosPhoneControl": "El control del teléfono funciona con iCTRL",
   "activityTipOhosSystemActions": "Acciones del sistema abre apps por ti",
   "activityTipOhosLinux": "Activa Linux en Ajustes para usar CLI",
   "activityTipOhosWidget": "Fija la tarjeta del compañero en el inicio"

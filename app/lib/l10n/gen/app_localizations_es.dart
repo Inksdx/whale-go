@@ -1833,7 +1833,7 @@ class L10nEs extends L10n {
   String get activityTipIosLinux => 'Agrega Alpine Linux en el motor local';
 
   @override
-  String get activityTipIosPhoneControl => 'Control del teléfono usa enlace de desarrollo';
+  String get activityTipIosPhoneControl => 'El control del teléfono funciona con iCTRL';
 
   @override
   String get activityTipOhosSystemActions => 'Acciones del sistema abre apps por ti';
@@ -18016,138 +18016,8 @@ class L10nEs extends L10n {
       'Linux sigue en uso. Espera a que termine el comando e inténtalo de nuevo, o reabre la app.';
 
   @override
-  String get iosPhoneLinkTitle => 'Conexión local';
-
-  @override
-  String get iosPhoneLinkIntro =>
-      'Lee la pantalla, toca y escribe mediante los servicios de desarrollador de este iPhone, sin depender de un equipo. Activa primero el Modo de desarrollador y conecta LocalDevVPN.\n\nCada tarea se autoriza una vez hasta por 30 minutos y puedes pausarla en cualquier momento.';
-
-  @override
-  String get iosPhoneLinkUnavailable => 'Requiere iOS 17 o posterior.';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'Importar credencial de emparejamiento';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'Archivo de emparejamiento remoto (.plist) generado en un equipo Mac o Windows';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'Guardada en este teléfono';
-
-  @override
-  String get iosPhoneLinkPairingSession => 'Solo esta vez; se borra al cerrar la app';
-
-  @override
-  String get iosPhoneLinkPairingLocked => 'Desbloquea el teléfono para leer la credencial guardada';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => 'No se puede leer la credencial guardada. Vuelve a importarla.';
-
-  @override
-  String get iosPhoneLinkImport => 'Importar';
-
-  @override
-  String get iosPhoneLinkReplace => 'Reemplazar';
-
-  @override
-  String get iosPhoneLinkLegacy => 'Se encontró un archivo de emparejamiento de una versión anterior';
-
-  @override
-  String get iosPhoneLinkLegacyHint =>
-      'Al migrarlo se guardará del modo que elijas y se eliminará el archivo antiguo. No se usará hasta entonces.';
-
-  @override
-  String get iosPhoneLinkMigrate => 'Migrar';
-
-  @override
-  String get iosPhoneLinkStepEnable => 'Activar conexión de desarrollador';
-
-  @override
-  String get iosPhoneLinkEnableHint =>
-      'Desactivada por defecto. Desactivarla detiene de inmediato cualquier tarea del teléfono en curso.';
-
-  @override
-  String get iosPhoneLinkStepCheck => 'Comprobar conexión';
-
-  @override
-  String get iosPhoneLinkCheckHint =>
-      'Verifica que la VPN, el emparejamiento y los servicios de desarrollador funcionen';
-
-  @override
-  String get iosPhoneLinkCheck => 'Comprobar';
-
-  @override
-  String get iosPhoneLinkChecked => 'Conexión correcta';
-
-  @override
-  String get iosPhoneLinkReadOnly =>
-      'Conexión correcta para leer la pantalla y abrir apps; tocar, desplazar y escribir requieren la mejora XCTest';
-
-  @override
-  String get iosPhoneLinkErrorServices =>
-      'Los servicios de desarrollador no admiten esta conexión CoreDevice (volver a descargar la imagen si ya está montada puede no ayudar).\n\nUsa la mejora XCTest o toma el control manualmente.';
-
-  @override
-  String get iosPhoneLinkDdi => 'Imagen de disco de desarrollador';
-
-  @override
-  String get iosPhoneLinkDdiHint =>
-      'Necesaria para algunas funciones (~17 MB). Se descarga desde el espejo de terceros DeveloperDiskImage (no de Apple), se verifica con un hash fijo y luego Apple la personaliza para este iPhone.';
-
-  @override
-  String get iosPhoneLinkDdiPrepare => 'Preparar';
-
-  @override
-  String get iosPhoneLinkDdiMount => 'Montar';
-
-  @override
-  String get iosPhoneLinkDdiMounted => 'Montada';
-
-  @override
-  String get iosPhoneLinkDdiMountedHint =>
-      'Se detectó una imagen de desarrollador montada en este iPhone; no hace falta descargarla de nuevo.';
-
-  @override
-  String get iosPhoneLinkDdiCachedHint =>
-      'Imagen en caché en este teléfono. Conecta LocalDevVPN y toca \"Montar\" para personalizarla con Apple y montarla.';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnly => 'Descargar caché de imagen primero';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnlyHint =>
-      'No requiere LocalDevVPN; descárgala primero en una red con acceso a GitHub y luego cambia a LocalDevVPN para montarla.';
-
-  @override
-  String get iosPhoneLinkDdiDownload => 'Descargar';
-
-  @override
-  String get iosPhoneLinkWorking => 'Procesando…';
-
-  @override
-  String iosPhoneLinkDownloading(String done, String total) {
-    return 'Descargando $done / $total';
-  }
-
-  @override
-  String get iosPhoneLinkClear => 'Borrar credencial de emparejamiento';
-
-  @override
-  String get iosPhoneLinkClearHint =>
-      'También desactiva la conexión de desarrollador. Deberás eliminar manualmente las copias en tu equipo o en Archivos.';
-
-  @override
-  String get iosPhoneLinkClearConfirm => '¿Borrar la credencial de emparejamiento?';
-
-  @override
-  String get iosPhoneLinkEnhanceTitle => 'Mejora opcional';
-
-  @override
-  String get iosPhoneLinkIctrl => 'iCTRL';
-
-  @override
   String get iosPhoneLinkIctrlHint =>
-      'Controla el teléfono con el iCTRL que instalaste, sin emparejamiento de desarrollador ni imagen de disco.\n\nDSH iPhone lo abre cuando una tarea lo necesita y lo cierra al terminar. iOS puede pedir tu código.';
+      'Lee la pantalla, toca y escribe mediante el iCTRL que instalaste. DSH iPhone lo abre para una tarea y lo cierra al terminar; iOS puede pedir tu código.\n\nCada tarea se autoriza una vez hasta por 30 minutos y puedes pausarla cuando quieras. Tras reiniciar el teléfono, conéctalo una vez a un ordenador para montar los componentes de desarrollador que necesita iCTRL.';
 
   @override
   String get iosPhoneLinkIctrlPending =>
@@ -18161,48 +18031,11 @@ class L10nEs extends L10n {
       'El emparejamiento con iCTRL no terminó. Mantén pulsada su notificación, toca Allow e inténtalo de nuevo.';
 
   @override
-  String get iosPhoneLinkXctest => 'Mejora XCTest';
-
-  @override
-  String get iosPhoneLinkXctestHint =>
-      'Requiere instalar y firmar PhoneRunner aparte para leer elementos de la interfaz; al desactivarla se usa la conexión local.\n\nAlgunas apps pueden pedirte iniciar sesión de nuevo o rechazarla.';
-
-  @override
-  String get iosPhoneLinkClipboardTitle => 'Restaurar portapapeles original';
-
-  @override
-  String get iosPhoneLinkClipboardHint =>
-      'Se usó temporalmente el portapapeles para escribir. Confirma que la otra app terminó o canceló el pegado antes de restaurarlo.';
-
-  @override
-  String get iosPhoneLinkClipboardRestore => 'Restaurar';
-
-  @override
-  String get iosPhoneLinkClipboardOverwrite => 'Restaurar de todos modos y sobrescribir el portapapeles actual';
-
-  @override
-  String get iosPhoneLinkClipboardDiscard => 'Descartar el portapapeles guardado';
-
-  @override
   String get iosPhoneLinkErrorBusy =>
-      'Otro paso de conexión sigue en curso. Vuelve a \"Conexión local\", toca Cancelar, confirma que LocalDevVPN esté conectado y vuelve a comprobar.';
+      'Otro paso de preparación sigue en curso. Espera un momento e inténtalo de nuevo.';
 
   @override
   String get iosPhoneLinkErrorForeground => 'Realiza esta acción con la app abierta y el teléfono desbloqueado.';
-
-  @override
-  String get iosPhoneLinkErrorPairingInvalid => 'Este archivo no es una credencial de emparejamiento remoto válida.';
-
-  @override
-  String get iosPhoneLinkErrorStorage =>
-      'No se pudo guardar: \"Guardada en este teléfono\" requiere un código de bloqueo en el dispositivo.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => 'Importa primero una credencial de emparejamiento.';
-
-  @override
-  String get iosPhoneLinkErrorTunnel =>
-      'No se puede conectar con los servicios locales. Verifica que LocalDevVPN esté conectado y el Modo de desarrollador activado, y vuelve a comprobar.';
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
@@ -18211,37 +18044,6 @@ class L10nEs extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
       'Esta conexión no puede usar tu cuenta iniciada para transcribir audio (por ejemplo, a través de DSH Remote).\n\nAñade una clave API de DeepSeek u otro servicio en la nube (iOS aún no admite modelos de voz locales).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected =>
-      'El teléfono no aceptó esta credencial de emparejamiento. Genera una nueva y vuelve a importarla.';
-
-  @override
-  String get iosPhoneLinkErrorDdiNeeded => 'Primero debes preparar la imagen de disco de desarrollador.';
-
-  @override
-  String get iosPhoneLinkErrorDdiDownload => 'Error al descargar la imagen. Comprueba tu red e inténtalo de nuevo.';
-
-  @override
-  String get iosPhoneLinkErrorDdiIntegrity => 'La imagen descargada no pasó la verificación y se descartó.';
-
-  @override
-  String get iosPhoneLinkErrorDdiUnsupported =>
-      'No hay una imagen compatible para el modelo o la versión de iOS de este teléfono.';
-
-  @override
-  String get iosPhoneLinkErrorDdiMount => 'No se pudo montar la imagen. No se reemplazará ninguna imagen ya en uso.';
-
-  @override
-  String get iosPhoneLinkErrorClipboardChanged =>
-      'Se copió otro contenido después, por lo que no se restauró el portapapeles.';
-
-  @override
-  String get iosPhoneLinkFaulted => 'La conexión anterior no confirmó su cierre';
-
-  @override
-  String get iosPhoneLinkFaultedHint =>
-      'Se pausaron las nuevas conexiones para evitar que dos sesiones controlen el teléfono a la vez.\n\nSi la sesión anterior se cierra, se recuperará automáticamente; si permanece bloqueada, cierra la app desde segundo plano y vuelve a abrirla.';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -22770,22 +22572,11 @@ class L10nEs extends L10n {
       'No se confirmó el envío del mensaje de ruta; no se reprodujo automáticamente. Revísalo en el chat original.';
 
   @override
-  String get phoneIosServiceTitle => 'Servicio de automatización de iOS';
-
-  @override
-  String get phoneIosServiceHint =>
-      'Se inicia bajo demanda tras tu autorización y se detiene al terminar, eliminando el aviso del sistema \"Automation Running\".';
-
-  @override
-  String get phoneIosSetupHint => 'Mantén conectado LocalDevVPN; la primera vez permite el control durante 30 minutos.';
-
-  @override
   String get phoneIosReturnHint =>
       'Vuelve a esta conversación al finalizar la tarea y detén el servicio de Control del teléfono.';
 
   @override
-  String get phoneIosNeedsSetup =>
-      'El ejecutor no está listo; revisa el motor local y la configuración de desarrollador.';
+  String get phoneIosNeedsSetup => 'Pendiente de emparejar con iCTRL';
 
   @override
   String get phoneTaskResultReady => 'Tarea completada · Ver resultado';

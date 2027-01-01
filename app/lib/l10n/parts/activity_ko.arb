@@ -445,7 +445,7 @@
   "activityTipIosLiveActivity": "실시간 알림을 켜면 다이내믹 아일랜드에서 진행 상황을 봐요",
   "activityTipIosPetPip": "펫 화면 속 화면을 켜면 앱을 전환해도 상태를 볼 수 있어요",
   "activityTipIosLinux": "로컬 엔진에 Alpine Linux 환경을 추가할 수 있어요",
-  "activityTipIosPhoneControl": "휴대폰 제어는 로컬 개발자 연결을 지원해요",
+  "activityTipIosPhoneControl": "휴대폰 제어는 iCTRL을 통해 작동해요",
   "activityTipOhosSystemActions": "시스템 작업을 켜면 앱 열기와 일정 설정을 도와줘요",
   "activityTipOhosLinux": "설정에서 Linux 환경을 켜고 명령줄을 실행해 보세요",
   "activityTipOhosWidget": "컴패니언 하우스 홈 화면 카드를 추가해 한 번에 들어가요"

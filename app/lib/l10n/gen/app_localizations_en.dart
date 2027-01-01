@@ -1810,7 +1810,7 @@ class L10nEn extends L10n {
   String get activityTipIosLinux => 'Add Alpine Linux in Local Engine';
 
   @override
-  String get activityTipIosPhoneControl => 'Phone Control uses local dev link';
+  String get activityTipIosPhoneControl => 'Phone Control works through iCTRL';
 
   @override
   String get activityTipOhosSystemActions => 'System Actions opens apps for you';
@@ -17809,135 +17809,8 @@ class L10nEn extends L10n {
   String get iosLinuxErrorBusy => 'Linux is still in use. Try again once the command stops, or reopen the app.';
 
   @override
-  String get iosPhoneLinkTitle => 'On-device connection';
-
-  @override
-  String get iosPhoneLinkIntro =>
-      'Reads the screen, taps, and types via this iPhone\'s developer services—no computer needed. Turn on Developer Mode and connect LocalDevVPN first.\n\nApprove each task once for up to 30 minutes; pause anytime.';
-
-  @override
-  String get iosPhoneLinkUnavailable => 'Needs iOS 17 or later.';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'Import a pairing record';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'A remote pairing file (.plist) made on a Mac or Windows computer';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'Kept on this phone';
-
-  @override
-  String get iosPhoneLinkPairingSession => 'This time only, cleared when the app quits';
-
-  @override
-  String get iosPhoneLinkPairingLocked => 'The saved record can be read once the phone is unlocked';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => 'The saved record can\'t be read. Import it again.';
-
-  @override
-  String get iosPhoneLinkImport => 'Import';
-
-  @override
-  String get iosPhoneLinkReplace => 'Replace';
-
-  @override
-  String get iosPhoneLinkLegacy => 'A pairing file from an earlier version was found';
-
-  @override
-  String get iosPhoneLinkLegacyHint =>
-      'Moving it saves it the way you choose, then deletes the old file. It isn\'t used until then.';
-
-  @override
-  String get iosPhoneLinkMigrate => 'Move';
-
-  @override
-  String get iosPhoneLinkStepEnable => 'Turn on the developer connection';
-
-  @override
-  String get iosPhoneLinkEnableHint => 'Off by default. Turning it off stops any phone task at once.';
-
-  @override
-  String get iosPhoneLinkStepCheck => 'Check the connection';
-
-  @override
-  String get iosPhoneLinkCheckHint => 'Confirms the VPN, pairing and developer services all work';
-
-  @override
-  String get iosPhoneLinkCheck => 'Check';
-
-  @override
-  String get iosPhoneLinkChecked => 'The connection works';
-
-  @override
-  String get iosPhoneLinkReadOnly =>
-      'Connected for screen reading and opening apps; tapping, scrolling and typing need XCTest enhancement';
-
-  @override
-  String get iosPhoneLinkErrorServices =>
-      'Developer services don\'t support this CoreDevice connection (redownloading may not help if mounted).\n\nUse XCTest enhancement or take over manually.';
-
-  @override
-  String get iosPhoneLinkDdi => 'Developer disk image';
-
-  @override
-  String get iosPhoneLinkDdiHint =>
-      'Needed for some features (~17 MB). Downloaded from the third-party DeveloperDiskImage mirror (not Apple), verified by fixed hash, then personalized for this iPhone by Apple.';
-
-  @override
-  String get iosPhoneLinkDdiPrepare => 'Prepare';
-
-  @override
-  String get iosPhoneLinkDdiMount => 'Mount';
-
-  @override
-  String get iosPhoneLinkDdiMounted => 'Mounted';
-
-  @override
-  String get iosPhoneLinkDdiMountedHint => 'Developer disk image is mounted on this iPhone.';
-
-  @override
-  String get iosPhoneLinkDdiCachedHint =>
-      'Image cached on this phone. Connect LocalDevVPN and tap Mount to personalize and mount.';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnly => 'Download image cache first';
-
-  @override
-  String get iosPhoneLinkDdiDownloadOnlyHint =>
-      'Doesn\'t need LocalDevVPN. Download while GitHub is reachable, then switch to LocalDevVPN to mount.';
-
-  @override
-  String get iosPhoneLinkDdiDownload => 'Download';
-
-  @override
-  String get iosPhoneLinkWorking => 'Working…';
-
-  @override
-  String iosPhoneLinkDownloading(String done, String total) {
-    return 'Downloading $done of $total';
-  }
-
-  @override
-  String get iosPhoneLinkClear => 'Clear the pairing record';
-
-  @override
-  String get iosPhoneLinkClearHint =>
-      'Also turns the developer connection off. Copies on your computer or in Files are yours to delete.';
-
-  @override
-  String get iosPhoneLinkClearConfirm => 'Clear the pairing record?';
-
-  @override
-  String get iosPhoneLinkEnhanceTitle => 'Optional';
-
-  @override
-  String get iosPhoneLinkIctrl => 'iCTRL';
-
-  @override
   String get iosPhoneLinkIctrlHint =>
-      'Controls the phone through the iCTRL you installed, with no developer pairing or disk image.\n\nDSH iPhone opens it when a phone task needs it and closes it when the task ends. iOS may ask for your passcode.';
+      'Reads the screen, taps and types through the iCTRL you installed. DSH iPhone opens it for a phone task and closes it when the task ends; iOS may ask for your passcode.\n\nApprove each task once for up to 30 minutes; pause anytime. After the phone restarts, connect it to a computer once to mount the developer components iCTRL needs.';
 
   @override
   String get iosPhoneLinkIctrlPending =>
@@ -17951,47 +17824,10 @@ class L10nEn extends L10n {
       'iCTRL pairing did not finish. Long-press its pairing notification, tap Allow, then try again.';
 
   @override
-  String get iosPhoneLinkXctest => 'XCTest enhancement';
-
-  @override
-  String get iosPhoneLinkXctestHint =>
-      'Needs PhoneRunner installed and signed separately to read UI elements; uses on-device connection when off.\n\nSome apps may require re-login or refuse.';
-
-  @override
-  String get iosPhoneLinkClipboardTitle => 'Restore your clipboard';
-
-  @override
-  String get iosPhoneLinkClipboardHint =>
-      'Typing temporarily used the clipboard. Confirm the other app finished or cancelled pasting before restoring.';
-
-  @override
-  String get iosPhoneLinkClipboardRestore => 'Restore';
-
-  @override
-  String get iosPhoneLinkClipboardOverwrite => 'Restore anyway, replacing what is there now';
-
-  @override
-  String get iosPhoneLinkClipboardDiscard => 'Discard the saved clipboard';
-
-  @override
-  String get iosPhoneLinkErrorBusy =>
-      'Another setup step is still running. Return to “On-device connection”, tap Cancel, confirm LocalDevVPN is connected, and check again.';
+  String get iosPhoneLinkErrorBusy => 'Another setup step is still running. Wait a moment and try again.';
 
   @override
   String get iosPhoneLinkErrorForeground => 'Do this with the app open and the phone unlocked.';
-
-  @override
-  String get iosPhoneLinkErrorPairingInvalid => 'This file isn\'t a usable remote pairing record.';
-
-  @override
-  String get iosPhoneLinkErrorStorage => 'Save failed: “Kept on this phone” requires a device passcode.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => 'Import a pairing record first.';
-
-  @override
-  String get iosPhoneLinkErrorTunnel =>
-      'Can\'t reach on-device services. Confirm LocalDevVPN is connected and Developer Mode is on, then check again.';
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
@@ -18000,35 +17836,6 @@ class L10nEn extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
       'This connection can\'t use your signed-in account for call audio (e.g., via DSH Remote).\n\nAdd a DeepSeek API key or another cloud recognizer (local voice models aren\'t available on iOS yet).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected =>
-      'The phone didn\'t accept this pairing record. Make a new one and import it.';
-
-  @override
-  String get iosPhoneLinkErrorDdiNeeded => 'The developer disk image needs preparing first.';
-
-  @override
-  String get iosPhoneLinkErrorDdiDownload => 'The download didn\'t work. Check the network and try again.';
-
-  @override
-  String get iosPhoneLinkErrorDdiIntegrity => 'The downloaded image failed its check and was thrown away.';
-
-  @override
-  String get iosPhoneLinkErrorDdiUnsupported => 'There\'s no image for this phone\'s model or iOS version.';
-
-  @override
-  String get iosPhoneLinkErrorDdiMount => 'Mounting didn\'t work. An image already in use isn\'t replaced.';
-
-  @override
-  String get iosPhoneLinkErrorClipboardChanged => 'Something else was copied since, so it wasn\'t restored.';
-
-  @override
-  String get iosPhoneLinkFaulted => 'The last connection didn\'t confirm it closed';
-
-  @override
-  String get iosPhoneLinkFaultedHint =>
-      'New connections are paused so two sessions never control the phone at once.\n\nThis clears once the previous session closes; if it stays stuck, force-quit and reopen the app.';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -22489,21 +22296,11 @@ class L10nEn extends L10n {
   String get phoneSkillReplaySendUncertain => 'Route delivery unconfirmed; not auto-replayed. Check the original chat.';
 
   @override
-  String get phoneIosServiceTitle => 'iOS automation service';
-
-  @override
-  String get phoneIosServiceHint =>
-      'Starts on demand after approval and stops when done, clearing the system “Automation Running” banner.';
-
-  @override
-  String get phoneIosSetupHint => 'Keep LocalDevVPN connected. On first use, allow control for 30 minutes.';
-
-  @override
   String get phoneIosReturnHint =>
       'Return to this conversation when the task finishes, then stop the phone-control service.';
 
   @override
-  String get phoneIosNeedsSetup => 'Runner not ready. Verify the local engine and developer setup.';
+  String get phoneIosNeedsSetup => 'Waiting to pair with iCTRL';
 
   @override
   String get phoneTaskResultReady => 'Task complete · View result';

@@ -861,7 +861,7 @@
   "activityTipIosLiveActivity": "开启实时活动，灵动岛能看进度",
   "activityTipIosPetPip": "开宠物画中画，切后台也能看状态",
   "activityTipIosLinux": "本机引擎可装 Alpine Linux 环境",
-  "activityTipIosPhoneControl": "手机操控支持本机开发者连接",
+  "activityTipIosPhoneControl": "手机操控通过 iCTRL 帮你操作手机",
   "activityTipOhosSystemActions": "开启系统操作，可帮开应用设日程",
   "activityTipOhosLinux": "设置可开 Linux 环境，跑命令行",
   "activityTipOhosWidget": "加伙伴小屋桌面卡片，一键进小屋"
