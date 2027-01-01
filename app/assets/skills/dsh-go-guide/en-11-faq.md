@@ -19,7 +19,7 @@ Export a diagnostics bundle when reporting bugs (version, device, bounded engine
 
 - Local records: keeps only bounded error categories, limited app source locations and voice stages (plus process-exit reasons on Android 11+), never exception bodies, recordings or chat text.
 - Ask the AI: in any local chat, ask it to check the recent crash; supported versions expose a diagnostics tool to read sections on demand without manual exports or Phone control. Safe mode or older runtimes fall back to the published snapshot.
-- **Automatic failure analysis** (off by default): when enabled, and only while foregrounded and connected to the local engine, sends allowlisted version, device/OS, error category, source location, voice stage and exit reason to your local model provider (model charges may apply; chat bodies, recordings, credentials, raw logs and input-method evidence are excluded).
+- **Automatic failure analysis** (off by default, not on iPhone): when enabled, and only while foregrounded and connected to the local engine, sends allowlisted version, device/OS, error category, source location, voice stage and exit reason to your local model provider (model charges may apply; chat bodies, recordings, credentials, raw logs and input-method evidence are excluded).
 - Boundaries: runs in a separate tool-free chat without changing your current chat, applying fixes or posting publicly; matching failures are grouped and failed attempts aren't retried automatically. Disabling it, switching hosts or backgrounding stops new requests (sent data cannot be retracted). If local records can't be read or saved, analysis pauses and offers local-only recovery that skips old failures without resending.
 
 ### Input-method or keyboard problems

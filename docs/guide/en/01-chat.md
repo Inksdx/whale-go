@@ -136,7 +136,7 @@ Tap ⋯ for five rows:
 - **Background activity**: background jobs still running (tap for output), subagents and automations.
 - **Pin**, **Rename**.
 - **Chat settings**: workspace, **Thinking depth**, **Permissions**, **Plan mode** and the agent preset.
-- **More**: **Host**, **Runs on** (choose whether this chat runs commands and reads/writes files on this host or a chosen folder on an SSH host), **Plugins** (all plugin panels; switch along the top when there are several), **Local engine**, **Terminal** and the DSH version, plus entries plugins add.
+- **More**: **Host**, **Runs on** (choose whether this chat runs commands and reads/writes files on this host or a chosen folder on an SSH host), **Plugins** (all plugin panels; switch along the top when there are several), **Local engine**, **Terminal** (on iPhone only while connected to a computer) and the DSH version, plus entries plugins add.
 
 ## Hardware keyboard
 

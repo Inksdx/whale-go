@@ -64,7 +64,7 @@ python3 -m pip --version
 
 如需更换基础系统，请先在停机后将运行环境外的完整文件与家目录做好独立备份（诊断包与导出的对话日志不能当环境备份）；遇到不兼容提示请先保留现场，不要直接重置或卸载 App。
 
-## 工作区索引救援
+## 工作区索引救援（iPhone 没有）
 
 <!-- nav: commonSettings,hubSettingsEngine,workspaceRecoveryEnable -->
 `设置 › 本机引擎 › 启用工作区索引救援`

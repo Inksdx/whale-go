@@ -2,7 +2,7 @@
 
 The conversation's terminal: run commands in the same workspace the agent uses. Commands run on the host — the on-device engine on this phone, or a remote host on your computer or server.
 
-The terminal belongs to the open conversation, so open one first.
+The terminal belongs to the open conversation, so open one first. The iPhone's own engine cannot run a terminal; its entries appear once a computer is connected.
 
 <!-- nav: catalogAllFeatures,catalogTerminal -->
 `All features › Terminal`

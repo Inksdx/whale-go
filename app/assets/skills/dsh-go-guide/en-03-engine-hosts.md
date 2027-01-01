@@ -64,7 +64,7 @@ Upgrades verify architecture, Ubuntu version and Python before adopting an exist
 
 Before a base-system change, take a full external backup while the engine is stopped (diagnostics bundles and exported chat logs are not environment backups). On a compatibility warning, keep the environment intact rather than resetting or uninstalling the app.
 
-## Workspace index recovery
+## Workspace index recovery (not on iPhone)
 
 <!-- nav: commonSettings,hubSettingsEngine,workspaceRecoveryEnable -->
 `Settings › Local engine › Use a recovery workspace index`

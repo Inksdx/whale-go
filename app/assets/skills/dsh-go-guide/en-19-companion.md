@@ -41,6 +41,8 @@ Android-only capabilities:
 
 ## Porch: pairing, visits and postcards
 
+The porch needs a mail server that is not open yet: **Mailbox**, **Neighbors** and **Pairing code** stay hidden, and no card is drafted on its own. Once it opens, it works as described below.
+
 Tap her picture at the room's top left to open **Her**: **Mailbox**, **Neighbors** and **Outfit card** each have a row there, and from them your companion can visit friends across devices.
 
 - **Outfit card**: on first visit she offers **Draft one for her** from her name and persona alone (never touching your chats or memories). Tap any field to edit in place, tap **Try another** to redraft, and tap **Wear this out** to publish (Star holders with a claimed Whale Island automatically carry their numbered stamp).
