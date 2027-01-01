@@ -178,14 +178,19 @@ class SessionsDrawer extends ConsumerWidget {
                 // on the same line at the other side.
                 padding: const EdgeInsets.fromLTRB(20, 14, 10, 10),
                 // Grows with the text size; in a narrow drawer the days give
-                // way (scaled down), the name keeps its size.
+                // way (scaled down), the name keeps its size (up to 1.6x).
                 child: SizedBox(
                   height: topHeight,
                   child: Row(
                     children: [
                       Semantics(
                         header: true,
-                        child: Text('DSH iPhone', style: AppType.wordmark(size: 22, color: theme.colorScheme.onSurface)),
+                        child: Text(
+                          'DSH iPhone',
+                          // Any larger runs past a 320dp drawer.
+                          textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6),
+                          style: AppType.wordmark(size: 22, color: theme.colorScheme.onSurface),
+                        ),
                       ),
                       Expanded(
                         child: Align(
