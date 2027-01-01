@@ -124,13 +124,13 @@ abstract class L10n {
   /// No description provided for @a11yRestoreNotice.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 Whale Go 里关。'**
+  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH iPhone 里关。'**
   String get a11yRestoreNotice;
 
   /// No description provided for @a11yRestoreForceStop.
   ///
   /// In zh, this message translates to:
-  /// **'被强制停止后，重新打开 Whale Go 才能恢复。'**
+  /// **'被强制停止后，重新打开 DSH iPhone 才能恢复。'**
   String get a11yRestoreForceStop;
 
   /// No description provided for @a11yRestoreGrant.
@@ -202,7 +202,7 @@ abstract class L10n {
   /// No description provided for @accessPickTitle.
   ///
   /// In zh, this message translates to:
-  /// **'想让 Whale Go 帮你做哪些事'**
+  /// **'想让 DSH iPhone 帮你做哪些事'**
   String get accessPickTitle;
 
   /// No description provided for @accessPickMessage.
@@ -472,7 +472,7 @@ abstract class L10n {
   /// No description provided for @accessPopupWhy.
   ///
   /// In zh, this message translates to:
-  /// **'手机操控做完能回到 Whale Go'**
+  /// **'手机操控做完能回到 DSH iPhone'**
   String get accessPopupWhy;
 
   /// No description provided for @accessVivoPopupPath.
@@ -3502,7 +3502,7 @@ abstract class L10n {
   /// No description provided for @agentBackendDshSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 自带'**
+  /// **'DSH iPhone 自带'**
   String get agentBackendDshSubtitle;
 
   /// No description provided for @agentBackendDetecting.
@@ -4300,13 +4300,13 @@ abstract class L10n {
   /// No description provided for @agentScanOffPathHint.
   ///
   /// In zh, this message translates to:
-  /// **'这个 CLI 在本机常见工具目录中找到，但不在当前终端的 PATH 中。Whale Go 可以直接调用它。'**
+  /// **'这个 CLI 在本机常见工具目录中找到，但不在当前终端的 PATH 中。DSH iPhone 可以直接调用它。'**
   String get agentScanOffPathHint;
 
   /// No description provided for @agentScanNeedsComponentHint.
   ///
   /// In zh, this message translates to:
-  /// **'已检测到本机 {name} CLI，补装运行组件后即可在 Whale Go 中使用。'**
+  /// **'已检测到本机 {name} CLI，补装运行组件后即可在 DSH iPhone 中使用。'**
   String agentScanNeedsComponentHint(String name);
 
   /// No description provided for @agentScanInstallComponent.
@@ -6058,7 +6058,7 @@ abstract class L10n {
   /// No description provided for @agentHostAutoUpdateHint.
   ///
   /// In zh, this message translates to:
-  /// **'跟随 Whale Go，Agent 空闲时换上新版'**
+  /// **'跟随 DSH iPhone，Agent 空闲时换上新版'**
   String get agentHostAutoUpdateHint;
 
   /// No description provided for @agentHostRemove.
@@ -6532,7 +6532,7 @@ abstract class L10n {
   /// No description provided for @agentSettingsUpdateHint.
   ///
   /// In zh, this message translates to:
-  /// **'这个版本太旧，更新到 Whale Go 适配的版本'**
+  /// **'这个版本太旧，更新到 DSH iPhone 适配的版本'**
   String get agentSettingsUpdateHint;
 
   /// No description provided for @agentSettingsUpdating.
@@ -9502,7 +9502,7 @@ abstract class L10n {
   /// No description provided for @botsProjectHome.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 项目主页'**
+  /// **'DSH iPhone 项目主页'**
   String get botsProjectHome;
 
   /// No description provided for @botsOpenSource.
@@ -14650,7 +14650,7 @@ abstract class L10n {
   /// No description provided for @companionAssistantChooseHint.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里把「Whale Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。'**
+  /// **'在系统设置里把「DSH iPhone 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。'**
   String get companionAssistantChooseHint;
 
   /// No description provided for @companionAssistantSelected.
@@ -19148,7 +19148,7 @@ abstract class L10n {
   /// No description provided for @companionNoticesNeedsAccess.
   ///
   /// In zh, this message translates to:
-  /// **'还差一步：允许 Whale Go 读取通知'**
+  /// **'还差一步：允许 DSH iPhone 读取通知'**
   String get companionNoticesNeedsAccess;
 
   /// No description provided for @companionNoticesAllow.
@@ -20822,7 +20822,7 @@ abstract class L10n {
   /// No description provided for @desktopPairHint.
   ///
   /// In zh, this message translates to:
-  /// **'用手机版 Whale Go 扫一扫'**
+  /// **'用手机版 DSH iPhone 扫一扫'**
   String get desktopPairHint;
 
   /// No description provided for @desktopPairExpires.
@@ -20996,7 +20996,7 @@ abstract class L10n {
   /// No description provided for @desktopWelcome.
   ///
   /// In zh, this message translates to:
-  /// **'欢迎使用 Whale Go'**
+  /// **'欢迎使用 DSH iPhone'**
   String get desktopWelcome;
 
   /// No description provided for @desktopWelcomeText.
@@ -21398,7 +21398,7 @@ abstract class L10n {
   /// No description provided for @desktopPhoneStep1.
   ///
   /// In zh, this message translates to:
-  /// **'打开手机端 Whale Go，进入「设备」页'**
+  /// **'打开手机端 DSH iPhone，进入「设备」页'**
   String get desktopPhoneStep1;
 
   /// No description provided for @desktopPhoneStep2.
@@ -21668,7 +21668,7 @@ abstract class L10n {
   /// No description provided for @desktopRemotePairQrHint.
   ///
   /// In zh, this message translates to:
-  /// **'用手机版 Whale Go 扫一扫，输入手机上显示的 8 位验证码完成绑定'**
+  /// **'用手机版 DSH iPhone 扫一扫，输入手机上显示的 8 位验证码完成绑定'**
   String get desktopRemotePairQrHint;
 
   /// No description provided for @desktopRemotePairClaimedBy.
@@ -21818,7 +21818,7 @@ abstract class L10n {
   /// No description provided for @macMenuAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于 Whale Go'**
+  /// **'关于 DSH iPhone'**
   String get macMenuAbout;
 
   /// No description provided for @macMenuBringAllToFront.
@@ -21872,7 +21872,7 @@ abstract class L10n {
   /// No description provided for @macMenuHide.
   ///
   /// In zh, this message translates to:
-  /// **'隐藏 Whale Go'**
+  /// **'隐藏 DSH iPhone'**
   String get macMenuHide;
 
   /// No description provided for @macMenuHideOthers.
@@ -21896,7 +21896,7 @@ abstract class L10n {
   /// No description provided for @macMenuQuit.
   ///
   /// In zh, this message translates to:
-  /// **'退出 Whale Go'**
+  /// **'退出 DSH iPhone'**
   String get macMenuQuit;
 
   /// No description provided for @macMenuRedo.
@@ -21986,7 +21986,7 @@ abstract class L10n {
   /// No description provided for @desktopWindowTrayTip.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go'**
+  /// **'DSH iPhone'**
   String get desktopWindowTrayTip;
 
   /// No description provided for @desktopWindowTrayCheckUpdate.
@@ -22544,7 +22544,7 @@ abstract class L10n {
   /// No description provided for @engineAccountReturnToDsh.
   ///
   /// In zh, this message translates to:
-  /// **'登录完成后回到 Whale Go'**
+  /// **'登录完成后回到 DSH iPhone'**
   String get engineAccountReturnToDsh;
 
   /// No description provided for @engineAccountFinishingSignIn.
@@ -27062,13 +27062,13 @@ abstract class L10n {
   /// No description provided for @fileSharingMountGuideTitle.
   ///
   /// In zh, this message translates to:
-  /// **'如何挂载 Whale Go 目录'**
+  /// **'如何挂载 DSH iPhone 目录'**
   String get fileSharingMountGuideTitle;
 
   /// No description provided for @fileSharingMountGuideBody.
   ///
   /// In zh, this message translates to:
-  /// **'当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「Whale Go」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。'**
+  /// **'当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「DSH iPhone」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。'**
   String get fileSharingMountGuideBody;
 
   /// No description provided for @fileSharingMountGuideEnableFirst.
@@ -27272,7 +27272,7 @@ abstract class L10n {
   /// No description provided for @harmonyNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → 通知和状态栏 → Whale Go」里开启'**
+  /// **'没能打开系统设置。到「设置 → 通知和状态栏 → DSH iPhone」里开启'**
   String get harmonyNotificationSettingsFailed;
 
   /// No description provided for @harmonySearchUnavailable.
@@ -27536,7 +27536,7 @@ abstract class L10n {
   /// No description provided for @harmonyLiveBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里为 Whale Go 打开通知'**
+  /// **'在系统设置里为 DSH iPhone 打开通知'**
   String get harmonyLiveBlockedText;
 
   /// No description provided for @harmonyAlertsOffTitle.
@@ -29480,7 +29480,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsStorageDenied.
   ///
   /// In zh, this message translates to:
-  /// **'没有拿到存储权限。到系统设置里给 Whale Go 开启「所有文件访问」后再试'**
+  /// **'没有拿到存储权限。到系统设置里给 DSH iPhone 开启「所有文件访问」后再试'**
   String get hubSettingsStorageDenied;
 
   /// No description provided for @hubSettingsRestartRequired.
@@ -30140,7 +30140,7 @@ abstract class L10n {
   /// No description provided for @hubAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于 Whale Go'**
+  /// **'关于 DSH iPhone'**
   String get hubAbout;
 
   /// No description provided for @hubAboutEditionTitle.
@@ -30152,7 +30152,7 @@ abstract class L10n {
   /// No description provided for @hubAboutEditionBody.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 是基于 ccch1mneyyy/dsh-Go 修改的非官方版本，不由原作者发布或维护，按 AGPL-3.0 开源。'**
+  /// **'DSH iPhone 是基于 ccch1mneyyy/dsh-Go 修改的非官方版本，不由原作者发布或维护，按 AGPL-3.0 开源。'**
   String get hubAboutEditionBody;
 
   /// No description provided for @hubAboutOriginal.
@@ -30164,7 +30164,7 @@ abstract class L10n {
   /// No description provided for @hubAboutEditionSource.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 源代码'**
+  /// **'DSH iPhone 源代码'**
   String get hubAboutEditionSource;
 
   /// No description provided for @hubAboutAuthor.
@@ -30344,7 +30344,7 @@ abstract class L10n {
   /// No description provided for @easterEggTicketBody.
   ///
   /// In zh, this message translates to:
-  /// **'谢谢你一路点到这里。Whale Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。'**
+  /// **'谢谢你一路点到这里。DSH iPhone 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。'**
   String get easterEggTicketBody;
 
   /// No description provided for @easterEggTicketFirstEcho.
@@ -30950,7 +30950,7 @@ abstract class L10n {
   /// No description provided for @iosFilesFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'文件 App 的 Whale Go 文件夹'**
+  /// **'文件 App 的 DSH iPhone 文件夹'**
   String get iosFilesFolderHint;
 
   /// No description provided for @iosSavingToFiles.
@@ -30974,7 +30974,7 @@ abstract class L10n {
   /// No description provided for @iosNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → Whale Go → 通知」里开启'**
+  /// **'没能打开系统设置。到「设置 → DSH iPhone → 通知」里开启'**
   String get iosNotificationSettingsFailed;
 
   /// No description provided for @iosRemoteAlertsRequirement.
@@ -31430,7 +31430,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkIctrlHint.
   ///
   /// In zh, this message translates to:
-  /// **'用已安装的 iCTRL 操控手机，不需要开发者连接的配对和磁盘映像。\n\n有手机任务时 Whale Go 自动打开它，任务结束自动关闭；系统可能要求输入锁屏密码。'**
+  /// **'用已安装的 iCTRL 操控手机，不需要开发者连接的配对和磁盘映像。\n\n有手机任务时 DSH iPhone 自动打开它，任务结束自动关闭；系统可能要求输入锁屏密码。'**
   String get iosPhoneLinkIctrlHint;
 
   /// No description provided for @iosPhoneLinkIctrlPending.
@@ -31928,7 +31928,7 @@ abstract class L10n {
   /// No description provided for @iconShortcutNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统不允许把桌面图标换成任意图片，这里会另放一个打开 Whale Go 的快捷方式；部分桌面会在它的角上加一个小标'**
+  /// **'系统不允许把桌面图标换成任意图片，这里会另放一个打开 DSH iPhone 的快捷方式；部分桌面会在它的角上加一个小标'**
   String get iconShortcutNote;
 
   /// No description provided for @iconShortcutAdded.
@@ -31946,7 +31946,7 @@ abstract class L10n {
   /// No description provided for @iconShortcutNoDialog.
   ///
   /// In zh, this message translates to:
-  /// **'没有弹窗？在系统设置里允许 Whale Go 创建桌面快捷方式'**
+  /// **'没有弹窗？在系统设置里允许 DSH iPhone 创建桌面快捷方式'**
   String get iconShortcutNoDialog;
 
   /// No description provided for @iconShortcutSettings.
@@ -32444,31 +32444,31 @@ abstract class L10n {
   /// No description provided for @liveBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'请到系统设置为 Whale Go 开启「实时活动」（部分机型叫「流体云」）。'**
+  /// **'请到系统设置为 DSH iPhone 开启「实时活动」（部分机型叫「流体云」）。'**
   String get liveBlockedText;
 
   /// No description provided for @liveBlockedTextXiaomi.
   ///
   /// In zh, this message translates to:
-  /// **'请在系统设置为 Whale Go 开启「实时活动」或「焦点通知」（超级岛）。'**
+  /// **'请在系统设置为 DSH iPhone 开启「实时活动」或「焦点通知」（超级岛）。'**
   String get liveBlockedTextXiaomi;
 
   /// No description provided for @liveBlockedTextOppo.
   ///
   /// In zh, this message translates to:
-  /// **'请在系统设置为 Whale Go 开启「流体云」（实时活动）。'**
+  /// **'请在系统设置为 DSH iPhone 开启「流体云」（实时活动）。'**
   String get liveBlockedTextOppo;
 
   /// No description provided for @liveBlockedTextHonor.
   ///
   /// In zh, this message translates to:
-  /// **'请在系统设置为 Whale Go 开启「灵动胶囊」（实时活动）。'**
+  /// **'请在系统设置为 DSH iPhone 开启「灵动胶囊」（实时活动）。'**
   String get liveBlockedTextHonor;
 
   /// No description provided for @liveBlockedTextSamsung.
   ///
   /// In zh, this message translates to:
-  /// **'请在系统设置为 Whale Go 开启「实时通知」（Now Bar）。'**
+  /// **'请在系统设置为 DSH iPhone 开启「实时通知」（Now Bar）。'**
   String get liveBlockedTextSamsung;
 
   /// No description provided for @liveChannelBlockedTitle.
@@ -32492,7 +32492,7 @@ abstract class L10n {
   /// No description provided for @liveFocusBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'请在系统通知设置为 Whale Go 开启「焦点通知」或「超级岛」权限。'**
+  /// **'请在系统通知设置为 DSH iPhone 开启「焦点通知」或「超级岛」权限。'**
   String get liveFocusBlockedText;
 
   /// No description provided for @liveDiagBackendAndroid16.
@@ -32582,7 +32582,7 @@ abstract class L10n {
   /// No description provided for @liveIosBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在「设置」→「Whale Go」里打开「实时活动」'**
+  /// **'在「设置」→「DSH iPhone」里打开「实时活动」'**
   String get liveIosBlockedText;
 
   /// No description provided for @localeTitle.
@@ -36752,7 +36752,7 @@ abstract class L10n {
   /// No description provided for @phoneDndShizukuPermissionFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未获授权，请在 Shizuku「应用管理」里允许 Whale Go'**
+  /// **'未获授权，请在 Shizuku「应用管理」里允许 DSH iPhone'**
   String get phoneDndShizukuPermissionFailed;
 
   /// No description provided for @phoneDndPairedConnect.
@@ -36962,7 +36962,7 @@ abstract class L10n {
   /// No description provided for @phoneDndRootConnectedKept.
   ///
   /// In zh, this message translates to:
-  /// **'root 已连上，断开后 Whale Go 会自动重新申请。'**
+  /// **'root 已连上，断开后 DSH iPhone 会自动重新申请。'**
   String get phoneDndRootConnectedKept;
 
   /// No description provided for @phoneDndRootRetry.
@@ -36992,13 +36992,13 @@ abstract class L10n {
   /// No description provided for @phoneDndGrantShizukuHint.
   ///
   /// In zh, this message translates to:
-  /// **'Shizuku 已在运行，还要给 Whale Go 授权。'**
+  /// **'Shizuku 已在运行，还要给 DSH iPhone 授权。'**
   String get phoneDndGrantShizukuHint;
 
   /// No description provided for @phoneDndGrantShizuku.
   ///
   /// In zh, this message translates to:
-  /// **'授权给 Whale Go'**
+  /// **'授权给 DSH iPhone'**
   String get phoneDndGrantShizuku;
 
   /// No description provided for @phoneDndShizukuAllSet.
@@ -37022,7 +37022,7 @@ abstract class L10n {
   /// No description provided for @phoneDndShizukuGranted.
   ///
   /// In zh, this message translates to:
-  /// **'已授权给 Whale Go'**
+  /// **'已授权给 DSH iPhone'**
   String get phoneDndShizukuGranted;
 
   /// No description provided for @phoneDndShizukuCompatibility.
@@ -37238,7 +37238,7 @@ abstract class L10n {
   /// No description provided for @phoneOpenAppInfoFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开应用信息，请到「设置 → 应用」里找到 Whale Go'**
+  /// **'打不开应用信息，请到「设置 → 应用」里找到 DSH iPhone'**
   String get phoneOpenAppInfoFailed;
 
   /// No description provided for @phoneStopFailed.
@@ -37736,19 +37736,19 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'先在「悬浮窗」里点一次 Whale Go 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
+  /// **'先在「悬浮窗」里点一次 DSH iPhone 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
   String get phoneRestrictedTryOverlay;
 
   /// No description provided for @phoneRestrictedBackOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'回到「悬浮窗」设置，打开 Whale Go。'**
+  /// **'回到「悬浮窗」设置，打开 DSH iPhone。'**
   String get phoneRestrictedBackOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 Whale Go 即可。'**
+  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DSH iPhone 即可。'**
   String get phoneRestrictedHuaweiOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiAccessibility.
@@ -38642,7 +38642,7 @@ abstract class L10n {
   /// No description provided for @phoneReturnAfterDone.
   ///
   /// In zh, this message translates to:
-  /// **'完成后返回 Whale Go'**
+  /// **'完成后返回 DSH iPhone'**
   String get phoneReturnAfterDone;
 
   /// No description provided for @phoneReturnAfterDoneHint.
@@ -39536,7 +39536,7 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundGuideBody.
   ///
   /// In zh, this message translates to:
-  /// **'需要确认时会弹出 Whale Go 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。'**
+  /// **'需要确认时会弹出 DSH iPhone 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。'**
   String get phoneBackgroundGuideBody;
 
   /// No description provided for @phoneBackgroundOemHint.
@@ -39548,7 +39548,7 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundReturnHint.
   ///
   /// In zh, this message translates to:
-  /// **'若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 Whale Go。'**
+  /// **'若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 DSH iPhone。'**
   String get phoneBackgroundReturnHint;
 
   /// No description provided for @phoneBackgroundGotIt.
@@ -39572,7 +39572,7 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedUpgrade.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本暂不支持该特权通道，请更新 Whale Go。'**
+  /// **'当前版本暂不支持该特权通道，请更新 DSH iPhone。'**
   String get phonePrivilegedUpgrade;
 
   /// No description provided for @phonePrivilegedSui.
@@ -39638,13 +39638,13 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedRootRiskTitle.
   ///
   /// In zh, this message translates to:
-  /// **'给 Whale Go root 权限？'**
+  /// **'给 DSH iPhone root 权限？'**
   String get phonePrivilegedRootRiskTitle;
 
   /// No description provided for @phonePrivilegedRootRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'Magisk、KernelSU 或 APatch 将弹出授权。允许后，Whale Go 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。'**
+  /// **'Magisk、KernelSU 或 APatch 将弹出授权。允许后，DSH iPhone 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。'**
   String get phonePrivilegedRootRiskBody;
 
   /// No description provided for @phoneKeepTitle.
@@ -39656,19 +39656,19 @@ abstract class L10n {
   /// No description provided for @phoneKeepRootDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，Whale Go 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
+  /// **'断开、重开 App 或重启手机后，DSH iPhone 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
   String get phoneKeepRootDescription;
 
   /// No description provided for @phoneKeepSharedDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，Whale Go 用已有的授权自己连回去，不会替你申请授权。'**
+  /// **'断开、重开 App 或重启手机后，DSH iPhone 用已有的授权自己连回去，不会替你申请授权。'**
   String get phoneKeepSharedDescription;
 
   /// No description provided for @phoneKeepAdbDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，Whale Go 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
+  /// **'断开、重开 App 或重启手机后，DSH iPhone 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
   String get phoneKeepAdbDescription;
 
   /// No description provided for @phoneKeepRestoring.
@@ -40574,7 +40574,7 @@ abstract class L10n {
   /// No description provided for @phoneModeAutoNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统设置和权限页面、密码和验证码、Whale Go 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
+  /// **'系统设置和权限页面、密码和验证码、DSH iPhone 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
   String get phoneModeAutoNote;
 
   /// No description provided for @phoneModeAutoUnlockNote.
@@ -40610,7 +40610,7 @@ abstract class L10n {
   /// No description provided for @phoneYoursOwnApp.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 自身'**
+  /// **'DSH iPhone 自身'**
   String get phoneYoursOwnApp;
 
   /// No description provided for @phoneYoursDenyList.
@@ -40658,13 +40658,13 @@ abstract class L10n {
   /// No description provided for @phoneUnlockOwnApp.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 自身'**
+  /// **'DSH iPhone 自身'**
   String get phoneUnlockOwnApp;
 
   /// No description provided for @phoneUnlockOwnAppHint.
   ///
   /// In zh, this message translates to:
-  /// **'读取和打开 Whale Go 的界面'**
+  /// **'读取和打开 DSH iPhone 的界面'**
   String get phoneUnlockOwnAppHint;
 
   /// No description provided for @phoneUnlockBusy.
@@ -40724,7 +40724,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockConfirmOwnAppTitle.
   ///
   /// In zh, this message translates to:
-  /// **'允许 AI 读取 Whale Go 自身？'**
+  /// **'允许 AI 读取 DSH iPhone 自身？'**
   String get phoneUnlockConfirmOwnAppTitle;
 
   /// No description provided for @phoneUnlockCanTitle.
@@ -40808,13 +40808,13 @@ abstract class L10n {
   /// No description provided for @phoneUnlockOwnAppCan1.
   ///
   /// In zh, this message translates to:
-  /// **'打开 Whale Go 的页面；点按和输入仍然不允许'**
+  /// **'打开 DSH iPhone 的页面；点按和输入仍然不允许'**
   String get phoneUnlockOwnAppCan1;
 
   /// No description provided for @phoneUnlockOwnAppCan2.
   ///
   /// In zh, this message translates to:
-  /// **'读取 Whale Go 界面上的对话和设置'**
+  /// **'读取 DSH iPhone 界面上的对话和设置'**
   String get phoneUnlockOwnAppCan2;
 
   /// No description provided for @phoneUnlockOwnAppRisk1.
@@ -40844,7 +40844,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockDisclaimer3.
   ///
   /// In zh, this message translates to:
-  /// **'由此造成的账号、资金、数据或设备损失由你自行承担，Whale Go 及其开发者不承担责任。'**
+  /// **'由此造成的账号、资金、数据或设备损失由你自行承担，DSH iPhone 及其开发者不承担责任。'**
   String get phoneUnlockDisclaimer3;
 
   /// No description provided for @phoneUnlockDisclaimer4.
@@ -41822,7 +41822,7 @@ abstract class L10n {
   /// No description provided for @pluginsProfileTitle.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 配置'**
+  /// **'DSH iPhone 配置'**
   String get pluginsProfileTitle;
 
   /// No description provided for @pluginsGistTokenInvalid.
@@ -42842,7 +42842,7 @@ abstract class L10n {
   /// No description provided for @pluginsNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开系统设置，请前往「设置 › 应用 › Whale Go › 通知」开启'**
+  /// **'打不开系统设置，请前往「设置 › 应用 › DSH iPhone › 通知」开启'**
   String get pluginsNotificationSettingsFailed;
 
   /// No description provided for @pluginsSystemNotificationsOff.
@@ -45158,7 +45158,7 @@ abstract class L10n {
   /// No description provided for @remoteErrUpdateNeeded.
   ///
   /// In zh, this message translates to:
-  /// **'版本不匹配，请更新 Whale Go 和主机上的远程插件'**
+  /// **'版本不匹配，请更新 DSH iPhone 和主机上的远程插件'**
   String get remoteErrUpdateNeeded;
 
   /// No description provided for @remoteErrVersionIncompatible.
@@ -48308,7 +48308,7 @@ abstract class L10n {
   /// No description provided for @remotePairNeedsDeepSeekBody.
   ///
   /// In zh, this message translates to:
-  /// **'请先在 Whale Go 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
+  /// **'请先在 DSH iPhone 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
   String get remotePairNeedsDeepSeekBody;
 
   /// No description provided for @remotePairScanHint.
@@ -48788,7 +48788,7 @@ abstract class L10n {
   /// No description provided for @riskPetOverlayBody.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置给 Whale Go 开「显示在其他应用上层」，宠物就能跨 App 出现。'**
+  /// **'在系统设置给 DSH iPhone 开「显示在其他应用上层」，宠物就能跨 App 出现。'**
   String get riskPetOverlayBody;
 
   /// No description provided for @riskPetOverlayAction.
@@ -48818,25 +48818,25 @@ abstract class L10n {
   /// No description provided for @askAiAboutApp.
   ///
   /// In zh, this message translates to:
-  /// **'关于 Whale Go App：{question}'**
+  /// **'关于 DSH iPhone App：{question}'**
   String askAiAboutApp(String question);
 
   /// No description provided for @askAiWithGuide.
   ///
   /// In zh, this message translates to:
-  /// **'关于 Whale Go App：{question}\n请按附件里的使用说明回答。'**
+  /// **'关于 DSH iPhone App：{question}\n请按附件里的使用说明回答。'**
   String askAiWithGuide(String question);
 
   /// No description provided for @askAiNoGuide.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机没有 Whale Go 使用说明，回答可能不准确'**
+  /// **'这台主机没有 DSH iPhone 使用说明，回答可能不准确'**
   String get askAiNoGuide;
 
   /// No description provided for @askAiQuestionOverview.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 能做什么？我该从哪里开始？'**
+  /// **'DSH iPhone 能做什么？我该从哪里开始？'**
   String get askAiQuestionOverview;
 
   /// No description provided for @askAiQuestionPhoneControl.
@@ -49022,7 +49022,7 @@ abstract class L10n {
   /// No description provided for @rootAuthorizeRiskTitle.
   ///
   /// In zh, this message translates to:
-  /// **'把 Root 权限交给 Whale Go？'**
+  /// **'把 Root 权限交给 DSH iPhone？'**
   String get rootAuthorizeRiskTitle;
 
   /// No description provided for @rootAuthorizeRiskBody.
@@ -49934,7 +49934,7 @@ abstract class L10n {
   /// No description provided for @searchKwAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于,版本,更新,许可,dsh-go,whale go'**
+  /// **'关于,版本,更新,许可,dsh-go,dsh iphone'**
   String get searchKwAbout;
 
   /// No description provided for @searchKwPhoneConfirmEntry.
@@ -50798,7 +50798,7 @@ abstract class L10n {
   /// No description provided for @shellUsageTermsBody.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 是基于 DSH Go（ccch1mneyyy/dsh-Go）修改的非官方版本，底层是 DeepSeek Harness，按 AGPL-3.0 开源。你所选的模型、远程主机和插件适用各自条款。'**
+  /// **'DSH iPhone 是基于 DSH Go（ccch1mneyyy/dsh-Go）修改的非官方版本，底层是 DeepSeek Harness，按 AGPL-3.0 开源。你所选的模型、远程主机和插件适用各自条款。'**
   String get shellUsageTermsBody;
 
   /// No description provided for @shellUsageDisclaimerTitle.
@@ -52004,7 +52004,7 @@ abstract class L10n {
   /// No description provided for @shellSkillInstallPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'请在这台主机上安装 Whale Go 的界面技能 {skill}：'**
+  /// **'请在这台主机上安装 DSH iPhone 的界面技能 {skill}：'**
   String shellSkillInstallPrompt(String skill);
 
   /// No description provided for @shellSkillInstallDirectory.
@@ -52964,7 +52964,7 @@ abstract class L10n {
   /// No description provided for @skydivePermissionsHint.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 自身、系统设置、授权弹窗等'**
+  /// **'DSH iPhone 自身、系统设置、授权弹窗等'**
   String get skydivePermissionsHint;
 
   /// No description provided for @skydiveLiveGrants.
@@ -53246,7 +53246,7 @@ abstract class L10n {
   /// No description provided for @slimStepMessage.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面和语言 里改。'**
+  /// **'DSH iPhone 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面和语言 里改。'**
   String get slimStepMessage;
 
   /// No description provided for @slimStepFull.
@@ -54020,7 +54020,7 @@ abstract class L10n {
   /// No description provided for @porchPairWaitingBody.
   ///
   /// In zh, this message translates to:
-  /// **'对方打开 Whale Go 就会回应，结成了会出现在邻居里'**
+  /// **'对方打开 DSH iPhone 就会回应，结成了会出现在邻居里'**
   String get porchPairWaitingBody;
 
   /// No description provided for @porchPairRefused.
@@ -54794,7 +54794,7 @@ abstract class L10n {
   /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'{hours, plural, =0{本鱼已经在 Whale Go 里陪你半个小时啦⁠~} =1{本鱼已经在 Whale Go 里陪你一个小时啦⁠~} other{本鱼已经在 Whale Go 里陪你 {hours} 个小时啦⁠~}}'**
+  /// **'{hours, plural, =0{本鱼已经在 DSH iPhone 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH iPhone 里陪你一个小时啦⁠~} other{本鱼已经在 DSH iPhone 里陪你 {hours} 个小时啦⁠~}}'**
   String starPromptTitle(int hours);
 
   /// No description provided for @starPromptBody.
@@ -54836,7 +54836,7 @@ abstract class L10n {
   /// The fourth ask (10 hours).
   ///
   /// In zh, this message translates to:
-  /// **'这么久了，本鱼一直都在。如果 Whale Go 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
+  /// **'这么久了，本鱼一直都在。如果 DSH iPhone 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
   String get starPromptBody4;
 
   /// No description provided for @starPromptPlea4.
@@ -54950,7 +54950,7 @@ abstract class L10n {
   /// No description provided for @stateDiagnosticsSubject.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 诊断包'**
+  /// **'DSH iPhone 诊断包'**
   String get stateDiagnosticsSubject;
 
   /// No description provided for @stateStoragePermission.
@@ -57278,7 +57278,7 @@ abstract class L10n {
   /// No description provided for @systemActionsOffScreen.
   ///
   /// In zh, this message translates to:
-  /// **'已开启，回到 Whale Go 才能用'**
+  /// **'已开启，回到 DSH iPhone 才能用'**
   String get systemActionsOffScreen;
 
   /// No description provided for @systemActionsConnecting.
@@ -57320,13 +57320,13 @@ abstract class L10n {
   /// No description provided for @systemActionsOnScreenTitle.
   ///
   /// In zh, this message translates to:
-  /// **'只在 Whale Go 在屏幕上时有效'**
+  /// **'只在 DSH iPhone 在屏幕上时有效'**
   String get systemActionsOnScreenTitle;
 
   /// No description provided for @systemActionsOnScreenBody.
   ///
   /// In zh, this message translates to:
-  /// **'系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 Whale Go 才能继续。'**
+  /// **'系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 DSH iPhone 才能继续。'**
   String get systemActionsOnScreenBody;
 
   /// No description provided for @systemActionsCanTitle.
@@ -57530,7 +57530,7 @@ abstract class L10n {
   /// No description provided for @systemActionsDisclosureWhenBody.
   ///
   /// In zh, this message translates to:
-  /// **'仅在对话需要且 Whale Go 位于前台时执行。默认每次询问，「完全权限」对话除外。'**
+  /// **'仅在对话需要且 DSH iPhone 位于前台时执行。默认每次询问，「完全权限」对话除外。'**
   String get systemActionsDisclosureWhenBody;
 
   /// No description provided for @systemActionsDisclosureWhoTitle.
@@ -57578,7 +57578,7 @@ abstract class L10n {
   /// No description provided for @systemActionsHandoffNote.
   ///
   /// In zh, this message translates to:
-  /// **'处理完切回 Whale Go 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。'**
+  /// **'处理完切回 DSH iPhone 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。'**
   String get systemActionsHandoffNote;
 
   /// No description provided for @systemActionsHandoffFailed.
@@ -57632,7 +57632,7 @@ abstract class L10n {
   /// No description provided for @systemActionsResultOffScreen.
   ///
   /// In zh, this message translates to:
-  /// **'Whale Go 不在屏幕上，没有执行。'**
+  /// **'DSH iPhone 不在屏幕上，没有执行。'**
   String get systemActionsResultOffScreen;
 
   /// No description provided for @systemActionsResultUnavailable.
@@ -59654,7 +59654,7 @@ abstract class L10n {
   /// No description provided for @tavernStorybookMadeWith.
   ///
   /// In zh, this message translates to:
-  /// **'用 Whale Go 酒馆写成'**
+  /// **'用 DSH iPhone 酒馆写成'**
   String get tavernStorybookMadeWith;
 
   /// No description provided for @tavernStorybookContents.
@@ -64790,7 +64790,7 @@ abstract class L10n {
   /// No description provided for @updateSettingsOpenFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'到「设置 → 应用 → Whale Go」里允许「安装未知应用」，再回来安装。'**
+  /// **'到「设置 → 应用 → DSH iPhone」里允许「安装未知应用」，再回来安装。'**
   String get updateSettingsOpenFailedMessage;
 
   /// No description provided for @updateInstallCancelled.
@@ -64940,7 +64940,7 @@ abstract class L10n {
   /// No description provided for @updateInstallKeepsData.
   ///
   /// In zh, this message translates to:
-  /// **'安装时 Whale Go 会退出，对话和设置都会保留'**
+  /// **'安装时 DSH iPhone 会退出，对话和设置都会保留'**
   String get updateInstallKeepsData;
 
   /// No description provided for @updateNoCompatiblePackage.
@@ -65006,7 +65006,7 @@ abstract class L10n {
   /// No description provided for @updateAllowInstall.
   ///
   /// In zh, this message translates to:
-  /// **'允许 Whale Go 安装应用'**
+  /// **'允许 DSH iPhone 安装应用'**
   String get updateAllowInstall;
 
   /// No description provided for @updateAllowInstallMessage.
@@ -65156,7 +65156,7 @@ abstract class L10n {
   /// No description provided for @usageStatsSection.
   ///
   /// In zh, this message translates to:
-  /// **'改进 Whale Go'**
+  /// **'改进 DSH iPhone'**
   String get usageStatsSection;
 
   /// No description provided for @usageStatsFooter.
@@ -65174,7 +65174,7 @@ abstract class L10n {
   /// No description provided for @usageUpgradeNotice.
   ///
   /// In zh, this message translates to:
-  /// **'新增匿名使用统计，帮我们把 Whale Go 做得更好。\n不含对话和个人信息。'**
+  /// **'新增匿名使用统计，帮我们把 DSH iPhone 做得更好。\n不含对话和个人信息。'**
   String get usageUpgradeNotice;
 
   /// No description provided for @usageV4Welcome.
@@ -66284,7 +66284,7 @@ abstract class L10n {
   /// No description provided for @viewTipShareIn.
   ///
   /// In zh, this message translates to:
-  /// **'从别的 App 分享文字或图片给 Whale Go，直接开新对话'**
+  /// **'从别的 App 分享文字或图片给 DSH iPhone，直接开新对话'**
   String get viewTipShareIn;
 
   /// No description provided for @viewTipShareSelect.
@@ -66716,7 +66716,7 @@ abstract class L10n {
   /// No description provided for @viewContinueHeader.
   ///
   /// In zh, this message translates to:
-  /// **'> 分享的 Whale Go 对话 · {value}\n'**
+  /// **'> 分享的 DSH iPhone 对话 · {value}\n'**
   String viewContinueHeader(String value);
 
   /// No description provided for @viewContinueUser.
@@ -66812,7 +66812,7 @@ abstract class L10n {
   /// No description provided for @viewShareLinkText.
   ///
   /// In zh, this message translates to:
-  /// **'「{first}」· Whale Go 对话\n{second}'**
+  /// **'「{first}」· DSH iPhone 对话\n{second}'**
   String viewShareLinkText(String first, String second);
 
   /// No description provided for @viewShareEmpty.
@@ -66836,7 +66836,7 @@ abstract class L10n {
   /// No description provided for @viewShareFileHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 Whale Go 里回放、接着聊'**
+  /// **'在 DSH iPhone 里回放、接着聊'**
   String get viewShareFileHint;
 
   /// No description provided for @viewShareWebHint.

@@ -3,7 +3,7 @@
   "remotePairTitle": "Сопряжение с компьютером",
   "remotePairSubtitle": "Без аккаунта Remote; пароль и токены DeepSeek не передаются.",
   "remotePairNeedsDeepSeek": "Сначала войдите в DeepSeek",
-  "remotePairNeedsDeepSeekBody": "Сначала войдите в аккаунт DeepSeek в Whale Go.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.",
+  "remotePairNeedsDeepSeekBody": "Сначала войдите в аккаунт DeepSeek в DSH iPhone.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.",
   "remotePairScanHint": "Наведите камеру на QR-код сопряжения в плагине Remote на компьютере",
   "remotePairPasteLink": "Вставить ссылку сопряжения",
   "remotePairPasteEmpty": "В буфере обмена нет ссылки сопряжения",

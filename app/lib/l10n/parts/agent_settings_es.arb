@@ -11,7 +11,7 @@
   "agentSettingsDefaultsHint": "Solo aplica a los chats nuevos; «Predeterminado» usa la configuración de {name}.",
   "agentSettingsDefaultChoice": "Usar lo que elija {name}",
   "agentSettingsUpdate": "Actualizar",
-  "agentSettingsUpdateHint": "Esta versión es demasiado antigua; actualiza a la compatible con Whale Go",
+  "agentSettingsUpdateHint": "Esta versión es demasiado antigua; actualiza a la compatible con DSH iPhone",
   "agentSettingsUpdating": "Actualizando…",
   "agentSettingsInstall": "Instalar",
   "agentSettingsUpdateUnsupported": "{name} no se puede actualizar automáticamente en este host",

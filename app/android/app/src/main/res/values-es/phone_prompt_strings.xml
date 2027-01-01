@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phone_prompt_approval_title">Whale Go · Aprobación</string>
-    <string name="phone_prompt_review_title">Whale Go · Revisión necesaria</string>
-    <string name="phone_prompt_native_title">Whale Go · Control del teléfono</string>
+    <string name="phone_prompt_approval_title">DSH iPhone · Aprobación</string>
+    <string name="phone_prompt_review_title">DSH iPhone · Revisión necesaria</string>
+    <string name="phone_prompt_native_title">DSH iPhone · Control del teléfono</string>
     <string name="phone_confirm_plan_apps">¿Permitir que DSH controle estas apps durante esta tarea?\n%1$s</string>
-    <string name="phone_prompt_handoff_title">Whale Go · Tu turno</string>
+    <string name="phone_prompt_handoff_title">DSH iPhone · Tu turno</string>
     <string name="phone_prompt_allow_once">Permitir una vez</string>
     <string name="phone_prompt_allow_app">Permitir este turno</string>
     <string name="phone_prompt_reject">Cancelar</string>
@@ -14,7 +14,7 @@
     <string name="phone_prompt_continue">Continuar</string>
     <string name="phone_prompt_remaining">Quedan %1$d s · sin respuesta no se autorizará</string>
     <string name="phone_prompt_result_channel">Resultados de control del teléfono</string>
-    <string name="phone_prompt_result_title">Whale Go · Tarea completada</string>
+    <string name="phone_prompt_result_title">DSH iPhone · Tarea completada</string>
     <string name="phone_prompt_result_text">Ver resultados</string>
     <string name="phone_skill_draft_title">DSH aprendió un nuevo procedimiento: %1$s</string>
     <string name="phone_skill_draft_open">Toca para revisar el borrador en este chat.</string>

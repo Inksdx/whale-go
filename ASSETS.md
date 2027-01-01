@@ -1,6 +1,6 @@
 # 品牌与吉祥物素材
 
-Whale Go 是 [DSH Go](https://github.com/ccch1mneyyy/dsh-go) 的非官方修改版。源码以 AGPL-3.0 发布（见 [LICENSE](LICENSE)）。
+DSH iPhone 是 [DSH Go](https://github.com/ccch1mneyyy/dsh-go) 的非官方修改版。源码以 AGPL-3.0 发布（见 [LICENSE](LICENSE)）。
 
 DSH Go 原来的品牌和美术素材**不在 AGPL-3.0 授权范围内**，版权归 ccch1mneyyy（DSH-TUI）所有，保留所有权利。原作者要求以修改版身份再发布时换掉它们，所以本版本移除了下面这些：
 
@@ -15,7 +15,7 @@ DSH Go 原来的品牌和美术素材**不在 AGPL-3.0 授权范围内**，版�
 
 移除不改变归属：这些素材的权利仍属于原作者和相应权利人。
 
-本版本的鲸鱼图标（蓝色线条、咬着自己尾巴的鲸鱼）由 Inksdx 制作，由 `app/tool/make_whale_art.py` 生成，和源码一样按 AGPL-3.0 发布。Whale Go 和 DSH Go、DeepSeek 都没有隶属关系，也不代表它们。
+本版本的鲸鱼图标（蓝色线条、咬着自己尾巴的鲸鱼）由 Inksdx 制作，由 `app/tool/make_whale_art.py` 生成，和源码一样按 AGPL-3.0 发布。DSH iPhone 和 DSH Go、DeepSeek 都没有隶属关系，也不代表它们。
 
 伙伴小屋的 Live2D 素材不在这个仓库和安装包里：Cubism Core（Live2D 专有许可）、Cubism Web Framework（Live2D Open Software License）和角色模型都打成单独的素材包，用时才放进手机，见 [docs/design/companion.md](docs/design/companion.md)。模型的作者和授权写在素材包的 `character.json` 里，App 菜单底部原样显示。
 

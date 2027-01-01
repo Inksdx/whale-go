@@ -83,7 +83,7 @@
 <!-- nav: commonSettings,hubPrivacy,usageStatsTitle -->
 `设置 › 隐私和权限 › 发送匿名使用统计` · [打开](dshgo://open/usage-stats)
 
-Whale Go 不发送匿名使用统计，也不上报插件和创意工坊的安装计数，此开关保持关闭且不可打开。点赞、分享链接等由你主动使用的联网功能不受影响。
+DSH iPhone 不发送匿名使用统计，也不上报插件和创意工坊的安装计数，此开关保持关闭且不可打开。点赞、分享链接等由你主动使用的联网功能不受影响。
 
 ## 本机文字识别与 Google ML Kit
 

@@ -248,7 +248,7 @@ void main() {
       expect(find.text(deepy.name), findsOneWidget);
       expect(find.text(girl.name), findsOneWidget);
       expect(find.text('不显示'), findsOneWidget);
-      expect(find.textContaining('Whale Go tests · AGPL-3.0'), findsOneWidget);
+      expect(find.textContaining('DSH iPhone tests · AGPL-3.0'), findsOneWidget);
       expect(find.text('大小'), findsOneWidget);
       for (final s in ['小', '标准', '大', '自定义']) {
         expect(find.text(s), findsOneWidget);

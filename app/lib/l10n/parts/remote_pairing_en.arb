@@ -3,7 +3,7 @@
   "remotePairTitle": "Pair a computer",
   "remotePairSubtitle": "No Remote account needed; your DeepSeek password and tokens are never sent.",
   "remotePairNeedsDeepSeek": "Sign in to DeepSeek first",
-  "remotePairNeedsDeepSeekBody": "Sign in to DeepSeek in Whale Go first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.",
+  "remotePairNeedsDeepSeekBody": "Sign in to DeepSeek in DSH iPhone first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.",
   "remotePairScanHint": "Scan the pairing QR code in your computer’s Remote plugin",
   "remotePairPasteLink": "Paste pairing link",
   "remotePairPasteEmpty": "No pairing link on the clipboard",

@@ -3,7 +3,7 @@
   "remotePairTitle": "パソコンをペアリング",
   "remotePairSubtitle": "Remote アカウント登録不要。DeepSeek のパスワードや認証情報は送信されません",
   "remotePairNeedsDeepSeek": "先に DeepSeek アカウントにログインしてください",
-  "remotePairNeedsDeepSeekBody": "まず Whale Go で DeepSeek アカウントにログインしてください。\n\nペアリングではこのスマホを識別するためのアカウント ID のみを使用し、パスワード・Cookie・トークンは一切送信しません。",
+  "remotePairNeedsDeepSeekBody": "まず DSH iPhone で DeepSeek アカウントにログインしてください。\n\nペアリングではこのスマホを識別するためのアカウント ID のみを使用し、パスワード・Cookie・トークンは一切送信しません。",
   "remotePairScanHint": "パソコンの Remote プラグインに表示されたペアリング QR コードに向けてください",
   "remotePairPasteLink": "ペアリングリンクを貼り付け",
   "remotePairPasteEmpty": "クリップボードにペアリングリンクがありません",

@@ -17,7 +17,7 @@ abstract final class AppInfo {
 
   /// The app's name as the phone shows it: launcher, Recents, notifications, system
   /// settings, the licence page. Matches `android:label` in AndroidManifest.xml.
-  static const name = 'Whale Go';
+  static const name = 'DSH iPhone';
 
   /// The in-app wordmark: the drawer's lockup, the welcome page and the brand mark's
   /// spoken label.
@@ -36,7 +36,7 @@ abstract final class AppInfo {
   static const officialRepoUrl = 'https://github.com/$officialRepo';
 
   /// This edition's own source.
-  static const sourceRepoHost = 'github.com/Inksdx/whale-go';
+  static const sourceRepoHost = 'github.com/Inksdx/dsh-go-iphone';
   static const sourceRepoUrl = 'https://$sourceRepoHost';
 
   /// The original DSH Go author and their personal profiles, not project pages.

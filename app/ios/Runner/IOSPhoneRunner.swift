@@ -13,7 +13,7 @@ final class IOSPhoneRunner {
   private static let missing =
     "手机操控没有运行，所以这一步没有执行。请告诉用户：先在 Mac 上运行 tooling/ios/phone-runner.sh，让手机操控的测试进程跑起来，再重试。不要自动反复重试。"
   static let coreStopUnconfirmed =
-    "ERR_PHONE_STOP_UNCONFIRMED：开发者连接的清理尚未确认，不能继续操控或切换到 XCTest。请告诉用户：彻底关闭 Whale Go 后重新打开，再由用户发起；不要自动重试。"
+    "ERR_PHONE_STOP_UNCONFIRMED：开发者连接的清理尚未确认，不能继续操控或切换到 XCTest。请告诉用户：彻底关闭 DSH iPhone 后重新打开，再由用户发起；不要自动重试。"
 
   private typealias Endpoint = PhoneRunnerEndpoint
 
@@ -217,7 +217,7 @@ final class IOSPhoneRunner {
     guard useICTRL || !mustCore || link.enabled else { return .failure("这个应用固定使用 CoreDevice，但本机连接已关闭。") }
     let returnTarget = needsTarget ? targetApplication : nil
     let returnDescription = returnTarget.map {
-      "\n\n本任务已选择目标应用：\($0)。需要离开 Whale Go 时会请求系统将它置于前台，再重新核对画面；不会重复已经派发的动作。"
+      "\n\n本任务已选择目标应用：\($0)。需要离开 DSH iPhone 时会请求系统将它置于前台，再重新核对画面；不会重复已经派发的动作。"
     } ?? ""
     let description = plan.consentDescription(targetLabel: coreActions.targetLabel(plan, ownerID: ownerID,
       sessionID: request.owner.sessionId))
@@ -227,7 +227,7 @@ final class IOSPhoneRunner {
       guard await consent.prepareForeground(request, current: live), live(),
         await IOSPhoneClipboard.shared.resolvePending(request, actions: actions, current: live), live() else {
         retireConnection(ownerID: ownerID, invocationID: invocationID)
-        return .failure("请先回到 Whale Go 处理上次剪贴板恢复；没有执行新动作。")
+        return .failure("请先回到 DSH iPhone 处理上次剪贴板恢复；没有执行新动作。")
       }
     }
     let preview = coreActions.approvalPreview(plan, ownerID: ownerID, sessionID: request.owner.sessionId)
@@ -585,7 +585,7 @@ final class IOSPhoneRunner {
     while inTime() {
       if UIApplication.shared.applicationState != .active {
         let answer = await IOSPhoneBanner.ask(request.id, title: "AI 请你接手",
-          body: "\(request.incognito ? "" : reason + "\n")做完后按住这条通知选「做完了，继续」，或点它回到 Whale Go。", category: IOSPhoneBanner.handoff) {
+          body: "\(request.incognito ? "" : reason + "\n")做完后按住这条通知选「做完了，继续」，或点它回到 DSH iPhone。", category: IOSPhoneBanner.handoff) {
             inTime() && UIApplication.shared.applicationState != .active && self.handoffGone != request.id
           }
         if answer == true { return .success("用户说做完了。先用 screen 看一下现在的屏幕。") }

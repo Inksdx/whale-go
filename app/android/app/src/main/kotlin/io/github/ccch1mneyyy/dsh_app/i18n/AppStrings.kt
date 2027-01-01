@@ -19,7 +19,7 @@ import java.util.Locale
 object AppStrings {
     /** The app's name as the phone shows it (`android:label` in AndroidManifest.xml), in every
      *  language: notification titles and their fallbacks. */
-    const val APP_NAME = "Whale Go"
+    const val APP_NAME = "DSH iPhone"
 
     private const val PREFS = "FlutterSharedPreferences"
     private const val KEY = "flutter.app_language"

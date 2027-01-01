@@ -44,17 +44,17 @@ final class IOSPhoneICTRL {
   /// readiness is always asked of the server itself.
   static let startURL = URL(string: "ictrl://start?callback=dshgo%3A%2F%2Fictrl-ready")!
   static let notRunningText =
-    "iCTRL 中途停止了，所以这一步没有执行。请告诉用户：回到 Whale Go 重新发起这个任务，Whale Go 会重新打开它。不要自动重试。"
+    "iCTRL 中途停止了，所以这一步没有执行。请告诉用户：回到 DSH iPhone 重新发起这个任务，DSH iPhone 会重新打开它。不要自动重试。"
   static let needsForegroundText =
-    "iCTRL 还没有运行，而 Whale Go 不在前台，不能替用户打开它，所以这一步没有执行。请告诉用户：回到 Whale Go 再发起一次。不要自动重试。"
+    "iCTRL 还没有运行，而 DSH iPhone 不在前台，不能替用户打开它，所以这一步没有执行。请告诉用户：回到 DSH iPhone 再发起一次。不要自动重试。"
   static let didNotOpenText =
     "iCTRL 没能打开，所以这一步没有执行。请告诉用户：可能是 iCTRLUITests-Runner 没有安装，或者它的 7 天签名过期了，需要在 Mac 上重新签名安装。不要自动重试。"
   static let notReadyText =
-    "iCTRL 打开了，但 75 秒内没有准备好，所以这一步没有执行。请告诉用户：如果手机弹出了输入锁屏密码的窗口，需要输入密码；如果手机重启过，需要先重新挂载开发者磁盘映像（DDI）。处理好以后回到 Whale Go 再发起一次。不要自动重试。"
+    "iCTRL 打开了，但 75 秒内没有准备好，所以这一步没有执行。请告诉用户：如果手机弹出了输入锁屏密码的窗口，需要输入密码；如果手机重启过，需要先重新挂载开发者磁盘映像（DDI）。处理好以后回到 DSH iPhone 再发起一次。不要自动重试。"
   static let pairRefusedText =
     "iCTRL 的配对没有完成，所以这一步没有执行。请告诉用户：手机上会出现一条 iCTRL 的配对通知，要在 60 秒内长按它并点 Allow；再发起一次即可。不要自动重试。"
   static let keyRejectedText =
-    "iCTRL 不再接受 Whale Go 的配对，这一步没有执行。请告诉用户：再发起一次任务，并在 iCTRL 的配对通知上点 Allow。不要自动重试。"
+    "iCTRL 不再接受 DSH iPhone 的配对，这一步没有执行。请告诉用户：再发起一次任务，并在 iCTRL 的配对通知上点 Allow。不要自动重试。"
 
   private struct Record: Codable {
     let key: String  // hex, 32 bytes
@@ -201,7 +201,7 @@ final class IOSPhoneICTRL {
   func pair() async throws {
     let secret = Curve25519.KeyAgreement.PrivateKey()
     let mine = secret.publicKey.rawRepresentation
-    let (status, body) = try await post("/pair", ["client_name": "Whale Go", "pub": mine.base64EncodedString()],
+    let (status, body) = try await post("/pair", ["client_name": "DSH iPhone", "pub": mine.base64EncodedString()],
       timeout: 90)
     switch status {
     case 200: break

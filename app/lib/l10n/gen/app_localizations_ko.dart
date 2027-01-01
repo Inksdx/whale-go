@@ -19,10 +19,10 @@ class L10nKo extends L10n {
   String get a11yRestoreNeedsGrant => '권한 필요';
 
   @override
-  String get a11yRestoreNotice => '켜두면 시스템 설정에서 접근성을 꺼도 자동으로 다시 켜져요. 휴대폰 제어를 끄려면 Whale Go 안에서 꺼주세요.';
+  String get a11yRestoreNotice => '켜두면 시스템 설정에서 접근성을 꺼도 자동으로 다시 켜져요. 휴대폰 제어를 끄려면 DSH iPhone 안에서 꺼주세요.';
 
   @override
-  String get a11yRestoreForceStop => '강제 종료된 경우에는 Whale Go를 다시 열어야 복구돼요.';
+  String get a11yRestoreForceStop => '강제 종료된 경우에는 DSH iPhone을 다시 열어야 복구돼요.';
 
   @override
   String get a11yRestoreGrant => '권한 허용 후 켜기';
@@ -58,7 +58,7 @@ class L10nKo extends L10n {
   String get a11yRestoreCopied => '권한 명령을 복사했어요';
 
   @override
-  String get accessPickTitle => 'Whale Go가 어떤 일을 도와드릴까요?';
+  String get accessPickTitle => 'DSH iPhone이 어떤 일을 도와드릴까요?';
 
   @override
   String get accessPickMessage => '원하는 항목을 고른 뒤 하나씩 켤 수 있어요';
@@ -203,7 +203,7 @@ class L10nKo extends L10n {
   String get accessPopupTitle => '백그라운드 팝업 허용';
 
   @override
-  String get accessPopupWhy => '휴대폰 제어가 끝난 뒤 Whale Go로 돌아올 수 있어요';
+  String get accessPopupWhy => '휴대폰 제어가 끝난 뒤 DSH iPhone으로 돌아올 수 있어요';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -1842,7 +1842,7 @@ class L10nKo extends L10n {
   String get agentBackendDsh => 'DSH';
 
   @override
-  String get agentBackendDshSubtitle => 'Whale Go 기본 내장';
+  String get agentBackendDshSubtitle => 'DSH iPhone 기본 내장';
 
   @override
   String get agentBackendDetecting => '이 호스트에서 에이전트를 찾는 중…';
@@ -2299,11 +2299,11 @@ class L10nKo extends L10n {
   String get agentScanOffPathTag => 'PATH 외부';
 
   @override
-  String get agentScanOffPathHint => '터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. Whale Go에서는 바로 실행할 수 있습니다.';
+  String get agentScanOffPathHint => '터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. DSH iPhone에서는 바로 실행할 수 있습니다.';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '$name CLI가 감지되었습니다. 실행 구성 요소를 설치하면 Whale Go에서 바로 사용할 수 있습니다.';
+    return '$name CLI가 감지되었습니다. 실행 구성 요소를 설치하면 DSH iPhone에서 바로 사용할 수 있습니다.';
   }
 
   @override
@@ -3264,7 +3264,7 @@ class L10nKo extends L10n {
   String get agentHostAutoUpdate => '자동 업데이트';
 
   @override
-  String get agentHostAutoUpdateHint => 'Whale Go를 따라가며 에이전트가 유휴 상태일 때 새 버전으로 전환해요';
+  String get agentHostAutoUpdateHint => 'DSH iPhone을 따라가며 에이전트가 유휴 상태일 때 새 버전으로 전환해요';
 
   @override
   String get agentHostRemove => '컴퓨터에서 제거';
@@ -3544,7 +3544,7 @@ class L10nKo extends L10n {
   String get agentSettingsUpdate => '업데이트';
 
   @override
-  String get agentSettingsUpdateHint => '현재 버전이 너무 오래됐어요. Whale Go가 지원하는 버전으로 업데이트하세요';
+  String get agentSettingsUpdateHint => '현재 버전이 너무 오래됐어요. DSH iPhone이 지원하는 버전으로 업데이트하세요';
 
   @override
   String get agentSettingsUpdating => '업데이트하는 중…';
@@ -5185,7 +5185,7 @@ class L10nKo extends L10n {
   String get botsForumSubtitle => '질문하고, 공유하고, 함께 이야기해요';
 
   @override
-  String get botsProjectHome => 'Whale Go 프로젝트 홈';
+  String get botsProjectHome => 'DSH iPhone 프로젝트 홈';
 
   @override
   String get botsOpenSource => '오픈소스 프로젝트';
@@ -8018,7 +8018,7 @@ class L10nKo extends L10n {
   String get companionAssistantChoose => '기본 디지털 어시스턴트 선택';
 
   @override
-  String get companionAssistantChooseHint => '시스템 설정에서 \'Whale Go 컴패니언\'을 기본 어시스턴트로 지정하면 제스처나 버튼으로 언제든 부를 수 있어요.';
+  String get companionAssistantChooseHint => '시스템 설정에서 \'DSH iPhone 컴패니언\'을 기본 어시스턴트로 지정하면 제스처나 버튼으로 언제든 부를 수 있어요.';
 
   @override
   String get companionAssistantSelected => '이미 기본 어시스턴트로 설정되어 있어요. 여기를 눌러 언제든 다른 앱으로 바꿀 수 있어요.';
@@ -10422,7 +10422,7 @@ class L10nKo extends L10n {
   String get companionNoticesHint => '선택한 앱에 알림이 오면 살펴보고 이야기할 만한 내용일 때만 말을 걸어요';
 
   @override
-  String get companionNoticesNeedsAccess => '마지막 단계: Whale Go의 알림 읽기 권한을 허용해 주세요';
+  String get companionNoticesNeedsAccess => '마지막 단계: DSH iPhone의 알림 읽기 권한을 허용해 주세요';
 
   @override
   String get companionNoticesAllow => '권한 허용';
@@ -11350,7 +11350,7 @@ class L10nKo extends L10n {
   String get desktopPairTitle => '휴대폰 연결';
 
   @override
-  String get desktopPairHint => '모바일 Whale Go로 QR 코드를 스캔하세요';
+  String get desktopPairHint => '모바일 DSH iPhone으로 QR 코드를 스캔하세요';
 
   @override
   String desktopPairExpires(String time) {
@@ -11443,7 +11443,7 @@ class L10nKo extends L10n {
   String get desktopNeedsPart => '실행 구성 요소가 하나 필요해요';
 
   @override
-  String get desktopWelcome => 'Whale Go에 오신 것을 환영해요';
+  String get desktopWelcome => 'DSH iPhone에 오신 것을 환영해요';
 
   @override
   String get desktopWelcomeText => '먼저 이 컴퓨터에 있는 구성을 확인한 뒤 휴대폰을 연결해 보세요';
@@ -11666,7 +11666,7 @@ class L10nKo extends L10n {
   String get desktopPhoneStepsTitle => '3단계로 페어링';
 
   @override
-  String get desktopPhoneStep1 => '휴대폰에서 Whale Go를 열고 \'기기\' 탭으로 이동하세요';
+  String get desktopPhoneStep1 => '휴대폰에서 DSH iPhone을 열고 \'기기\' 탭으로 이동하세요';
 
   @override
   String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
@@ -11805,7 +11805,7 @@ class L10nKo extends L10n {
   String get desktopRemotePairStart => '모바일 QR로 페어링';
 
   @override
-  String get desktopRemotePairQrHint => '모바일 Whale Go로 스캔한 뒤 휴대폰에 표시된 8자리 코드를 입력하세요';
+  String get desktopRemotePairQrHint => '모바일 DSH iPhone으로 스캔한 뒤 휴대폰에 표시된 8자리 코드를 입력하세요';
 
   @override
   String desktopRemotePairClaimedBy(String name) {
@@ -11882,7 +11882,7 @@ class L10nKo extends L10n {
   String get macCloseToMenuBarHint => '호스트는 백그라운드에서 계속 실행되고 Dock이나 메뉴 막대에서 다시 열 수 있어요. 끄면 윈도우를 닫을 때 종료돼요';
 
   @override
-  String get macMenuAbout => 'Whale Go에 관하여';
+  String get macMenuAbout => 'DSH iPhone에 관하여';
 
   @override
   String get macMenuBringAllToFront => '모두 앞으로 가져오기';
@@ -11909,7 +11909,7 @@ class L10nKo extends L10n {
   String get macMenuHelp => '도움말';
 
   @override
-  String get macMenuHide => 'Whale Go 가리기';
+  String get macMenuHide => 'DSH iPhone 가리기';
 
   @override
   String get macMenuHideOthers => '기타 가리기';
@@ -11921,7 +11921,7 @@ class L10nKo extends L10n {
   String get macMenuPaste => '붙여넣기';
 
   @override
-  String get macMenuQuit => 'Whale Go 종료';
+  String get macMenuQuit => 'DSH iPhone 종료';
 
   @override
   String get macMenuRedo => '실행 복귀';
@@ -11966,7 +11966,7 @@ class L10nKo extends L10n {
   String get desktopWindowTraySoftwareRender => '소프트웨어 렌더링으로 다시 시작';
 
   @override
-  String get desktopWindowTrayTip => 'Whale Go';
+  String get desktopWindowTrayTip => 'DSH iPhone';
 
   @override
   String get desktopWindowTrayCheckUpdate => '업데이트 확인';
@@ -12253,7 +12253,7 @@ class L10nKo extends L10n {
   String get engineAccountFinishInBrowser => '브라우저에서 로그인을 완료해 주세요';
 
   @override
-  String get engineAccountReturnToDsh => '로그인을 마치면 Whale Go로 돌아오세요';
+  String get engineAccountReturnToDsh => '로그인을 마치면 DSH iPhone으로 돌아오세요';
 
   @override
   String get engineAccountFinishingSignIn => '로그인 마무리 중';
@@ -14747,11 +14747,11 @@ class L10nKo extends L10n {
   String get fileSharingBannerExitOnly => '유지보수 모드만 끄기';
 
   @override
-  String get fileSharingMountGuideTitle => 'Whale Go 디렉터리 마운트 방법';
+  String get fileSharingMountGuideTitle => 'DSH iPhone 디렉터리 마운트 방법';
 
   @override
   String get fileSharingMountGuideBody =>
-      '현재 기기에서 기본 파일 선택기(DocumentsUI)를 제공하지 않아요(일부 커스텀 Android 기기에서 흔함). SAF를 지원하는 외부 파일 관리자에서 직접 마운트해 주세요.\n\n1. MT Manager 또는 Material Files 열기\n2. 사이드바에서 \'로컬 저장소 추가\' / \'저장소 액세스 프레임워크\' 선택\n3. 목록에서 \'Whale Go\' 워크스페이스 또는 rootfs 항목을 선택해 권한 허용\n\n참고: USB(MTP)로 컴퓨터에 연결해도 이 폴더는 표시되지 않으며, 위 스위치를 끄면 저장된 북마크 권한이 즉시 해제돼요.';
+      '현재 기기에서 기본 파일 선택기(DocumentsUI)를 제공하지 않아요(일부 커스텀 Android 기기에서 흔함). SAF를 지원하는 외부 파일 관리자에서 직접 마운트해 주세요.\n\n1. MT Manager 또는 Material Files 열기\n2. 사이드바에서 \'로컬 저장소 추가\' / \'저장소 액세스 프레임워크\' 선택\n3. 목록에서 \'DSH iPhone\' 워크스페이스 또는 rootfs 항목을 선택해 권한 허용\n\n참고: USB(MTP)로 컴퓨터에 연결해도 이 폴더는 표시되지 않으며, 위 스위치를 끄면 저장된 북마크 권한이 즉시 해제돼요.';
 
   @override
   String get fileSharingMountGuideEnableFirst =>
@@ -14856,7 +14856,7 @@ class L10nKo extends L10n {
   String get harmonyPageUnavailable => '이 버전에서는 이 페이지를 사용할 수 없어요';
 
   @override
-  String get harmonyNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → 알림 및 상태 표시줄 → Whale Go\'에서 켜주세요.';
+  String get harmonyNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → 알림 및 상태 표시줄 → DSH iPhone\'에서 켜주세요.';
 
   @override
   String get harmonySearchUnavailable => '이 버전에서는 이 기능을 사용할 수 없어요';
@@ -14990,7 +14990,7 @@ class L10nKo extends L10n {
   String get harmonyLiveBlockedTitle => '시스템에서 진행 상황 알림이 허용되지 않았어요';
 
   @override
-  String get harmonyLiveBlockedText => '시스템 설정에서 Whale Go 알림을 켜주세요';
+  String get harmonyLiveBlockedText => '시스템 설정에서 DSH iPhone 알림을 켜주세요';
 
   @override
   String get harmonyAlertsOffTitle => '리마인더 알림 꺼짐';
@@ -16138,7 +16138,7 @@ class L10nKo extends L10n {
   String get hubSettingsStorageAllow => '접근 허용';
 
   @override
-  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 Whale Go에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
+  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 DSH iPhone에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
 
   @override
   String get hubSettingsRestartRequired => '엔진을 재시작하면 적용돼요';
@@ -16508,20 +16508,20 @@ class L10nKo extends L10n {
   String get hubTableTintNoneHint => '격자선만 남겨 가장 가볍게 표시해요';
 
   @override
-  String get hubAbout => 'Whale Go 정보';
+  String get hubAbout => 'DSH iPhone 정보';
 
   @override
   String get hubAboutEditionTitle => '이 에디션 정보';
 
   @override
   String get hubAboutEditionBody =>
-      'Whale Go는 ccch1mneyyy/dsh-Go를 수정한 비공식 버전이에요. 원작자가 배포하거나 관리하지 않아요. AGPL-3.0으로 공개돼요.';
+      'DSH iPhone은 ccch1mneyyy/dsh-Go를 수정한 비공식 버전이에요. 원작자가 배포하거나 관리하지 않아요. AGPL-3.0으로 공개돼요.';
 
   @override
   String get hubAboutOriginal => '원본 프로젝트: DSH Go';
 
   @override
-  String get hubAboutEditionSource => 'Whale Go 소스 코드';
+  String get hubAboutEditionSource => 'DSH iPhone 소스 코드';
 
   @override
   String get hubAboutAuthor => 'DSH Go 원작자';
@@ -16620,7 +16620,7 @@ class L10nKo extends L10n {
 
   @override
   String get easterEggTicketBody =>
-      '여기까지 찾아와 주셔서 고마워요. Whale Go는 휴대폰 안에서 스스로 헤엄치는 작은 날치예요. 여러분의 기발한 상상들이 현실이 되는 길에 늘 함께할게요.';
+      '여기까지 찾아와 주셔서 고마워요. DSH iPhone은 휴대폰 안에서 스스로 헤엄치는 작은 날치예요. 여러분의 기발한 상상들이 현실이 되는 길에 늘 함께할게요.';
 
   @override
   String get easterEggTicketFirstEcho => '처음 만난 날';
@@ -16945,7 +16945,7 @@ class L10nKo extends L10n {
   String get iosSaveToFiles => '\'파일\'에 저장';
 
   @override
-  String get iosFilesFolderHint => '파일 앱의 Whale Go 폴더';
+  String get iosFilesFolderHint => '파일 앱의 DSH iPhone 폴더';
 
   @override
   String get iosSavingToFiles => '\'파일\'에 저장하는 중…';
@@ -16957,7 +16957,7 @@ class L10nKo extends L10n {
   String get iosEnableBanners => '배너가 표시되지 않으면 시스템 설정에서 \'배너\'를 켜주세요';
 
   @override
-  String get iosNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → Whale Go → 알림\'에서 켜주세요.';
+  String get iosNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → DSH iPhone → 알림\'에서 켜주세요.';
 
   @override
   String get iosRemoteAlertsRequirement =>
@@ -17197,7 +17197,7 @@ class L10nKo extends L10n {
 
   @override
   String get iosPhoneLinkIctrlHint =>
-      '설치된 iCTRL로 휴대폰을 조작합니다. 개발자 연결 페어링이나 디스크 이미지가 필요 없습니다.\n\n작업에 필요할 때 Whale Go가 자동으로 열고 작업이 끝나면 닫습니다. iOS가 암호를 요청할 수 있습니다.';
+      '설치된 iCTRL로 휴대폰을 조작합니다. 개발자 연결 페어링이나 디스크 이미지가 필요 없습니다.\n\n작업에 필요할 때 DSH iPhone이 자동으로 열고 작업이 끝나면 닫습니다. iOS가 암호를 요청할 수 있습니다.';
 
   @override
   String get iosPhoneLinkIctrlPending => '선택됨. 첫 조작 작업 때 iCTRL의 페어링 알림을 길게 눌러 Allow를 탭하세요.';
@@ -17458,7 +17458,7 @@ class L10nKo extends L10n {
 
   @override
   String get iconShortcutNote =>
-      'Android 정책상 앱 아이콘 자체를 임의 이미지로 바꿀 수 없어 Whale Go를 여는 별도 바로가기를 추가해요. 일부 런처에서는 모서리에 작은 배지가 붙을 수 있어요';
+      'Android 정책상 앱 아이콘 자체를 임의 이미지로 바꿀 수 없어 DSH iPhone을 여는 별도 바로가기를 추가해요. 일부 런처에서는 모서리에 작은 배지가 붙을 수 있어요';
 
   @override
   String get iconShortcutAdded => '홈 화면에 추가했어요';
@@ -17467,7 +17467,7 @@ class L10nKo extends L10n {
   String get iconShortcutConfirm => '표시되는 팝업 창에서 확인해 주세요';
 
   @override
-  String get iconShortcutNoDialog => '팝업이 안 뜨나요? 시스템 설정에서 Whale Go의 홈 화면 바로가기 생성 권한을 허용해 주세요';
+  String get iconShortcutNoDialog => '팝업이 안 뜨나요? 시스템 설정에서 DSH iPhone의 홈 화면 바로가기 생성 권한을 허용해 주세요';
 
   @override
   String get iconShortcutSettings => '설정 열기';
@@ -17726,19 +17726,19 @@ class L10nKo extends L10n {
   String get liveBlockedTitle => '실시간 알림 권한이 꺼져 있어요';
 
   @override
-  String get liveBlockedText => '시스템 설정에서 Whale Go의 \'실시간 알림\'(일부 기기에서는 \'실시간 경고\') 권한을 켜 주세요.';
+  String get liveBlockedText => '시스템 설정에서 DSH iPhone의 \'실시간 알림\'(일부 기기에서는 \'실시간 경고\') 권한을 켜 주세요.';
 
   @override
-  String get liveBlockedTextXiaomi => '시스템 설정에서 Whale Go의 \'실시간 알림\' 또는 \'포커스 알림\'(Super Island)을 켜 주세요.';
+  String get liveBlockedTextXiaomi => '시스템 설정에서 DSH iPhone의 \'실시간 알림\' 또는 \'포커스 알림\'(Super Island)을 켜 주세요.';
 
   @override
-  String get liveBlockedTextOppo => '시스템 설정에서 Whale Go의 \'Fluid Cloud\'(실시간 알림)를 켜 주세요.';
+  String get liveBlockedTextOppo => '시스템 설정에서 DSH iPhone의 \'Fluid Cloud\'(실시간 알림)를 켜 주세요.';
 
   @override
-  String get liveBlockedTextHonor => '시스템 설정에서 Whale Go의 \'Magic Capsule\'(실시간 알림)을 켜 주세요.';
+  String get liveBlockedTextHonor => '시스템 설정에서 DSH iPhone의 \'Magic Capsule\'(실시간 알림)을 켜 주세요.';
 
   @override
-  String get liveBlockedTextSamsung => '시스템 설정에서 Whale Go의 \'실시간 알림\'(Now Bar)을 켜 주세요.';
+  String get liveBlockedTextSamsung => '시스템 설정에서 DSH iPhone의 \'실시간 알림\'(Now Bar)을 켜 주세요.';
 
   @override
   String get liveChannelBlockedTitle => '실시간 알림 채널이 꺼져 있거나 무음이에요';
@@ -17750,7 +17750,7 @@ class L10nKo extends L10n {
   String get liveFocusBlockedTitle => 'HyperOS 포커스 알림이 꺼져 있어요';
 
   @override
-  String get liveFocusBlockedText => '시스템 알림 설정에서 Whale Go의 \'포커스 알림\' 또는 \'Super Island\' 권한을 켜 주세요.';
+  String get liveFocusBlockedText => '시스템 알림 설정에서 DSH iPhone의 \'포커스 알림\' 또는 \'Super Island\' 권한을 켜 주세요.';
 
   @override
   String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
@@ -17796,7 +17796,7 @@ class L10nKo extends L10n {
   String get liveIosUnsupported => 'iOS 16.2 이상이 필요해요';
 
   @override
-  String get liveIosBlockedText => '\'설정\' → \'Whale Go\'에서 \'실시간 현황\'을 켜 주세요';
+  String get liveIosBlockedText => '\'설정\' → \'DSH iPhone\'에서 \'실시간 현황\'을 켜 주세요';
 
   @override
   String get localeTitle => '언어';
@@ -17946,7 +17946,7 @@ class L10nKo extends L10n {
   String get marketInstallRefused => '이 엔진에서는 마켓 플러그인을 설치할 수 없어요';
 
   @override
-  String get localEnvChooseUseTitle => 'Whale Go를 어떻게 사용하고 싶나요?';
+  String get localEnvChooseUseTitle => 'DSH iPhone을 어떻게 사용하고 싶나요?';
 
   @override
   String get localEnvTavernTitle => '캐릭터와 채팅하기';
@@ -20009,7 +20009,7 @@ class L10nKo extends L10n {
   String get phoneDndEnabled => '방해 금지 모드가 켜졌어요';
 
   @override
-  String get phoneDndShizukuPermissionFailed => '권한이 없어요. Shizuku \'앱 관리\'에서 Whale Go를 허용해 주세요.';
+  String get phoneDndShizukuPermissionFailed => '권한이 없어요. Shizuku \'앱 관리\'에서 DSH iPhone을 허용해 주세요.';
 
   @override
   String get phoneDndPairedConnect => '페어링됐어요. \'연결\'을 탭하세요.';
@@ -20115,7 +20115,7 @@ class L10nKo extends L10n {
       'root가 연결됐어요. 연결이 끊기면 여기서 다시 선택해야 해요. \'추가 설정\'에서 \'root 채널 유지\'를 켜면 끊어질 때 자동으로 다시 요청해요.';
 
   @override
-  String get phoneDndRootConnectedKept => 'root가 연결됐어요. 연결이 끊기면 Whale Go가 자동으로 다시 요청해요.';
+  String get phoneDndRootConnectedKept => 'root가 연결됐어요. 연결이 끊기면 DSH iPhone이 자동으로 다시 요청해요.';
 
   @override
   String get phoneDndRootRetry => 'root 권한 다시 요청';
@@ -20130,10 +20130,10 @@ class L10nKo extends L10n {
   String get phoneDndStartShizuku => 'Shizuku를 열고 Wi-Fi에 연결된 상태에서 \'무선 디버깅으로 시작\'을 진행하세요. 돌아오면 자동으로 새로고침돼요.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku가 실행 중이에요. 이제 Whale Go에 권한을 허용해 주세요.';
+  String get phoneDndGrantShizukuHint => 'Shizuku가 실행 중이에요. 이제 DSH iPhone에 권한을 허용해 주세요.';
 
   @override
-  String get phoneDndGrantShizuku => 'Whale Go 권한 허용';
+  String get phoneDndGrantShizuku => 'DSH iPhone 권한 허용';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku가 실행 중이고 권한도 허용됐어요. 이제 백그라운드 화면을 연결하세요.';
@@ -20145,7 +20145,7 @@ class L10nKo extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku 실행 중';
 
   @override
-  String get phoneDndShizukuGranted => 'Whale Go 권한 허용됨';
+  String get phoneDndShizukuGranted => 'DSH iPhone 권한 허용됨';
 
   @override
   String get phoneDndShizukuCompatibility => '이 Android 버전은 공식 Shizuku 버전과 호환성 문제가 있어요.';
@@ -20254,7 +20254,7 @@ class L10nKo extends L10n {
   String get phoneOpenAccessibilityFailed => '시스템 설정을 열 수 없어요. \'설정 → 접근성\'에서 DSH를 찾아 주세요.';
 
   @override
-  String get phoneOpenAppInfoFailed => '앱 정보를 열 수 없어요. \'설정 → 앱\'에서 Whale Go를 찾아 주세요.';
+  String get phoneOpenAppInfoFailed => '앱 정보를 열 수 없어요. \'설정 → 앱\'에서 DSH iPhone을 찾아 주세요.';
 
   @override
   String get phoneStopFailed => '중지하지 못했어요. 플로팅 바나 알림의 \'중지\'를 탭해 주세요.';
@@ -20506,13 +20506,14 @@ class L10nKo extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      '먼저 \'플로팅 창\'에서 Whale Go 스위치를 한 번 탭하고, \'제한된 설정\' 팝업이 뜨면 \'확인\'을 누르세요. 이 단계를 거쳐야 아래 옵션이 나타나요.';
+      '먼저 \'플로팅 창\'에서 DSH iPhone 스위치를 한 번 탭하고, \'제한된 설정\' 팝업이 뜨면 \'확인\'을 누르세요. 이 단계를 거쳐야 아래 옵션이 나타나요.';
 
   @override
-  String get phoneRestrictedBackOverlay => '\'플로팅 창\' 설정으로 돌아가 Whale Go를 켜세요.';
+  String get phoneRestrictedBackOverlay => '\'플로팅 창\' 설정으로 돌아가 DSH iPhone을 켜세요.';
 
   @override
-  String get phoneRestrictedHuaweiOverlay => '화웨이 HarmonyOS 4 이하 버전은 보통 이 단계가 필요 없어요. 바로 \'플로팅 창\'에서 Whale Go를 켜면 돼요.';
+  String get phoneRestrictedHuaweiOverlay =>
+      '화웨이 HarmonyOS 4 이하 버전은 보통 이 단계가 필요 없어요. 바로 \'플로팅 창\'에서 DSH iPhone을 켜면 돼요.';
 
   @override
   String get phoneRestrictedHuaweiAccessibility => '화웨이 HarmonyOS 4 이하 버전은 보통 이 단계가 필요 없어요. 바로 \'접근성\'에서 DSH를 켜면 돼요.';
@@ -21037,7 +21038,7 @@ class L10nKo extends L10n {
   String get phoneControlEnabledPending => '켜짐 · 엔진이 시작되면 적용돼요';
 
   @override
-  String get phoneReturnAfterDone => '완료 후 Whale Go로 돌아가기';
+  String get phoneReturnAfterDone => '완료 후 DSH iPhone으로 돌아가기';
 
   @override
   String get phoneReturnAfterDoneHint => '플로팅 바를 접고 대화로 돌아가 결과를 봐요';
@@ -21619,7 +21620,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      '확인이 필요할 때 Whale Go 카드가 팝업으로 표시돼요. 카드를 띄울 수 없으면 알림을 보내거나 앱으로 돌아와요.\n\n시스템 설정에서 휴대폰 제어 알림과 팝업 알림을 허용해 주세요.';
+      '확인이 필요할 때 DSH iPhone 카드가 팝업으로 표시돼요. 카드를 띄울 수 없으면 알림을 보내거나 앱으로 돌아와요.\n\n시스템 설정에서 휴대폰 제어 알림과 팝업 알림을 허용해 주세요.';
 
   @override
   String get phoneBackgroundOemHint =>
@@ -21627,7 +21628,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneBackgroundReturnHint =>
-      '작업이 끝난 뒤 자동으로 돌아오지 않으면 \'작업 완료 · 결과 보기\' 알림을 탭하세요. 시스템이 알림이나 백그라운드 팝업을 차단한 경우 직접 Whale Go로 전환해 주세요.';
+      '작업이 끝난 뒤 자동으로 돌아오지 않으면 \'작업 완료 · 결과 보기\' 알림을 탭하세요. 시스템이 알림이나 백그라운드 팝업을 차단한 경우 직접 DSH iPhone으로 전환해 주세요.';
 
   @override
   String get phoneBackgroundGotIt => '알겠어요';
@@ -21639,7 +21640,7 @@ class L10nKo extends L10n {
   String get phoneBackgroundNotificationBlocked => '휴대폰 제어 알림의 팝업 알림을 허용해 주세요';
 
   @override
-  String get phonePrivilegedUpgrade => '현재 버전에서는 해당 권한 채널을 지원하지 않아요. Whale Go를 업데이트해 주세요.';
+  String get phonePrivilegedUpgrade => '현재 버전에서는 해당 권한 채널을 지원하지 않아요. DSH iPhone을 업데이트해 주세요.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -21672,11 +21673,11 @@ class L10nKo extends L10n {
   String get phonePrivilegedSuggested => '추천';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'Whale Go에 root 권한을 부여할까요?';
+  String get phonePrivilegedRootRiskTitle => 'DSH iPhone에 root 권한을 부여할까요?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU 또는 APatch에서 권한 요청 창이 표시돼요. 허용하면 Whale Go가 root 권한으로 백그라운드 서비스를 실행해요.\n\n\'root 채널 유지\'가 켜져 있을 때만 연결이 끊기거나 재부팅된 뒤 자동으로 권한을 다시 요청해요.';
+      'Magisk, KernelSU 또는 APatch에서 권한 요청 창이 표시돼요. 허용하면 DSH iPhone이 root 권한으로 백그라운드 서비스를 실행해요.\n\n\'root 채널 유지\'가 켜져 있을 때만 연결이 끊기거나 재부팅된 뒤 자동으로 권한을 다시 요청해요.';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -21692,15 +21693,15 @@ class L10nKo extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, Whale Go가 스스로 root 관리자에 권한을 다시 요청해요. 허용 여부는 여전히 관리자가 결정해요.';
+      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, DSH iPhone이 스스로 root 관리자에 권한을 다시 요청해요. 허용 여부는 여전히 관리자가 결정해요.';
 
   @override
   String get phoneKeepSharedDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, Whale Go가 기존 권한으로 자동 재연결해요. 따로 권한을 요청하지는 않아요.';
+      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, DSH iPhone이 기존 권한으로 자동 재연결해요. 따로 권한을 요청하지는 않아요.';
 
   @override
   String get phoneKeepAdbDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, Whale Go가 기존 페어링 정보로 Wi-Fi에서 자동 재연결해요. \'접근성 자동 복구\' 권한이 있으면 무선 디버깅 켜기도 한 번 시도해요.';
+      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, DSH iPhone이 기존 페어링 정보로 Wi-Fi에서 자동 재연결해요. \'접근성 자동 복구\' 권한이 있으면 무선 디버깅 켜기도 한 번 시도해요.';
 
   @override
   String get phoneKeepRestoring => '다시 연결하는 중';
@@ -22221,7 +22222,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      '시스템 설정과 권한 화면, 비밀번호와 인증 코드, Whale Go 자체 조작은 계속 직접 진행해요. 은행·결제 앱은 기본적으로 접근하지 않으며 설정에서 조정할 수 있어요.';
+      '시스템 설정과 권한 화면, 비밀번호와 인증 코드, DSH iPhone 자체 조작은 계속 직접 진행해요. 은행·결제 앱은 기본적으로 접근하지 않으며 설정에서 조정할 수 있어요.';
 
   @override
   String get phoneModeAutoUnlockNote => 'AI가 시스템 설정이나 비밀번호 등을 다루게 하려면 설정 › 휴대폰 제어 › 제한 해제에서 켤 수 있어요.';
@@ -22239,7 +22240,7 @@ class L10nKo extends L10n {
   String get phoneYoursSecrets => '비밀번호 및 인증 코드';
 
   @override
-  String get phoneYoursOwnApp => 'Whale Go 자체 화면';
+  String get phoneYoursOwnApp => 'DSH iPhone 자체 화면';
 
   @override
   String get phoneYoursDenyList => '앱 규칙에서 \'접근 금지\'로 지정된 앱 (기본적으로 은행·결제 앱 포함)';
@@ -22263,10 +22264,10 @@ class L10nKo extends L10n {
   String get phoneUnlockSecretsHint => '비밀번호, 인증 코드, 결제 비밀번호 입력';
 
   @override
-  String get phoneUnlockOwnApp => 'Whale Go 자체';
+  String get phoneUnlockOwnApp => 'DSH iPhone 자체';
 
   @override
-  String get phoneUnlockOwnAppHint => 'Whale Go 화면 읽기 및 열기';
+  String get phoneUnlockOwnAppHint => 'DSH iPhone 화면 읽기 및 열기';
 
   @override
   String get phoneUnlockBusy => '작업이 진행 중이에요. 끝난 뒤에 켤 수 있어요.';
@@ -22299,7 +22300,7 @@ class L10nKo extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'AI가 비밀번호와 인증 코드를 입력하도록 허용할까요?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'AI가 Whale Go 자체 화면을 읽도록 허용할까요?';
+  String get phoneUnlockConfirmOwnAppTitle => 'AI가 DSH iPhone 자체 화면을 읽도록 허용할까요?';
 
   @override
   String get phoneUnlockCanTitle => '켜면 AI가 할 수 있는 일';
@@ -22341,10 +22342,10 @@ class L10nKo extends L10n {
   String get phoneUnlockSecretsRisk2 => '의도하지 않은 결제나 송금이 완료될 수 있어요';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Whale Go 페이지 열기 (탭과 입력은 여전히 차단돼요)';
+  String get phoneUnlockOwnAppCan1 => 'DSH iPhone 페이지 열기 (탭과 입력은 여전히 차단돼요)';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Whale Go 화면의 대화 내용과 설정 읽기';
+  String get phoneUnlockOwnAppCan2 => 'DSH iPhone 화면의 대화 내용과 설정 읽기';
 
   @override
   String get phoneUnlockOwnAppRisk1 => '이 화면의 텍스트에 AI를 오도하는 지시가 숨어 있을 수 있어요';
@@ -22359,7 +22360,7 @@ class L10nKo extends L10n {
   String get phoneUnlockDisclaimer2 => 'AI는 웹페이지, 메시지 또는 파일의 내용에 의해 오도될 수 있어요.';
 
   @override
-  String get phoneUnlockDisclaimer3 => '이로 인해 발생하는 계정, 자금, 데이터 또는 기기 손실은 본인 책임이며, Whale Go와 개발자는 책임을 지지 않아요.';
+  String get phoneUnlockDisclaimer3 => '이로 인해 발생하는 계정, 자금, 데이터 또는 기기 손실은 본인 책임이며, DSH iPhone과 개발자는 책임을 지지 않아요.';
 
   @override
   String get phoneUnlockDisclaimer4 => '필요할 때만 일시적으로 켜고 사용 후 끄는 것을 권장해요.';
@@ -22878,7 +22879,7 @@ class L10nKo extends L10n {
   String get pluginsFileWriteFailed => '파일을 저장하지 못했어요';
 
   @override
-  String get pluginsProfileTitle => 'Whale Go 설정';
+  String get pluginsProfileTitle => 'DSH iPhone 설정';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub 토큰이 유효하지 않거나 Gist 권한이 없어요';
@@ -23462,7 +23463,7 @@ class L10nKo extends L10n {
   String get pluginsNotifications => '알림';
 
   @override
-  String get pluginsNotificationSettingsFailed => '시스템 설정을 열지 못했어요. 설정 › 앱 › Whale Go › 알림에서 직접 켜 주세요.';
+  String get pluginsNotificationSettingsFailed => '시스템 설정을 열지 못했어요. 설정 › 앱 › DSH iPhone › 알림에서 직접 켜 주세요.';
 
   @override
   String get pluginsSystemNotificationsOff => '시스템 알림이 꺼져 있어요';
@@ -24788,7 +24789,7 @@ class L10nKo extends L10n {
   String get remoteErrHostNotOwned => '이 호스트는 DSH Remote 계정에 속해 있지 않아요';
 
   @override
-  String get remoteErrUpdateNeeded => '버전이 일치하지 않아요. Whale Go와 호스트의 원격 플러그인을 업데이트하세요';
+  String get remoteErrUpdateNeeded => '버전이 일치하지 않아요. DSH iPhone과 호스트의 원격 플러그인을 업데이트하세요';
 
   @override
   String get remoteErrVersionIncompatible => '호스트의 DSH 또는 원격 플러그인을 업데이트해야 해요';
@@ -26560,7 +26561,7 @@ class L10nKo extends L10n {
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      '먼저 Whale Go에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.';
+      '먼저 DSH iPhone에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.';
 
   @override
   String get remotePairScanHint => '컴퓨터 Remote 플러그인의 페어링 QR 코드를 비춰 주세요';
@@ -26817,7 +26818,7 @@ class L10nKo extends L10n {
   String get riskPetOverlayTitle => '다른 앱 위에 표시할까요?';
 
   @override
-  String get riskPetOverlayBody => '시스템 설정에서 Whale Go에 \'다른 앱 위에 표시\' 권한을 허용하면 다른 앱 위에도 펫이 나타나요.';
+  String get riskPetOverlayBody => '시스템 설정에서 DSH iPhone에 \'다른 앱 위에 표시\' 권한을 허용하면 다른 앱 위에도 펫이 나타나요.';
 
   @override
   String get riskPetOverlayAction => '설정 열기';
@@ -26833,19 +26834,19 @@ class L10nKo extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'Whale Go 앱 관련 질문: $question';
+    return 'DSH iPhone 앱 관련 질문: $question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'Whale Go 앱 관련 질문: $question\n첨부된 사용 설명서를 바탕으로 답변해 주세요.';
+    return 'DSH iPhone 앱 관련 질문: $question\n첨부된 사용 설명서를 바탕으로 답변해 주세요.';
   }
 
   @override
-  String get askAiNoGuide => '이 호스트에는 Whale Go 사용 설명서가 없어 답변이 정확하지 않을 수 있어요';
+  String get askAiNoGuide => '이 호스트에는 DSH iPhone 사용 설명서가 없어 답변이 정확하지 않을 수 있어요';
 
   @override
-  String get askAiQuestionOverview => 'Whale Go로 무엇을 할 수 있고, 어디서부터 시작하면 좋나요?';
+  String get askAiQuestionOverview => 'DSH iPhone으로 무엇을 할 수 있고, 어디서부터 시작하면 좋나요?';
 
   @override
   String get askAiQuestionPhoneControl => '휴대폰 제어는 어떻게 동작하고, 어떤 위험이 있나요?';
@@ -26943,7 +26944,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get rootAuthorizeRiskTitle => 'Whale Go에 Root 권한을 줄까요?';
+  String get rootAuthorizeRiskTitle => 'DSH iPhone에 Root 권한을 줄까요?';
 
   @override
   String get rootAuthorizeRiskBody =>
@@ -27416,7 +27417,7 @@ class L10nKo extends L10n {
   String get searchKwPrivacy => '개인 정보,데이터,로그,공유,통계,privacy';
 
   @override
-  String get searchKwAbout => '정보,버전,업데이트,라이선스,dsh-go,about,whale go';
+  String get searchKwAbout => '정보,버전,업데이트,라이선스,dsh-go,about,dsh iphone';
 
   @override
   String get searchKwPhoneConfirmEntry => '확인 방식,휴대폰 제어,확인 건너뛰기,confirmation';
@@ -27894,7 +27895,7 @@ class L10nKo extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'Whale Go는 DSH Go(ccch1mneyyy/dsh-Go)를 수정한 비공식 버전이며, DeepSeek Harness 기반의 오픈소스 앱(AGPL-3.0)이에요. 선택한 모델, 원격 호스트, 플러그인에는 각각의 약관이 적용돼요.';
+      'DSH iPhone은 DSH Go(ccch1mneyyy/dsh-Go)를 수정한 비공식 버전이며, DeepSeek Harness 기반의 오픈소스 앱(AGPL-3.0)이에요. 선택한 모델, 원격 호스트, 플러그인에는 각각의 약관이 적용돼요.';
 
   @override
   String get shellUsageDisclaimerTitle => '위험 안내 및 면책 조항';
@@ -28564,7 +28565,7 @@ class L10nKo extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return '이 호스트에 Whale Go 인터페이스 스킬 $skill을(를) 설치해 주세요:';
+    return '이 호스트에 DSH iPhone 인터페이스 스킬 $skill을(를) 설치해 주세요:';
   }
 
   @override
@@ -29087,7 +29088,7 @@ class L10nKo extends L10n {
   String get skydivePermissions => '제어 권한';
 
   @override
-  String get skydivePermissionsHint => 'Whale Go, 시스템 설정, 권한 요청 등';
+  String get skydivePermissionsHint => 'DSH iPhone, 시스템 설정, 권한 요청 등';
 
   @override
   String get skydiveLiveGrants => '자동으로 저장되며 다음 실시간 세션부터 적용됩니다';
@@ -29239,7 +29240,7 @@ class L10nKo extends L10n {
   String get slimStepTitle => '화면을 좀 더 간편하게 쓸까요?';
 
   @override
-  String get slimStepMessage => 'Whale Go에는 기능이 많아요. 당장 안 쓰는 기능은 숨겨 두고, 언제든 설정 › 인터페이스 및 언어에서 다시 켤 수 있어요.';
+  String get slimStepMessage => 'DSH iPhone에는 기능이 많아요. 당장 안 쓰는 기능은 숨겨 두고, 언제든 설정 › 인터페이스 및 언어에서 다시 켤 수 있어요.';
 
   @override
   String get slimStepFull => '전체';
@@ -29677,7 +29678,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get porchPairWaitingBody => '상대방이 Whale Go를 열면 응답하게 되고, 수락되면 이웃 목록에 나타나요';
+  String get porchPairWaitingBody => '상대방이 DSH iPhone을 열면 응답하게 되고, 수락되면 이웃 목록에 나타나요';
 
   @override
   String get porchPairRefused => '이웃 연결에 실패했어요';
@@ -30086,9 +30087,9 @@ class L10nKo extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '작은 고래가 Whale Go에서 함께한 지 벌써 $hours시간이 되었어요⁠~',
-      one: '작은 고래가 Whale Go에서 함께한 지 벌써 1시간이 되었어요⁠~',
-      zero: '작은 고래가 Whale Go에서 함께한 지 벌써 30분이 되었어요⁠~',
+      other: '작은 고래가 DSH iPhone에서 함께한 지 벌써 $hours시간이 되었어요⁠~',
+      one: '작은 고래가 DSH iPhone에서 함께한 지 벌써 1시간이 되었어요⁠~',
+      zero: '작은 고래가 DSH iPhone에서 함께한 지 벌써 30분이 되었어요⁠~',
     );
     return '$_temp0';
   }
@@ -30114,7 +30115,7 @@ class L10nKo extends L10n {
   String get starPromptPlea3 => '작은 고래가 반짝이는 눈으로 기다리고 있어요~';
 
   @override
-  String get starPromptBody4 => '그동안 작은 고래는 늘 여기 있었어요. Whale Go가 매일 여는 앱이 되었다면, Star는 개발자에게 줄 수 있는 최고의 보답이에요.';
+  String get starPromptBody4 => '그동안 작은 고래는 늘 여기 있었어요. DSH iPhone이 매일 여는 앱이 되었다면, Star는 개발자에게 줄 수 있는 최고의 보답이에요.';
 
   @override
   String get starPromptPlea4 => '딱 한 번만 눌러 주세요~';
@@ -30174,7 +30175,7 @@ class L10nKo extends L10n {
   String get phoneStartupPortNotReady => '시작 토큰은 받았지만 로컬 서비스 포트가 준비되지 않았어요. 로그를 확인해 주세요.';
 
   @override
-  String get stateDiagnosticsSubject => 'Whale Go 진단 패키지';
+  String get stateDiagnosticsSubject => 'DSH iPhone 진단 패키지';
 
   @override
   String get stateStoragePermission => '저장소 권한이 없어 \'다운로드\'에 저장할 수 없어요';
@@ -31446,7 +31447,7 @@ class L10nKo extends L10n {
   String get systemActionsWaitingEngine => '켜짐, 로컬 엔진 시작 대기 중';
 
   @override
-  String get systemActionsOffScreen => '켜짐, Whale Go로 돌아오면 사용할 수 있어요';
+  String get systemActionsOffScreen => '켜짐, DSH iPhone으로 돌아오면 사용할 수 있어요';
 
   @override
   String get systemActionsConnecting => '연결 중';
@@ -31467,11 +31468,11 @@ class L10nKo extends L10n {
   String get systemActionsRemoteHint => '시스템 작업은 로컬 엔진 채팅에서만 작동해요';
 
   @override
-  String get systemActionsOnScreenTitle => 'Whale Go가 화면에 있을 때만 작동해요';
+  String get systemActionsOnScreenTitle => 'DSH iPhone이 화면에 있을 때만 작동해요';
 
   @override
   String get systemActionsOnScreenBody =>
-      '시스템이 백그라운드에서 이러한 작업을 실행하지 못하도록 제한해요. AI가 다른 앱을 연 뒤에는 Whale Go로 돌아올 때까지 대기해요.';
+      '시스템이 백그라운드에서 이러한 작업을 실행하지 못하도록 제한해요. AI가 다른 앱을 연 뒤에는 DSH iPhone으로 돌아올 때까지 대기해요.';
 
   @override
   String get systemActionsCanTitle => '할 수 있는 일';
@@ -31574,7 +31575,8 @@ class L10nKo extends L10n {
   String get systemActionsDisclosureWhenTitle => '언제 실행되나요?';
 
   @override
-  String get systemActionsDisclosureWhenBody => '채팅 중 필요하고 Whale Go가 화면에 열려 있을 때만 실행돼요. \'전체 권한\' 채팅을 제외하면 매번 먼저 확인해요.';
+  String get systemActionsDisclosureWhenBody =>
+      '채팅 중 필요하고 DSH iPhone이 화면에 열려 있을 때만 실행돼요. \'전체 권한\' 채팅을 제외하면 매번 먼저 확인해요.';
 
   @override
   String get systemActionsDisclosureWhoTitle => '누구에게 전달되나요?';
@@ -31600,7 +31602,7 @@ class L10nKo extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      '작업을 마친 뒤 Whale Go로 돌아와 \'계속\'을 누르세요. \'계속\'은 확인을 뜻할 뿐 AI가 다른 앱 안의 동작을 볼 수는 없어요.';
+      '작업을 마친 뒤 DSH iPhone으로 돌아와 \'계속\'을 누르세요. \'계속\'은 확인을 뜻할 뿐 AI가 다른 앱 안의 동작을 볼 수는 없어요.';
 
   @override
   String get systemActionsHandoffFailed => '반영되지 않았어요. 안내가 아직 보이면 다시 눌러 주세요';
@@ -31627,7 +31629,7 @@ class L10nKo extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS에서는 이 작업을 지원하지 않아 실행하지 않았어요.';
 
   @override
-  String get systemActionsResultOffScreen => 'Whale Go가 화면에 표시되지 않아 실행하지 않았어요.';
+  String get systemActionsResultOffScreen => 'DSH iPhone이 화면에 표시되지 않아 실행하지 않았어요.';
 
   @override
   String get systemActionsResultUnavailable => '시스템 작업이 꺼져 있거나 연결할 수 없어 실행하지 않았어요. \'설정 → 시스템 작업\'을 확인해 주세요.';
@@ -32738,7 +32740,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => 'Whale Go 태번으로 작성됨';
+  String get tavernStorybookMadeWith => 'DSH iPhone 태번으로 작성됨';
 
   @override
   String get tavernStorybookContents => '목차';
@@ -35597,7 +35599,7 @@ class L10nKo extends L10n {
   String get updateSettingsOpenFailed => '시스템 설정을 열지 못했어요';
 
   @override
-  String get updateSettingsOpenFailedMessage => '\'설정 → 앱 → Whale Go\'에서 \'출처를 알 수 없는 앱 설치\'를 허용한 뒤 돌아와 설치해 주세요.';
+  String get updateSettingsOpenFailedMessage => '\'설정 → 앱 → DSH iPhone\'에서 \'출처를 알 수 없는 앱 설치\'를 허용한 뒤 돌아와 설치해 주세요.';
 
   @override
   String get updateInstallCancelled => '설치를 취소했어요';
@@ -35680,7 +35682,7 @@ class L10nKo extends L10n {
   String get updateNoReleaseNotes => '이 버전의 업데이트 설명이 없어요.';
 
   @override
-  String get updateInstallKeepsData => '설치하는 동안 Whale Go가 종료되지만 채팅과 설정은 그대로 유지돼요';
+  String get updateInstallKeepsData => '설치하는 동안 DSH iPhone이 종료되지만 채팅과 설정은 그대로 유지돼요';
 
   @override
   String get updateNoCompatiblePackage => '이 기기에 맞는 설치 파일이 없어요';
@@ -35715,7 +35717,7 @@ class L10nKo extends L10n {
   String get updateReadyToInstall => '검증을 통과했어요. 이제 설치할 수 있어요.';
 
   @override
-  String get updateAllowInstall => 'Whale Go의 앱 설치 허용';
+  String get updateAllowInstall => 'DSH iPhone의 앱 설치 허용';
 
   @override
   String get updateAllowInstallMessage => '시스템 설정에서 \'출처를 알 수 없는 앱 설치\'를 켜고 돌아오면 설치가 자동으로 이어져요.';
@@ -35797,7 +35799,7 @@ class L10nKo extends L10n {
   String get usageStatsTitle => '익명 사용 통계 보내기';
 
   @override
-  String get usageStatsSection => 'Whale Go 개선';
+  String get usageStatsSection => 'DSH iPhone 개선';
 
   @override
   String get usageStatsFooter =>
@@ -35807,7 +35809,7 @@ class L10nKo extends L10n {
   String get usageNoticeBody => '대화나 개인 정보는 포함되지 않으며 언제든 끌 수 있어요';
 
   @override
-  String get usageUpgradeNotice => 'Whale Go를 더 좋게 만들기 위해 익명 사용 통계 기능이 추가되었어요.\n대화나 개인 정보는 포함되지 않아요.';
+  String get usageUpgradeNotice => 'DSH iPhone을 더 좋게 만들기 위해 익명 사용 통계 기능이 추가되었어요.\n대화나 개인 정보는 포함되지 않아요.';
 
   @override
   String get usageV4Welcome => '일별 기능 및 토큰 사용량만 집계하며 대화는 포함되지 않아요. 언제든 끌 수 있어요.';
@@ -36498,7 +36500,7 @@ class L10nKo extends L10n {
   String get viewTipKeyboard => '키보드를 연결했을 때 Ctrl+Enter로 전송하고, Esc를 두 번 누르면 중지해요';
 
   @override
-  String get viewTipShareIn => '다른 앱에서 텍스트나 이미지를 Whale Go로 공유하면 바로 새 채팅을 시작해요';
+  String get viewTipShareIn => '다른 앱에서 텍스트나 이미지를 DSH iPhone으로 공유하면 바로 새 채팅을 시작해요';
 
   @override
   String get viewTipShareSelect => '채팅을 공유할 때 길게 누른 채 드래그하면 여러 메시지를 한 번에 선택할 수 있어요';
@@ -36741,7 +36743,7 @@ class L10nKo extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> 공유된 Whale Go 채팅 · $value\n';
+    return '> 공유된 DSH iPhone 채팅 · $value\n';
   }
 
   @override
@@ -36795,7 +36797,7 @@ class L10nKo extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '\'$first\' · Whale Go 채팅\n$second';
+    return '\'$first\' · DSH iPhone 채팅\n$second';
   }
 
   @override
@@ -36812,7 +36814,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'Whale Go에서 다시 보고 대화를 이어갈 수 있어요';
+  String get viewShareFileHint => 'DSH iPhone에서 다시 보고 대화를 이어갈 수 있어요';
 
   @override
   String get viewShareWebHint => '오프라인에서도 모든 브라우저에서 열 수 있어요';
@@ -37861,7 +37863,7 @@ class L10nKo extends L10n {
   String get viewTimerAlarmChannel => '타이머';
 
   @override
-  String get viewTimerAlarmOff => '알림이 꺼져 있어 Whale Go가 백그라운드에 있을 때 타이머 종료 알림을 받을 수 없어요';
+  String get viewTimerAlarmOff => '알림이 꺼져 있어 DSH iPhone이 백그라운드에 있을 때 타이머 종료 알림을 받을 수 없어요';
 
   @override
   String get viewTimerAlarmSettings => '알림 켜기';

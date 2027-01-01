@@ -9,7 +9,7 @@
 
 namespace {
 
-constexpr char kWindowTitle[] = "Whale Go";
+constexpr char kWindowTitle[] = "DSH iPhone";
 constexpr gint kDefaultWindowWidth = 1180;
 constexpr gint kDefaultWindowHeight = 760;
 constexpr gint kMinWindowWidth = 880;

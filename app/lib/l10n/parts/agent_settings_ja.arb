@@ -11,7 +11,7 @@
   "agentSettingsDefaultsHint": "以降新しく開くチャットにのみ適用されます。「デフォルト」は {name} 自身の設定を使用します。",
   "agentSettingsDefaultChoice": "{name} 自身の設定を使用",
   "agentSettingsUpdate": "更新",
-  "agentSettingsUpdateHint": "このバージョンは古いため、Whale Go 対応バージョンに更新してください",
+  "agentSettingsUpdateHint": "このバージョンは古いため、DSH iPhone 対応バージョンに更新してください",
   "agentSettingsUpdating": "更新中…",
   "agentSettingsInstall": "インストール",
   "agentSettingsUpdateUnsupported": "このホストでは {name} を自動更新できません",

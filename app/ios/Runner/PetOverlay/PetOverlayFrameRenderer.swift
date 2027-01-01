@@ -165,6 +165,6 @@ final class PetOverlayFrameRenderer {
   }
 
   private static var pausedLine: String {
-    AppLocalizer.string("Paused · Return to Whale Go to continue or stop")
+    AppLocalizer.string("Paused · Return to DSH iPhone to continue or stop")
   }
 }

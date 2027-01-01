@@ -3,7 +3,7 @@
   "remotePairTitle": "컴퓨터 페어링",
   "remotePairSubtitle": "Remote 계정 없이 바로 연결하며, DeepSeek 비밀번호나 로그인 자격 증명은 전송되지 않아요",
   "remotePairNeedsDeepSeek": "먼저 DeepSeek에 로그인하세요",
-  "remotePairNeedsDeepSeekBody": "먼저 Whale Go에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.",
+  "remotePairNeedsDeepSeekBody": "먼저 DSH iPhone에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.",
   "remotePairScanHint": "컴퓨터 Remote 플러그인의 페어링 QR 코드를 비춰 주세요",
   "remotePairPasteLink": "페어링 링크 붙여넣기",
   "remotePairPasteEmpty": "클립보드에 페어링 링크가 없어요",

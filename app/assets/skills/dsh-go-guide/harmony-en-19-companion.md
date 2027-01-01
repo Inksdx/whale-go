@@ -45,9 +45,9 @@ Tap her picture at the room's top left to open **Her**: **Mailbox**, **Neighbors
 ## Whale Island · 3D Cabin
 
 <!-- nav: commonSettings,hubAbout -->
-`Settings › About Whale Go` · [Open](dshgo://open/about)
+`Settings › About DSH iPhone` · [Open](dshgo://open/about)
 
-Open **Whale Island · 3D Cabin** from the Settings Hub banner or the top card in **About Whale Go** (offline procedural 3D diorama; releases rendering resources immediately on exit):
+Open **Whale Island · 3D Cabin** from the Settings Hub banner or the top card in **About DSH iPhone** (offline procedural 3D diorama; releases rendering resources immediately on exit):
 
 - Claim your serial number: after starring the GitHub repo, verify your public star with zero repo write scope to claim a unique global serial and light up the 3D voxel Stargazer plaque in About (if the claiming service is temporarily unreachable, tap **Sync island number** later).
 - 360° view: drag to orbit, switch between **Night**, **Sunset** and **Morning** moods, and jump between **Overview**, **Whale** and **Plaque** cameras.

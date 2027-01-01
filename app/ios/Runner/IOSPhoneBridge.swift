@@ -222,7 +222,7 @@ final class IOSPhoneBridge: NSObject, URLSessionTaskDelegate {
         if let announced { IOSPhoneBanner.remove(announced) }
         announced = claimed.waiting
         if let announced {
-          await IOSPhoneBanner.show(announced, title: "Whale Go 在等你确认", body: "这一步要你回到 Whale Go 点允许。点这条通知就能回去。")
+          await IOSPhoneBanner.show(announced, title: "DSH iPhone 在等你确认", body: "这一步要你回到 DSH iPhone 点允许。点这条通知就能回去。")
         }
       }
       guard runId == generation, runtimeCurrent(), let request = claimed.request else { return }
@@ -249,7 +249,7 @@ final class IOSPhoneBridge: NSObject, URLSessionTaskDelegate {
         if kind.hasPrefix("browser-") || kind.hasPrefix("runner-") {
           if kind.hasPrefix("runner-"), !IOSPhoneControl.shared.enabled || IOSPhoneControl.shared.isPaused {
             _ = try? await self.post("result", ["id": request.id,
-              "text": IOSPhoneControl.shared.isPaused ? "手机操控已暂停；请回到 App，由用户确认继续。" : "手机操控已关闭，请在 Whale Go 设置中开启。", "isError": true])
+              "text": IOSPhoneControl.shared.isPaused ? "手机操控已暂停；请回到 App，由用户确认继续。" : "手机操控已关闭，请在 DSH iPhone 设置中开启。", "isError": true])
             self.active = nil; self.operation = nil
             return
           }

@@ -157,7 +157,7 @@ void main() {
     testWidgets('完成 on the top row’s line and 10 edge; 全选 on the 20 line; count centred', (tester) async {
       final container = await _pump(tester);
       final drawer = _rect(tester, find.byType(SessionsDrawer));
-      final brand = _rect(tester, find.text('Whale Go'));
+      final brand = _rect(tester, find.text('DSH iPhone'));
       container.read(drawerSelectionProvider.notifier).start('s2');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));

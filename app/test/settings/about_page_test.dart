@@ -130,7 +130,7 @@ void main() {
         expect(edition, findsOneWidget);
         expect(l10n.hubAboutEditionBody, allOf(contains('ccch1mneyyy/dsh-Go'), contains('AGPL-3.0')));
         expect(find.text('github.com/ccch1mneyyy/dsh-go'), findsOneWidget);
-        expect(find.text('github.com/Inksdx/whale-go'), findsOneWidget);
+        expect(find.text('github.com/Inksdx/dsh-go-iphone'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         final authorHeading = find.text(l10n.hubAboutAuthor);
@@ -176,7 +176,7 @@ void main() {
     await tap(tester, 'about-edition-source');
     expect(opened.map((uri) => uri.toString()), [
       'https://github.com/ccch1mneyyy/dsh-go',
-      'https://github.com/Inksdx/whale-go',
+      'https://github.com/Inksdx/dsh-go-iphone',
     ]);
   });
 

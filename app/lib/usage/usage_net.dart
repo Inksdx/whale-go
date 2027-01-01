@@ -16,7 +16,7 @@ import 'usage_ledger.dart';
 /// statistics on, which are off without it.
 const _endpointOverride = String.fromEnvironment('DSH_USAGE_ENDPOINT');
 
-/// Whale Go has no statistics server: a reserved name that never resolves, not DSH Go's.
+/// DSH iPhone has no statistics server: a reserved name that never resolves, not DSH Go's.
 final defaultUsageEndpoint = Uri.parse('https://usage.invalid/api/usage/v1');
 
 /// [defaultUsageEndpoint], or the build's override when it is usable.

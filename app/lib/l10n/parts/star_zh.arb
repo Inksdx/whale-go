@@ -1,5 +1,5 @@
 {
-  "starPromptTitle": "{hours, plural, =0{本鱼已经在 Whale Go 里陪你半个小时啦⁠~} =1{本鱼已经在 Whale Go 里陪你一个小时啦⁠~} other{本鱼已经在 Whale Go 里陪你 {hours} 个小时啦⁠~}}",
+  "starPromptTitle": "{hours, plural, =0{本鱼已经在 DSH iPhone 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH iPhone 里陪你一个小时啦⁠~} other{本鱼已经在 DSH iPhone 里陪你 {hours} 个小时啦⁠~}}",
   "@starPromptTitle": {
     "description": "The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.",
     "placeholders": {
@@ -20,7 +20,7 @@
     "description": "The third ask (5 hours)."
   },
   "starPromptPlea3": "本鱼眼巴巴地等着呢~",
-  "starPromptBody4": "这么久了，本鱼一直都在。如果 Whale Go 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。",
+  "starPromptBody4": "这么久了，本鱼一直都在。如果 DSH iPhone 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。",
   "@starPromptBody4": {
     "description": "The fourth ask (10 hours)."
   },

@@ -239,7 +239,7 @@ final class IOSPhoneActions: NSObject, EKEventEditViewDelegate, MFMessageCompose
   }
   private func present(_ controller: UIViewController) async -> IOSPhoneOutcome {
     guard let host = presenter(), host.viewIfLoaded?.window != nil, host.presentedViewController == nil else {
-      return .failure("确认界面当前不可用，请回到 Whale Go 后由用户重新发起。")
+      return .failure("确认界面当前不可用，请回到 DSH iPhone 后由用户重新发起。")
     }
     return await withCheckedContinuation { continuation in
       modal = controller
@@ -259,7 +259,7 @@ final class IOSPhoneActions: NSObject, EKEventEditViewDelegate, MFMessageCompose
       // Nobody can allow what they are not told: without the text, the app's own sheet asks.
       let hidden = request.incognito
       let answer = await IOSPhoneBanner.ask(request.id, title: "允许写入剪贴板？",
-        body: hidden ? "点这条通知回到 Whale Go 查看。" : "\(text.prefix(120))\n按住这条通知选「允许」，或点它回到 Whale Go。",
+        body: hidden ? "点这条通知回到 DSH iPhone 查看。" : "\(text.prefix(120))\n按住这条通知选「允许」，或点它回到 DSH iPhone。",
         category: hidden ? "" : IOSPhoneBanner.allow) {
           current() && request.expiresAt > Date().timeIntervalSince1970 * 1000 && !self.foreground
         }
@@ -273,7 +273,7 @@ final class IOSPhoneActions: NSObject, EKEventEditViewDelegate, MFMessageCompose
       // Came back to the app instead: the ordinary sheet asks.
     }
     guard foreground, current(), request.expiresAt > Date().timeIntervalSince1970 * 1000 else {
-      return .failure("请先解锁并打开 Whale Go；后台或已过期的动作不执行。")
+      return .failure("请先解锁并打开 DSH iPhone；后台或已过期的动作不执行。")
     }
     requestId = request.id
     let confirmation = UUID(); confirmationID = confirmation; confirmationAnswered = false
@@ -380,7 +380,7 @@ final class IOSPhoneActions: NSObject, EKEventEditViewDelegate, MFMessageCompose
       let recipient = try a.number.map { try phoneNumber($0) } ?? "由用户选择"
       return "打开短信草稿，最终由用户点发送：\n收件人：\(recipient)\n全文：\(try required(a.text))"
     case "share": return "打开系统分享面板，由用户选择目标并完成分享：\n\(try required(a.text))"
-    case "settings": return "打开 Whale Go 本 App 的系统设置页；不会更改任何设置。"
+    case "settings": return "打开 DSH iPhone 本 App 的系统设置页；不会更改任何设置。"
     case "navigate":
       guard ["drive", "walk", "transit"].contains(a.mode ?? "") else { throw CocoaError(.coderInvalidValue) }
       return "在 Apple Maps 打开路线请求，由用户核对目的地并开始导航：\n目的地：\(try required(a.destination, max: 1024))\n方式：\(a.mode!)"
@@ -411,7 +411,7 @@ final class IOSPhoneActions: NSObject, EKEventEditViewDelegate, MFMessageCompose
         UIPasteboard.general.string = a.text!
         // iOS may ignore a write from the background without an error.
         guard UIPasteboard.general.changeCount != before else {
-          return .failure("系统没有接受后台写剪贴板，内容没有变。请用户回到 Whale Go 再试。")
+          return .failure("系统没有接受后台写剪贴板，内容没有变。请用户回到 DSH iPhone 再试。")
         }
         return .success("已写入剪贴板。")
       case "clipboard-get":

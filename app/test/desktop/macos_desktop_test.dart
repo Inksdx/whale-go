@@ -113,7 +113,7 @@ void main() {
 
       await window.refreshTrayMenu(locale: const Locale('en'));
       final sent = runnerCalls.singleWhere((c) => c.method == 'setMenu').arguments as List;
-      expect([for (final menu in sent) (menu as Map)['title']], ['Whale Go', 'File', 'Edit', 'View', 'Window', 'Help']);
+      expect([for (final menu in sent) (menu as Map)['title']], ['DSH iPhone', 'File', 'Edit', 'View', 'Window', 'Help']);
     });
 
     test('a command brings the window forward and reaches the screens', () async {

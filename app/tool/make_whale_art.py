@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws Whale Go's mark, a line whale curled round to its own tail, and every icon made from it.
+"""Draws DSH iPhone's mark, a line whale curled round to its own tail, and every icon made from it.
 
 Run from app/ on a Mac (sips draws the SVG), with Pillow:
 
@@ -221,7 +221,7 @@ def simplify(pts, tol):
 def master(name, box, defs, before, paint, body, eye):
     (BRAND / name).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">\n'
-        "<!-- Whale Go's mark, in the launcher's 108 grid. Drawn by app/tool/make_whale_art.py; "
+        "<!-- DSH iPhone's mark, in the launcher's 108 grid. Drawn by app/tool/make_whale_art.py; "
         'app/tool/make_brand_mark.py turns it into app/lib/ui/shell/brand_glyph.g.dart. -->\n'
         f'{defs}{before}<path id="body" fill="{paint}" d="{body}"/>\n'
         f'<path id="bubble-layer" fill="{paint}" d="{eye}"/>\n</svg>\n')

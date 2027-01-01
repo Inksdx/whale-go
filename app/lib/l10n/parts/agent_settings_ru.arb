@@ -11,7 +11,7 @@
   "agentSettingsDefaultsHint": "Действует только для новых чатов; «По умолчанию» оставляет выбор за {name}.",
   "agentSettingsDefaultChoice": "Настройки самого {name}",
   "agentSettingsUpdate": "Обновить",
-  "agentSettingsUpdateHint": "Эта версия устарела; обновите до версии, поддерживаемой Whale Go",
+  "agentSettingsUpdateHint": "Эта версия устарела; обновите до версии, поддерживаемой DSH iPhone",
   "agentSettingsUpdating": "Обновление…",
   "agentSettingsInstall": "Установить",
   "agentSettingsUpdateUnsupported": "На этом хосте нельзя автоматически обновить {name}",

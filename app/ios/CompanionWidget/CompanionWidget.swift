@@ -80,7 +80,7 @@ private struct CompanionView: View {
           Image(systemName: index < entry.snapshot.bond ? "heart.fill" : "heart")
         }
         Spacer()
-        Text("Whale Go").font(.caption2)
+        Text("DSH iPhone").font(.caption2)
       }.font(.caption2).foregroundColor(.white.opacity(0.65))
     }.foregroundColor(.white).padding(4)
       .widgetURL(URL(string: "dshgo://open/companion"))

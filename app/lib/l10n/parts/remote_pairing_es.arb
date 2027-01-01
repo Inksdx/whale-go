@@ -3,7 +3,7 @@
   "remotePairTitle": "Emparejar un equipo",
   "remotePairSubtitle": "Sin cuenta Remote; nunca se envían tu contraseña ni tus tokens de DeepSeek.",
   "remotePairNeedsDeepSeek": "Inicia sesión en DeepSeek primero",
-  "remotePairNeedsDeepSeekBody": "Primero inicia sesión en DeepSeek en Whale Go.\n\nEl emparejamiento solo envía el ID de tu cuenta para identificar este teléfono; nunca tu contraseña, cookie ni token.",
+  "remotePairNeedsDeepSeekBody": "Primero inicia sesión en DeepSeek en DSH iPhone.\n\nEl emparejamiento solo envía el ID de tu cuenta para identificar este teléfono; nunca tu contraseña, cookie ni token.",
   "remotePairScanHint": "Apunta al código QR de emparejamiento del plugin Remote en tu equipo",
   "remotePairPasteLink": "Pegar enlace de emparejamiento",
   "remotePairPasteEmpty": "No hay ningún enlace de emparejamiento en el portapapeles",

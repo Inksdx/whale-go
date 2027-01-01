@@ -52,7 +52,7 @@ void main() {
     testWidgets('text on the 20 line, edges on the 10 line', (tester) async {
       await _pumpDrawer(tester);
       final drawer = tester.getRect(find.byType(SessionsDrawer));
-      final name = tester.getRect(find.text('Whale Go'));
+      final name = tester.getRect(find.text('DSH iPhone'));
       final days = tester.getRect(find.byType(DrawerTopLine));
       final tile = tester.getRect(find.byType(SessionTile).first);
       final title = tester.getRect(find.text('修复登录按钮重复提交'));

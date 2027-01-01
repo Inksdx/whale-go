@@ -21,11 +21,11 @@ class L10nRu extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      'После включения специальные возможности будут включаться обратно, если отключить их в системных настройках. Чтобы остановить управление телефоном, выключите его в Whale Go.';
+      'После включения специальные возможности будут включаться обратно, если отключить их в системных настройках. Чтобы остановить управление телефоном, выключите его в DSH iPhone.';
 
   @override
   String get a11yRestoreForceStop =>
-      'После принудительной остановки откройте Whale Go снова, чтобы восстановить службу.';
+      'После принудительной остановки откройте DSH iPhone снова, чтобы восстановить службу.';
 
   @override
   String get a11yRestoreGrant => 'Выдать разрешение и включить';
@@ -61,7 +61,7 @@ class L10nRu extends L10n {
   String get a11yRestoreCopied => 'Команда скопирована';
 
   @override
-  String get accessPickTitle => 'С чем вам помочь в Whale Go?';
+  String get accessPickTitle => 'С чем вам помочь в DSH iPhone?';
 
   @override
   String get accessPickMessage => 'Выберите нужное, затем включите по очереди';
@@ -184,7 +184,7 @@ class L10nRu extends L10n {
   String get accessAutostartTitle => 'Разрешить автозапуск';
 
   @override
-  String get accessAutostartWhy => 'Позволит Whale Go восстановиться, если система его выгрузит';
+  String get accessAutostartWhy => 'Позволит DSH iPhone восстановиться, если система его выгрузит';
 
   @override
   String accessVivoAutostartPath(String app) {
@@ -206,7 +206,7 @@ class L10nRu extends L10n {
   String get accessPopupTitle => 'Разрешить всплывающие окна в фоне';
 
   @override
-  String get accessPopupWhy => 'Вернёт вас в Whale Go после завершения управления телефоном';
+  String get accessPopupWhy => 'Вернёт вас в DSH iPhone после завершения управления телефоном';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -2005,7 +2005,7 @@ class L10nRu extends L10n {
   String get agentBackendDsh => 'DSH';
 
   @override
-  String get agentBackendDshSubtitle => 'Встроен в Whale Go';
+  String get agentBackendDshSubtitle => 'Встроен в DSH iPhone';
 
   @override
   String get agentBackendDetecting => 'Поиск агентов на этом хосте…';
@@ -2468,11 +2468,11 @@ class L10nRu extends L10n {
 
   @override
   String get agentScanOffPathHint =>
-      'CLI найден в стандартной папке инструментов вне PATH терминала. Whale Go всё равно может запускать его напрямую.';
+      'CLI найден в стандартной папке инструментов вне PATH терминала. DSH iPhone всё равно может запускать его напрямую.';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '$name CLI найден; установите компонент запуска, чтобы работать с ним в Whale Go.';
+    return '$name CLI найден; установите компонент запуска, чтобы работать с ним в DSH iPhone.';
   }
 
   @override
@@ -3495,7 +3495,7 @@ class L10nRu extends L10n {
   String get agentHostAutoUpdate => 'Автообновление';
 
   @override
-  String get agentHostAutoUpdateHint => 'Обновляется вслед за Whale Go, когда агенты свободны';
+  String get agentHostAutoUpdateHint => 'Обновляется вслед за DSH iPhone, когда агенты свободны';
 
   @override
   String get agentHostRemove => 'Удалить с компьютера';
@@ -3797,7 +3797,7 @@ class L10nRu extends L10n {
   String get agentSettingsUpdate => 'Обновить';
 
   @override
-  String get agentSettingsUpdateHint => 'Эта версия устарела; обновите до версии, поддерживаемой Whale Go';
+  String get agentSettingsUpdateHint => 'Эта версия устарела; обновите до версии, поддерживаемой DSH iPhone';
 
   @override
   String get agentSettingsUpdating => 'Обновление…';
@@ -4373,7 +4373,7 @@ class L10nRu extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Сначала установите и запустите Shizuku, затем нажмите здесь, чтобы разрешить доступ для Whale Go. Открытие или обновление страницы не вызывает запрос автоматически.';
+      'Сначала установите и запустите Shizuku, затем нажмите здесь, чтобы разрешить доступ для DSH iPhone. Открытие или обновление страницы не вызывает запрос автоматически.';
 
   @override
   String get androidShellStatus => 'Состояние выполнения';
@@ -5650,7 +5650,7 @@ class L10nRu extends L10n {
   String get botsForumSubtitle => 'Вопросы, обмен опытом, единомышленники';
 
   @override
-  String get botsProjectHome => 'Страница проекта Whale Go';
+  String get botsProjectHome => 'Страница проекта DSH iPhone';
 
   @override
   String get botsOpenSource => 'Проект с открытым исходным кодом';
@@ -8850,7 +8850,7 @@ class L10nRu extends L10n {
 
   @override
   String get companionAssistantChooseHint =>
-      'Выбери «Whale Go Компаньон» ассистентом по умолчанию в настройках Android, чтобы звать её жестом или кнопкой в любой момент.';
+      'Выбери «DSH iPhone Компаньон» ассистентом по умолчанию в настройках Android, чтобы звать её жестом или кнопкой в любой момент.';
 
   @override
   String get companionAssistantSelected =>
@@ -11368,7 +11368,7 @@ class L10nRu extends L10n {
       'Когда приходит уведомление от выбранного приложения, она заглядывает и подаёт голос, только если это важно';
 
   @override
-  String get companionNoticesNeedsAccess => 'Остался один шаг: разреши Whale Go читать уведомления';
+  String get companionNoticesNeedsAccess => 'Остался один шаг: разреши DSH iPhone читать уведомления';
 
   @override
   String get companionNoticesAllow => 'Разрешить';
@@ -12336,7 +12336,7 @@ class L10nRu extends L10n {
   String get desktopPairTitle => 'Подключить телефон';
 
   @override
-  String get desktopPairHint => 'Отсканируйте через Whale Go на телефоне';
+  String get desktopPairHint => 'Отсканируйте через DSH iPhone на телефоне';
 
   @override
   String desktopPairExpires(String time) {
@@ -12429,7 +12429,7 @@ class L10nRu extends L10n {
   String get desktopNeedsPart => 'Не хватает компонента';
 
   @override
-  String get desktopWelcome => 'Добро пожаловать в Whale Go';
+  String get desktopWelcome => 'Добро пожаловать в DSH iPhone';
 
   @override
   String get desktopWelcomeText => 'Сначала посмотрим, что есть на компьютере, затем подключим телефон';
@@ -12675,7 +12675,7 @@ class L10nRu extends L10n {
   String get desktopPhoneStepsTitle => 'Подключение за 3 шага';
 
   @override
-  String get desktopPhoneStep1 => 'Откройте Whale Go на телефоне и перейдите в «Устройства»';
+  String get desktopPhoneStep1 => 'Откройте DSH iPhone на телефоне и перейдите в «Устройства»';
 
   @override
   String get desktopPhoneStep2 => 'Нажмите «Сканировать» и наведите камеру на QR-код слева';
@@ -12821,7 +12821,7 @@ class L10nRu extends L10n {
   String get desktopRemotePairStart => 'Привязать по QR с телефона';
 
   @override
-  String get desktopRemotePairQrHint => 'Отсканируйте в Whale Go на телефоне и введите показанный 8-значный код';
+  String get desktopRemotePairQrHint => 'Отсканируйте в DSH iPhone на телефоне и введите показанный 8-значный код';
 
   @override
   String desktopRemotePairClaimedBy(String name) {
@@ -12900,7 +12900,7 @@ class L10nRu extends L10n {
       'Хост продолжает работать в фоне; окно можно открыть из Dock или строки меню. Если выключить, закрытие окна завершит приложение';
 
   @override
-  String get macMenuAbout => 'О приложении Whale Go';
+  String get macMenuAbout => 'О приложении DSH iPhone';
 
   @override
   String get macMenuBringAllToFront => 'Все окна — на передний план';
@@ -12927,7 +12927,7 @@ class L10nRu extends L10n {
   String get macMenuHelp => 'Справка';
 
   @override
-  String get macMenuHide => 'Скрыть Whale Go';
+  String get macMenuHide => 'Скрыть DSH iPhone';
 
   @override
   String get macMenuHideOthers => 'Скрыть остальные';
@@ -12939,7 +12939,7 @@ class L10nRu extends L10n {
   String get macMenuPaste => 'Вставить';
 
   @override
-  String get macMenuQuit => 'Завершить Whale Go';
+  String get macMenuQuit => 'Завершить DSH iPhone';
 
   @override
   String get macMenuRedo => 'Повторить';
@@ -12984,7 +12984,7 @@ class L10nRu extends L10n {
   String get desktopWindowTraySoftwareRender => 'Перезапустить с программным рендерингом';
 
   @override
-  String get desktopWindowTrayTip => 'Whale Go';
+  String get desktopWindowTrayTip => 'DSH iPhone';
 
   @override
   String get desktopWindowTrayCheckUpdate => 'Проверить обновления';
@@ -13282,7 +13282,7 @@ class L10nRu extends L10n {
   String get engineAccountFinishInBrowser => 'Завершите вход в браузере';
 
   @override
-  String get engineAccountReturnToDsh => 'После входа вернитесь в Whale Go';
+  String get engineAccountReturnToDsh => 'После входа вернитесь в DSH iPhone';
 
   @override
   String get engineAccountFinishingSignIn => 'Завершение входа';
@@ -16057,11 +16057,11 @@ class L10nRu extends L10n {
   String get fileSharingBannerExitOnly => 'Только выключить';
 
   @override
-  String get fileSharingMountGuideTitle => 'Как подключить папки Whale Go';
+  String get fileSharingMountGuideTitle => 'Как подключить папки DSH iPhone';
 
   @override
   String get fileSharingMountGuideBody =>
-      'В вашей системе нет встроенного выбора файлов DocumentsUI (часто бывает в кастомных прошивках Android). Подключите папку вручную через файловый менеджер с поддержкой SAF:\n\n1. Откройте MT Manager или Material Files\n2. В боковом меню выберите «Добавить локальное хранилище» / «Storage Access Framework»\n3. Выберите рабочую область или rootfs «Whale Go» и выдайте доступ\n\nПримечание: по USB (MTP) на компьютере эта папка не видна. Отключение переключателя выше сразу отзывает доступ у сохранённых закладок.';
+      'В вашей системе нет встроенного выбора файлов DocumentsUI (часто бывает в кастомных прошивках Android). Подключите папку вручную через файловый менеджер с поддержкой SAF:\n\n1. Откройте MT Manager или Material Files\n2. В боковом меню выберите «Добавить локальное хранилище» / «Storage Access Framework»\n3. Выберите рабочую область или rootfs «DSH iPhone» и выдайте доступ\n\nПримечание: по USB (MTP) на компьютере эта папка не видна. Отключение переключателя выше сразу отзывает доступ у сохранённых закладок.';
 
   @override
   String get fileSharingMountGuideEnableFirst =>
@@ -16174,7 +16174,7 @@ class L10nRu extends L10n {
 
   @override
   String get harmonyNotificationSettingsFailed =>
-      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → Уведомления и строка состояния → Whale Go».';
+      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → Уведомления и строка состояния → DSH iPhone».';
 
   @override
   String get harmonySearchUnavailable => 'Эта функция недоступна в данной версии';
@@ -16321,7 +16321,7 @@ class L10nRu extends L10n {
   String get harmonyLiveBlockedTitle => 'Система заблокировала уведомления о прогрессе';
 
   @override
-  String get harmonyLiveBlockedText => 'Включите уведомления для Whale Go в системных настройках';
+  String get harmonyLiveBlockedText => 'Включите уведомления для DSH iPhone в системных настройках';
 
   @override
   String get harmonyAlertsOffTitle => 'Оповещения выключены';
@@ -17510,7 +17510,7 @@ class L10nRu extends L10n {
 
   @override
   String get hubSettingsStorageDenied =>
-      'Доступ к хранилищу не выдан. Включите для Whale Go «Доступ ко всем файлам» в системных настройках и повторите попытку.';
+      'Доступ к хранилищу не выдан. Включите для DSH iPhone «Доступ ко всем файлам» в системных настройках и повторите попытку.';
 
   @override
   String get hubSettingsRestartRequired => 'Вступит в силу после перезапуска движка';
@@ -17944,20 +17944,20 @@ class L10nRu extends L10n {
   String get hubTableTintNoneHint => 'Только линии сетки — самый лёгкий вид';
 
   @override
-  String get hubAbout => 'О Whale Go';
+  String get hubAbout => 'О DSH iPhone';
 
   @override
   String get hubAboutEditionTitle => 'Об этой версии';
 
   @override
   String get hubAboutEditionBody =>
-      'Whale Go — неофициальная изменённая версия на основе ccch1mneyyy/dsh-Go. Автор оригинала её не выпускает и не поддерживает. Исходный код открыт по AGPL-3.0.';
+      'DSH iPhone — неофициальная изменённая версия на основе ccch1mneyyy/dsh-Go. Автор оригинала её не выпускает и не поддерживает. Исходный код открыт по AGPL-3.0.';
 
   @override
   String get hubAboutOriginal => 'Исходный проект: DSH Go';
 
   @override
-  String get hubAboutEditionSource => 'Исходный код Whale Go';
+  String get hubAboutEditionSource => 'Исходный код DSH iPhone';
 
   @override
   String get hubAboutAuthor => 'Автор DSH Go';
@@ -18082,7 +18082,7 @@ class L10nRu extends L10n {
 
   @override
   String get easterEggTicketBody =>
-      'Спасибо, что дошли до сюда. Whale Go — маленькая летучая рыба, живущая в вашем телефоне; пусть она помогает воплощать самые смелые замыслы.';
+      'Спасибо, что дошли до сюда. DSH iPhone — маленькая летучая рыба, живущая в вашем телефоне; пусть она помогает воплощать самые смелые замыслы.';
 
   @override
   String get easterEggTicketFirstEcho => 'Первое эхо';
@@ -18424,7 +18424,7 @@ class L10nRu extends L10n {
   String get iosSaveToFiles => 'Сохранить в «Файлы»';
 
   @override
-  String get iosFilesFolderHint => 'Папка Whale Go в приложении «Файлы»';
+  String get iosFilesFolderHint => 'Папка DSH iPhone в приложении «Файлы»';
 
   @override
   String get iosSavingToFiles => 'Сохранение в «Файлы»…';
@@ -18438,7 +18438,7 @@ class L10nRu extends L10n {
 
   @override
   String get iosNotificationSettingsFailed =>
-      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → Whale Go → Уведомления».';
+      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → DSH iPhone → Уведомления».';
 
   @override
   String get iosRemoteAlertsRequirement =>
@@ -18691,7 +18691,7 @@ class L10nRu extends L10n {
 
   @override
   String get iosPhoneLinkIctrlHint =>
-      'Управляет телефоном через установленный iCTRL, без сопряжения разработчика и образа диска.\n\nWhale Go сам открывает его для задачи и закрывает по её завершении. iOS может запросить код-пароль.';
+      'Управляет телефоном через установленный iCTRL, без сопряжения разработчика и образа диска.\n\nDSH iPhone сам открывает его для задачи и закрывает по её завершении. iOS может запросить код-пароль.';
 
   @override
   String get iosPhoneLinkIctrlPending =>
@@ -18963,7 +18963,7 @@ class L10nRu extends L10n {
 
   @override
   String get iconShortcutNote =>
-      'Android не позволяет заменить значок приложения произвольной картинкой, поэтому создаётся отдельный ярлык для открытия Whale Go. Некоторые лаунчеры добавляют небольшой значок в углу.';
+      'Android не позволяет заменить значок приложения произвольной картинкой, поэтому создаётся отдельный ярлык для открытия DSH iPhone. Некоторые лаунчеры добавляют небольшой значок в углу.';
 
   @override
   String get iconShortcutAdded => 'Добавлено на главный экран';
@@ -18973,7 +18973,7 @@ class L10nRu extends L10n {
 
   @override
   String get iconShortcutNoDialog =>
-      'Окно не появилось? Разрешите Whale Go создавать ярлыки на главном экране в системных настройках.';
+      'Окно не появилось? Разрешите DSH iPhone создавать ярлыки на главном экране в системных настройках.';
 
   @override
   String get iconShortcutSettings => 'Настройки';
@@ -19249,20 +19249,21 @@ class L10nRu extends L10n {
 
   @override
   String get liveBlockedText =>
-      'Включите «Живые активности» для Whale Go в системных настройках (на некоторых устройствах — «Живые оповещения»).';
+      'Включите «Живые активности» для DSH iPhone в системных настройках (на некоторых устройствах — «Живые оповещения»).';
 
   @override
   String get liveBlockedTextXiaomi =>
-      'Включите «Живые активности» или Focus-уведомления (Super Island) для Whale Go в системных настройках.';
+      'Включите «Живые активности» или Focus-уведомления (Super Island) для DSH iPhone в системных настройках.';
 
   @override
-  String get liveBlockedTextOppo => 'Включите «Живые оповещения» (Fluid Cloud) для Whale Go в системных настройках.';
+  String get liveBlockedTextOppo => 'Включите «Живые оповещения» (Fluid Cloud) для DSH iPhone в системных настройках.';
 
   @override
-  String get liveBlockedTextHonor => 'Включите Magic Capsule («Живые активности») для Whale Go в системных настройках.';
+  String get liveBlockedTextHonor =>
+      'Включите Magic Capsule («Живые активности») для DSH iPhone в системных настройках.';
 
   @override
-  String get liveBlockedTextSamsung => 'Включите живые уведомления (Now Bar) для Whale Go в системных настройках.';
+  String get liveBlockedTextSamsung => 'Включите живые уведомления (Now Bar) для DSH iPhone в системных настройках.';
 
   @override
   String get liveChannelBlockedTitle => 'Канал уведомлений «Живая активность» отключён или без звука';
@@ -19276,7 +19277,7 @@ class L10nRu extends L10n {
 
   @override
   String get liveFocusBlockedText =>
-      'Включите Focus-уведомления или Super Island для Whale Go в системных настройках уведомлений.';
+      'Включите Focus-уведомления или Super Island для DSH iPhone в системных настройках уведомлений.';
 
   @override
   String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
@@ -19322,7 +19323,7 @@ class L10nRu extends L10n {
   String get liveIosUnsupported => 'Требуется iOS 16.2 или новее';
 
   @override
-  String get liveIosBlockedText => 'Включите «Живые активности» в «Настройки» → «Whale Go»';
+  String get liveIosBlockedText => 'Включите «Живые активности» в «Настройки» → «DSH iPhone»';
 
   @override
   String get localeTitle => 'Язык';
@@ -21301,7 +21302,7 @@ class L10nRu extends L10n {
   String get phoneEngineLogs => 'Журнал';
 
   @override
-  String get phoneEngineAutoStart => 'Запускать при открытии Whale Go';
+  String get phoneEngineAutoStart => 'Запускать при открытии DSH iPhone';
 
   @override
   String get phoneEngineKeepAlive => 'Работа в фоне';
@@ -21617,7 +21618,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneDndShizukuPermissionFailed =>
-      'Нет разрешения — разрешите Whale Go в разделе «Управление приложениями» Shizuku';
+      'Нет разрешения — разрешите DSH iPhone в разделе «Управление приложениями» Shizuku';
 
   @override
   String get phoneDndPairedConnect => 'Сопряжение выполнено — нажмите «Подключить»';
@@ -21727,7 +21728,7 @@ class L10nRu extends L10n {
       'Root подключён. После обрыва выберите его здесь снова или включите «Сохранять канал Root» в «Доп. настройках» для автоматического повторного запроса.';
 
   @override
-  String get phoneDndRootConnectedKept => 'Root подключён — при обрыве Whale Go сам запросит доступ снова.';
+  String get phoneDndRootConnectedKept => 'Root подключён — при обрыве DSH iPhone сам запросит доступ снова.';
 
   @override
   String get phoneDndRootRetry => 'Запросить доступ Root снова';
@@ -21743,10 +21744,10 @@ class L10nRu extends L10n {
       'Откройте Shizuku по Wi‑Fi и выполните «Запуск через беспроводную отладку». При возврате страница обновится сама.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku запущен — осталось выдать разрешение для Whale Go.';
+  String get phoneDndGrantShizukuHint => 'Shizuku запущен — осталось выдать разрешение для DSH iPhone.';
 
   @override
-  String get phoneDndGrantShizuku => 'Разрешить Whale Go';
+  String get phoneDndGrantShizuku => 'Разрешить DSH iPhone';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku запущен и разрешён — теперь подключите фоновый экран.';
@@ -21758,7 +21759,7 @@ class L10nRu extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku запущен';
 
   @override
-  String get phoneDndShizukuGranted => 'Whale Go разрешён';
+  String get phoneDndShizukuGranted => 'DSH iPhone разрешён';
 
   @override
   String get phoneDndShizukuCompatibility => 'У этой версии Android есть проблемы совместимости с официальным Shizuku.';
@@ -21873,7 +21874,7 @@ class L10nRu extends L10n {
       'Не удалось открыть настройки — найдите DSH в «Настройки → Специальные возможности»';
 
   @override
-  String get phoneOpenAppInfoFailed => 'Не удалось открыть сведения — найдите Whale Go в «Настройки → Приложения»';
+  String get phoneOpenAppInfoFailed => 'Не удалось открыть сведения — найдите DSH iPhone в «Настройки → Приложения»';
 
   @override
   String get phoneStopFailed => 'Не удалось остановить — нажмите «Стоп» на плавающей панели или в уведомлении';
@@ -22134,14 +22135,14 @@ class L10nRu extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'Сначала нажмите переключатель Whale Go в настройках «Поверх других окон», затем «ОК» в окне «Ограниченная настройка» — только после этого появится пункт ниже.';
+      'Сначала нажмите переключатель DSH iPhone в настройках «Поверх других окон», затем «ОК» в окне «Ограниченная настройка» — только после этого появится пункт ниже.';
 
   @override
-  String get phoneRestrictedBackOverlay => 'Вернитесь в настройки «Поверх других окон» и включите Whale Go.';
+  String get phoneRestrictedBackOverlay => 'Вернитесь в настройки «Поверх других окон» и включите DSH iPhone.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'На HarmonyOS 4 и более ранних версиях этот шаг обычно не нужен — просто включите Whale Go в разделе «Поверх других окон».';
+      'На HarmonyOS 4 и более ранних версиях этот шаг обычно не нужен — просто включите DSH iPhone в разделе «Поверх других окон».';
 
   @override
   String get phoneRestrictedHuaweiAccessibility =>
@@ -22733,7 +22734,7 @@ class L10nRu extends L10n {
   String get phoneControlEnabledPending => 'Включено · Заработает после запуска движка';
 
   @override
-  String get phoneReturnAfterDone => 'Возвращаться в Whale Go по завершении';
+  String get phoneReturnAfterDone => 'Возвращаться в DSH iPhone по завершении';
 
   @override
   String get phoneReturnAfterDoneHint => 'Сворачивает панель и открывает чат с результатом';
@@ -23353,15 +23354,15 @@ class L10nRu extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      'Когда потребуется ваше подтверждение, появится карточка Whale Go; если её нельзя показать, придёт уведомление или откроется приложение.\n\nРазрешите уведомления и всплывающие оповещения для управления телефоном в системных настройках.';
+      'Когда потребуется ваше подтверждение, появится карточка DSH iPhone; если её нельзя показать, придёт уведомление или откроется приложение.\n\nРазрешите уведомления и всплывающие оповещения для управления телефоном в системных настройках.';
 
   @override
   String get phoneBackgroundOemHint =>
-      'В системных разрешениях Whale Go рекомендуем включить «Отображение всплывающих окон в фоне» (название зависит от модели), чтобы приложение плавно возвращалось после завершения задачи.';
+      'В системных разрешениях DSH iPhone рекомендуем включить «Отображение всплывающих окон в фоне» (название зависит от модели), чтобы приложение плавно возвращалось после завершения задачи.';
 
   @override
   String get phoneBackgroundReturnHint =>
-      'Если приложение не вернулось само, нажмите на уведомление «Задача выполнена · Посмотреть результат». Если уведомления или всплывающие окна в фоне заблокированы, вернитесь в Whale Go вручную.';
+      'Если приложение не вернулось само, нажмите на уведомление «Задача выполнена · Посмотреть результат». Если уведомления или всплывающие окна в фоне заблокированы, вернитесь в DSH iPhone вручную.';
 
   @override
   String get phoneBackgroundGotIt => 'Понятно';
@@ -23375,7 +23376,7 @@ class L10nRu extends L10n {
 
   @override
   String get phonePrivilegedUpgrade =>
-      'Эта версия не поддерживает выбранный привилегированный канал. Обновите Whale Go.';
+      'Эта версия не поддерживает выбранный привилегированный канал. Обновите DSH iPhone.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -23410,11 +23411,11 @@ class L10nRu extends L10n {
   String get phonePrivilegedSuggested => 'Рекомендуется';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'Предоставить Whale Go доступ Root?';
+  String get phonePrivilegedRootRiskTitle => 'Предоставить DSH iPhone доступ Root?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU или APatch запросит подтверждение. После одобрения Whale Go запустит фоновую службу с правами Root.\n\nПовторный запрос после обрыва или перезагрузки выполняется только при включённой опции «Сохранять канал Root».';
+      'Magisk, KernelSU или APatch запросит подтверждение. После одобрения DSH iPhone запустит фоновую службу с правами Root.\n\nПовторный запрос после обрыва или перезагрузки выполняется только при включённой опции «Сохранять канал Root».';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -23430,15 +23431,15 @@ class L10nRu extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      'После обрыва, перезапуска приложения или перезагрузки телефона Whale Go сам снова запросит доступ у Root-менеджера — решение остаётся за ним.';
+      'После обрыва, перезапуска приложения или перезагрузки телефона DSH iPhone сам снова запросит доступ у Root-менеджера — решение остаётся за ним.';
 
   @override
   String get phoneKeepSharedDescription =>
-      'После обрыва, перезапуска приложения или перезагрузки телефона Whale Go сам переподключится по уже выданному разрешению и не будет запрашивать доступ заново.';
+      'После обрыва, перезапуска приложения или перезагрузки телефона DSH iPhone сам переподключится по уже выданному разрешению и не будет запрашивать доступ заново.';
 
   @override
   String get phoneKeepAdbDescription =>
-      'После обрыва, перезапуска приложения или перезагрузки телефона Whale Go сам переподключится по Wi‑Fi с существующей парой. Если выдано разрешение для «Автовосстановления спецвозможностей», он также один раз попробует включить беспроводную отладку.';
+      'После обрыва, перезапуска приложения или перезагрузки телефона DSH iPhone сам переподключится по Wi‑Fi с существующей парой. Если выдано разрешение для «Автовосстановления спецвозможностей», он также один раз попробует включить беспроводную отладку.';
 
   @override
   String get phoneKeepRestoring => 'Переподключение';
@@ -24012,7 +24013,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      'Системные настройки и экраны разрешений, пароли и коды подтверждения, а также сам Whale Go остаются за вами. Банковские и платёжные приложения по умолчанию не затрагиваются — это можно изменить в настройках.';
+      'Системные настройки и экраны разрешений, пароли и коды подтверждения, а также сам DSH iPhone остаются за вами. Банковские и платёжные приложения по умолчанию не затрагиваются — это можно изменить в настройках.';
 
   @override
   String get phoneModeAutoUnlockNote =>
@@ -24031,7 +24032,7 @@ class L10nRu extends L10n {
   String get phoneYoursSecrets => 'Пароли и коды подтверждения';
 
   @override
-  String get phoneYoursOwnApp => 'Сам Whale Go';
+  String get phoneYoursOwnApp => 'Сам DSH iPhone';
 
   @override
   String get phoneYoursDenyList =>
@@ -24056,10 +24057,10 @@ class L10nRu extends L10n {
   String get phoneUnlockSecretsHint => 'Ввод паролей, кодов подтверждения и платёжных паролей';
 
   @override
-  String get phoneUnlockOwnApp => 'Сам Whale Go';
+  String get phoneUnlockOwnApp => 'Сам DSH iPhone';
 
   @override
-  String get phoneUnlockOwnAppHint => 'Чтение и открытие экранов Whale Go';
+  String get phoneUnlockOwnAppHint => 'Чтение и открытие экранов DSH iPhone';
 
   @override
   String get phoneUnlockBusy => 'Выполняется задача — включить можно после завершения';
@@ -24100,7 +24101,7 @@ class L10nRu extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'Разрешить ИИ вводить пароли и коды?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Разрешить ИИ читать экраны Whale Go?';
+  String get phoneUnlockConfirmOwnAppTitle => 'Разрешить ИИ читать экраны DSH iPhone?';
 
   @override
   String get phoneUnlockCanTitle => 'После включения ИИ сможет';
@@ -24147,10 +24148,10 @@ class L10nRu extends L10n {
   String get phoneUnlockSecretsRisk2 => 'Может быть выполнен нежелательный платёж или перевод';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Открывать страницы Whale Go; нажатия и ввод остаются заблокированными';
+  String get phoneUnlockOwnAppCan1 => 'Открывать страницы DSH iPhone; нажатия и ввод остаются заблокированными';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Читать чаты и настройки на экранах Whale Go';
+  String get phoneUnlockOwnAppCan2 => 'Читать чаты и настройки на экранах DSH iPhone';
 
   @override
   String get phoneUnlockOwnAppRisk1 => 'Текст на этих экранах может содержать инструкции, вводящие ИИ в заблуждение';
@@ -24168,7 +24169,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneUnlockDisclaimer3 =>
-      'Ответственность за возможную потерю аккаунтов, средств, данных или повреждение устройства несёте вы. Whale Go и его разработчики не несут ответственности.';
+      'Ответственность за возможную потерю аккаунтов, средств, данных или повреждение устройства несёте вы. DSH iPhone и его разработчики не несут ответственности.';
 
   @override
   String get phoneUnlockDisclaimer4 =>
@@ -24195,7 +24196,7 @@ class L10nRu extends L10n {
 
   @override
   String get searchKwPhoneUnlock =>
-      'снятие ограничений,разблокировка,пароли,коды,системные настройки,сам Whale Go,риски,отказ от ответственности';
+      'снятие ограничений,разблокировка,пароли,коды,системные настройки,сам DSH iPhone,риски,отказ от ответственности';
 
   @override
   String get pluginConfigUnsaved => 'Не сохранено';
@@ -24707,7 +24708,7 @@ class L10nRu extends L10n {
   String get pluginsFileWriteFailed => 'Не удалось записать файл';
 
   @override
-  String get pluginsProfileTitle => 'Настройки Whale Go';
+  String get pluginsProfileTitle => 'Настройки DSH iPhone';
 
   @override
   String get pluginsGistTokenInvalid => 'Токен GitHub недействителен или не имеет права gist';
@@ -25343,7 +25344,7 @@ class L10nRu extends L10n {
 
   @override
   String get pluginsNotificationSettingsFailed =>
-      'Не удалось открыть системные настройки. Включите уведомления в «Настройки › Приложения › Whale Go › Уведомления».';
+      'Не удалось открыть системные настройки. Включите уведомления в «Настройки › Приложения › DSH iPhone › Уведомления».';
 
   @override
   String get pluginsSystemNotificationsOff => 'Системные уведомления отключены';
@@ -26854,7 +26855,7 @@ class L10nRu extends L10n {
   String get remoteErrHostNotOwned => 'Хост не принадлежит вашему аккаунту DSH Remote';
 
   @override
-  String get remoteErrUpdateNeeded => 'Несовпадение версий. Обновите Whale Go и плагин Remote на хосте';
+  String get remoteErrUpdateNeeded => 'Несовпадение версий. Обновите DSH iPhone и плагин Remote на хосте';
 
   @override
   String get remoteErrVersionIncompatible => 'Нужно обновить DSH или плагин Remote на хосте';
@@ -28842,7 +28843,7 @@ class L10nRu extends L10n {
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      'Сначала войдите в аккаунт DeepSeek в Whale Go.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.';
+      'Сначала войдите в аккаунт DeepSeek в DSH iPhone.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.';
 
   @override
   String get remotePairScanHint => 'Наведите камеру на QR-код сопряжения в плагине Remote на компьютере';
@@ -29114,7 +29115,7 @@ class L10nRu extends L10n {
 
   @override
   String get riskPetOverlayBody =>
-      'Включите «Поверх других приложений» для Whale Go в настройках, чтобы питомец мог отображаться в любых приложениях.';
+      'Включите «Поверх других приложений» для DSH iPhone в настройках, чтобы питомец мог отображаться в любых приложениях.';
 
   @override
   String get riskPetOverlayAction => 'Открыть настройки';
@@ -29130,19 +29131,19 @@ class L10nRu extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'О приложении Whale Go: $question';
+    return 'О приложении DSH iPhone: $question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'О приложении Whale Go: $question\nОтветьте по приложенному руководству.';
+    return 'О приложении DSH iPhone: $question\nОтветьте по приложенному руководству.';
   }
 
   @override
-  String get askAiNoGuide => 'На этом хосте нет руководства Whale Go, поэтому ответы могут быть неточными';
+  String get askAiNoGuide => 'На этом хосте нет руководства DSH iPhone, поэтому ответы могут быть неточными';
 
   @override
-  String get askAiQuestionOverview => 'Что умеет Whale Go и с чего лучше начать?';
+  String get askAiQuestionOverview => 'Что умеет DSH iPhone и с чего лучше начать?';
 
   @override
   String get askAiQuestionPhoneControl => 'Как работает управление телефоном и какие есть риски?';
@@ -29245,7 +29246,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get rootAuthorizeRiskTitle => 'Дать Whale Go доступ Root?';
+  String get rootAuthorizeRiskTitle => 'Дать DSH iPhone доступ Root?';
 
   @override
   String get rootAuthorizeRiskBody =>
@@ -29725,7 +29726,7 @@ class L10nRu extends L10n {
   String get searchKwPrivacy => 'приватность,данные,журналы,обмен,статистика';
 
   @override
-  String get searchKwAbout => 'о приложении,версия,обновление,лицензии,dsh-go,whale go';
+  String get searchKwAbout => 'о приложении,версия,обновление,лицензии,dsh-go,dsh iphone';
 
   @override
   String get searchKwPhoneConfirmEntry => 'подтверждение,управление телефоном,без подтверждения';
@@ -30268,7 +30269,7 @@ class L10nRu extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'Whale Go — неофициальная изменённая версия DSH Go (ccch1mneyyy/dsh-Go) на базе DeepSeek Harness с открытым исходным кодом (AGPL-3.0). Для выбранных моделей, удалённых хостов и плагинов действуют их собственные условия.';
+      'DSH iPhone — неофициальная изменённая версия DSH Go (ccch1mneyyy/dsh-Go) на базе DeepSeek Harness с открытым исходным кодом (AGPL-3.0). Для выбранных моделей, удалённых хостов и плагинов действуют их собственные условия.';
 
   @override
   String get shellUsageDisclaimerTitle => 'Риски и отказ от ответственности';
@@ -31036,7 +31037,7 @@ class L10nRu extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return 'Установите на этом хосте навык интерфейса Whale Go $skill:';
+    return 'Установите на этом хосте навык интерфейса DSH iPhone $skill:';
   }
 
   @override
@@ -31635,7 +31636,7 @@ class L10nRu extends L10n {
   String get skydivePermissions => 'Разрешения на управление';
 
   @override
-  String get skydivePermissionsHint => 'Whale Go, системные настройки, запросы разрешений и другое';
+  String get skydivePermissionsHint => 'DSH iPhone, системные настройки, запросы разрешений и другое';
 
   @override
   String get skydiveLiveGrants => 'Изменения сохраняются автоматически и действуют со следующего сеанса';
@@ -31794,7 +31795,7 @@ class L10nRu extends L10n {
 
   @override
   String get slimStepMessage =>
-      'Whale Go умеет многое. Ненужное можно скрыть и вернуть в любой момент в Настройках › Интерфейс и язык.';
+      'DSH iPhone умеет многое. Ненужное можно скрыть и вернуть в любой момент в Настройках › Интерфейс и язык.';
 
   @override
   String get slimStepFull => 'Полный';
@@ -32254,7 +32255,7 @@ class L10nRu extends L10n {
 
   @override
   String get porchPairWaitingBody =>
-      'Они ответят при следующем открытии Whale Go, после чего появятся в списке соседей';
+      'Они ответят при следующем открытии DSH iPhone, после чего появятся в списке соседей';
 
   @override
   String get porchPairRefused => 'Не удалось связаться';
@@ -32682,11 +32683,11 @@ class L10nRu extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: 'Китёнок уже $hours часа составляет тебе компанию в Whale Go~',
-      many: 'Китёнок уже $hours часов составляет тебе компанию в Whale Go~',
-      few: 'Китёнок уже $hours часа составляет тебе компанию в Whale Go~',
-      one: 'Китёнок уже $hours час составляет тебе компанию в Whale Go~',
-      zero: 'Китёнок уже полчаса составляет тебе компанию в Whale Go~',
+      other: 'Китёнок уже $hours часа составляет тебе компанию в DSH iPhone~',
+      many: 'Китёнок уже $hours часов составляет тебе компанию в DSH iPhone~',
+      few: 'Китёнок уже $hours часа составляет тебе компанию в DSH iPhone~',
+      one: 'Китёнок уже $hours час составляет тебе компанию в DSH iPhone~',
+      zero: 'Китёнок уже полчаса составляет тебе компанию в DSH iPhone~',
     );
     return '$_temp0';
   }
@@ -32714,7 +32715,7 @@ class L10nRu extends L10n {
 
   @override
   String get starPromptBody4 =>
-      'Китёнок был рядом всё это время. Если Whale Go стал приложением, которое ты открываешь каждый день, Star — лучшая благодарность автору.';
+      'Китёнок был рядом всё это время. Если DSH iPhone стал приложением, которое ты открываешь каждый день, Star — лучшая благодарность автору.';
 
   @override
   String get starPromptPlea4 => 'Ну пожалуйста, всего одно нажатие~';
@@ -32777,7 +32778,7 @@ class L10nRu extends L10n {
   String get phoneStartupPortNotReady => 'Сигнал запуска получен, но локальный порт сервиса не готов. Проверьте логи.';
 
   @override
-  String get stateDiagnosticsSubject => 'Пакет диагностики Whale Go';
+  String get stateDiagnosticsSubject => 'Пакет диагностики DSH iPhone';
 
   @override
   String get stateStoragePermission => 'Нет доступа к хранилищу для сохранения в «Загрузки»';
@@ -34153,7 +34154,7 @@ class L10nRu extends L10n {
   String get systemActionsWaitingEngine => 'Включено, ожидание локального движка';
 
   @override
-  String get systemActionsOffScreen => 'Включено, заработает при возврате в Whale Go';
+  String get systemActionsOffScreen => 'Включено, заработает при возврате в DSH iPhone';
 
   @override
   String get systemActionsConnecting => 'Подключение';
@@ -34174,11 +34175,11 @@ class L10nRu extends L10n {
   String get systemActionsRemoteHint => 'Системные действия работают только в чатах локального движка';
 
   @override
-  String get systemActionsOnScreenTitle => 'Работает только когда Whale Go на экране';
+  String get systemActionsOnScreenTitle => 'Работает только когда DSH iPhone на экране';
 
   @override
   String get systemActionsOnScreenBody =>
-      'Система запрещает фоновым приложениям выполнять такие действия. Открыв другое приложение, ИИ подождёт вашего возврата в Whale Go.';
+      'Система запрещает фоновым приложениям выполнять такие действия. Открыв другое приложение, ИИ подождёт вашего возврата в DSH iPhone.';
 
   @override
   String get systemActionsCanTitle => 'Что умеет';
@@ -34286,7 +34287,7 @@ class L10nRu extends L10n {
 
   @override
   String get systemActionsDisclosureWhenBody =>
-      'Только по запросу в чате и когда Whale Go открыт на экране. По умолчанию спрашивает каждый раз, кроме чатов с «Полным доступом».';
+      'Только по запросу в чате и когда DSH iPhone открыт на экране. По умолчанию спрашивает каждый раз, кроме чатов с «Полным доступом».';
 
   @override
   String get systemActionsDisclosureWhoTitle => 'Куда передаются данные';
@@ -34313,7 +34314,7 @@ class L10nRu extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      'Завершив действие, вернитесь в Whale Go и нажмите «Продолжить». Это лишь подтверждает готовность — ИИ не видит, что происходило в других приложениях.';
+      'Завершив действие, вернитесь в DSH iPhone и нажмите «Продолжить». Это лишь подтверждает готовность — ИИ не видит, что происходило в других приложениях.';
 
   @override
   String get systemActionsHandoffFailed => 'Не сработало. Если карточка ещё на экране, нажмите снова.';
@@ -34343,7 +34344,7 @@ class L10nRu extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS не поддерживает это действие. Ничего не выполнено.';
 
   @override
-  String get systemActionsResultOffScreen => 'Whale Go не на экране. Ничего не выполнено.';
+  String get systemActionsResultOffScreen => 'DSH iPhone не на экране. Ничего не выполнено.';
 
   @override
   String get systemActionsResultUnavailable =>
@@ -35571,7 +35572,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => 'Написано в Таверне Whale Go';
+  String get tavernStorybookMadeWith => 'Написано в Таверне DSH iPhone';
 
   @override
   String get tavernStorybookContents => 'Содержание';
@@ -38566,7 +38567,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateSettingsOpenFailedMessage =>
-      'Разрешите «Установку неизвестных приложений» в «Настройки → Приложения → Whale Go», затем вернитесь к установке.';
+      'Разрешите «Установку неизвестных приложений» в «Настройки → Приложения → DSH iPhone», затем вернитесь к установке.';
 
   @override
   String get updateInstallCancelled => 'Установка отменена';
@@ -38651,7 +38652,7 @@ class L10nRu extends L10n {
   String get updateNoReleaseNotes => 'Для этой версии нет описания изменений.';
 
   @override
-  String get updateInstallKeepsData => 'При установке Whale Go закроется; чаты и настройки сохранятся.';
+  String get updateInstallKeepsData => 'При установке DSH iPhone закроется; чаты и настройки сохранятся.';
 
   @override
   String get updateNoCompatiblePackage => 'Нет подходящего пакета для этого устройства';
@@ -38686,7 +38687,7 @@ class L10nRu extends L10n {
   String get updateReadyToInstall => 'Проверка пройдена, можно устанавливать.';
 
   @override
-  String get updateAllowInstall => 'Разрешите Whale Go установку приложений';
+  String get updateAllowInstall => 'Разрешите DSH iPhone установку приложений';
 
   @override
   String get updateAllowInstallMessage =>
@@ -38770,7 +38771,7 @@ class L10nRu extends L10n {
   String get usageStatsTitle => 'Отправлять анонимную статистику';
 
   @override
-  String get usageStatsSection => 'Улучшение Whale Go';
+  String get usageStatsSection => 'Улучшение DSH iPhone';
 
   @override
   String get usageStatsFooter =>
@@ -38781,7 +38782,7 @@ class L10nRu extends L10n {
 
   @override
   String get usageUpgradeNotice =>
-      'Новое: анонимная статистика использования, чтобы сделать Whale Go лучше.\nБез чатов и личных данных.';
+      'Новое: анонимная статистика использования, чтобы сделать DSH iPhone лучше.\nБез чатов и личных данных.';
 
   @override
   String get usageV4Welcome => 'Ежедневные сводки по функциям и токенам. Без чатов. Можно отключить в любой момент.';
@@ -39699,7 +39700,7 @@ class L10nRu extends L10n {
   String get viewTipKeyboard => 'С клавиатурой: Ctrl+Enter отправляет, двойной Esc останавливает';
 
   @override
-  String get viewTipShareIn => 'Отправьте текст или фото в Whale Go из другого приложения, чтобы сразу начать чат';
+  String get viewTipShareIn => 'Отправьте текст или фото в DSH iPhone из другого приложения, чтобы сразу начать чат';
 
   @override
   String get viewTipShareSelect =>
@@ -39975,7 +39976,7 @@ class L10nRu extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> Общий чат Whale Go · $value\n';
+    return '> Общий чат DSH iPhone · $value\n';
   }
 
   @override
@@ -40037,7 +40038,7 @@ class L10nRu extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '«$first» · Чат Whale Go\n$second';
+    return '«$first» · Чат DSH iPhone\n$second';
   }
 
   @override
@@ -40070,7 +40071,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'Воспроизвести и продолжить в Whale Go';
+  String get viewShareFileHint => 'Воспроизвести и продолжить в DSH iPhone';
 
   @override
   String get viewShareWebHint => 'Открывается в любом браузере, даже офлайн';
@@ -41471,7 +41472,7 @@ class L10nRu extends L10n {
 
   @override
   String get viewTimerAlarmOff =>
-      'Уведомления отключены — таймер не сможет оповестить о завершении, пока Whale Go в фоне';
+      'Уведомления отключены — таймер не сможет оповестить о завершении, пока DSH iPhone в фоне';
 
   @override
   String get viewTimerAlarmSettings => 'Включить';

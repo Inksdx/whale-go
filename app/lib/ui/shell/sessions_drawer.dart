@@ -185,7 +185,7 @@ class SessionsDrawer extends ConsumerWidget {
                     children: [
                       Semantics(
                         header: true,
-                        child: Text('Whale Go', style: AppType.wordmark(size: 22, color: theme.colorScheme.onSurface)),
+                        child: Text('DSH iPhone', style: AppType.wordmark(size: 22, color: theme.colorScheme.onSurface)),
                       ),
                       Expanded(
                         child: Align(

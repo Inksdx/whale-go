@@ -44,7 +44,7 @@ The top card shows your DeepSeek account or API key and balance; tap it to open 
 
 - **Companion room**: **Pace & privacy** — how often she goes out, whether she takes guests, and what she shares; see [Companion room, Porch and Whale Island](19-companion.md).
 - **Pets** ([Open](dshgo://open/pets)): status pets, the companion room and the Workshop; see [Pets](06-pets.md).
-- **Whale Island · 3D Diorama**: opens the offline 360° 3D diorama; see About Whale Go below.
+- **Whale Island · 3D Diorama**: opens the offline 360° 3D diorama; see About DSH iPhone below.
 
 ## General
 
@@ -79,7 +79,7 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet**, **Whale Is
 
 - **Help**: starts a new chat asking what the app can do so the AI answers from this guide (hidden in Web mode).
 - **Community** ([Open](dshgo://open/community)): user groups and the forum.
-- **About Whale Go** ([Open](dshgo://open/about)):
+- **About DSH iPhone** ([Open](dshgo://open/about)):
   - **Whale Island · 3D Diorama** and Stargazer nameplate: the top card opens the offline 360° 3D diorama, where you can verify a GitHub star to claim a unique global serial number and export a six-palette **Whale Island card**; see [Companion room, Porch and Whale Island](19-companion.md).
   - **Version**: current version and build number in parentheses, e.g. `1.8.1 (10251234)`. Shows **Update available** on the Settings hub when a release is ready.
   - **Check for updates**:

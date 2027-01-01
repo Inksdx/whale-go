@@ -27,7 +27,7 @@ enum SystemEntries {
 
 @available(iOS 16.0, *)
 struct AskDshIntent: AppIntent {
-  static var title: LocalizedStringResource = "Ask Whale Go"
+  static var title: LocalizedStringResource = "Ask DSH iPhone"
   static var description = IntentDescription("Opens a new conversation with this message in the composer.")
   static var openAppWhenRun = true
 
@@ -35,7 +35,7 @@ struct AskDshIntent: AppIntent {
   var text: String
 
   static var parameterSummary: some ParameterSummary {
-    Summary("Ask Whale Go \(\.$text)")
+    Summary("Ask DSH iPhone \(\.$text)")
   }
 
   @MainActor
