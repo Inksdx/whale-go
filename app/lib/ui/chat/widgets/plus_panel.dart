@@ -248,7 +248,10 @@ class _PlusMenuState extends ConsumerState<_PlusMenu> {
           value: agentPresetName(preset),
         ),
       if (setup?.engine ?? false) more(PlusMore.engine, AppIcons.engine, l10n.agentBackendGroup, l10n.agentBackendDsh),
-      if (widget.dsh && ref.watch(phoneProvider.select((s) => s.status.enabled)))
+      // iOS asks once per task, natively: there is no confirm mode to choose.
+      if (widget.dsh &&
+          ref.watch(operatingSystemProvider) != 'ios' &&
+          ref.watch(phoneProvider.select((s) => s.status.enabled)))
         more(
           PlusMore.phoneConfirm,
           AppIcons.phoneControl,
