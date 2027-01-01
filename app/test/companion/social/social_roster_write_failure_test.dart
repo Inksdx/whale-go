@@ -94,30 +94,6 @@ void main() {
     });
   }
 
-  for (final operation in ['remove $_name', 'set $_persona']) {
-    testWidgets('rejected $operation leaves forgetting recoverable', (tester) async {
-      var ref = await _restart(tester);
-      await companionAdoptIdentity(ref, 'A');
-      await ref.read(companionNameProvider.notifier).set('阿蓝');
-      await ref.read(companionPersonaProvider.notifier).set(const CompanionPersonaSettings(custom: '散步', callMe: '屋主'));
-      final before = ref.read(socialRosterChangeProvider);
-      disk.failNext = operation;
-      await companionForgetIdentity(ref, 'A');
-      expect(disk.failNext, isNull);
-      expect(ref.read(socialRosterChangeProvider), before);
-      expect((await disk.getAll())[_owner], 'A');
-
-      ref = await _restart(tester);
-      expect(await currentSocialRosterOwner(), isNull);
-      await companionForgetIdentity(ref, 'A');
-      ref = await _restart(tester);
-      expect((await disk.getAll()).containsKey(_owner), isFalse);
-      expect(ref.read(companionNameProvider), isNull);
-      expect(ref.read(companionPersonaProvider).custom, isEmpty);
-      expect(ref.read(companionPersonaProvider).callMe, '屋主');
-    });
-  }
-
   testWidgets('ordinary editor setters still finish and display the value on a false write', (tester) async {
     var ref = await _restart(tester);
     await ref.read(companionNameProvider.notifier).set('阿蓝');

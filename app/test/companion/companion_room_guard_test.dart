@@ -304,4 +304,41 @@ void main() {
     unhook();
     await close(tester);
   });
+
+  testWidgets('removing her pack keeps the name and the persona written for her', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'companion_touch_hint_done': true,
+      'companion_home_hint_done': true,
+      'companion_name': '阿蓝',
+      'companion_persona_v1': '{"custom":"喜欢散步","callMe":"岛主"}',
+    });
+    await install(tester);
+    CompanionStageEvents? stageEvents;
+    await open(
+      tester,
+      stageBuilder: (_, events) {
+        stageEvents = events;
+        return const SizedBox.expand();
+      },
+    );
+    await settle(tester, until: () => stageEvents != null);
+    stageEvents!.onReady();
+    await settle(tester, rounds: 6);
+    await tester.pump(const Duration(seconds: 8));
+
+    await openHer(tester);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('移除素材'));
+    await tester.pump();
+    await tester.tap(find.text('移除素材'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, '移除素材'));
+    await settle(tester, until: () => !store.pack.existsSync());
+    await settle(tester, rounds: 6);
+    expect(store.pack.existsSync(), isFalse);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('companion_name'), '阿蓝');
+    expect(prefs.getString('companion_persona_v1'), contains('喜欢散步'));
+    await close(tester);
+  });
 }

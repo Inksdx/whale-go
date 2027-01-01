@@ -2398,7 +2398,6 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     Feel.thud();
     try {
       await _store?.removeShelved(entry.key);
-      unawaited(companionForgetIdentity(ref, entry.key));
     } on Object {
       if (mounted) _notice(l10n.companionPackStorage);
     }
@@ -4693,8 +4692,6 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     try {
       await _store?.remove();
       if (!mounted || !_attachment.isAttached) return;
-      // What the person called her and wrote for her goes with her.
-      if (_characterSourceKey case final key?) unawaited(companionForgetIdentity(ref, key));
       setState(() => _setCharacter(const CompanionCharacter(), null));
       _attachment.updateCharacter(_character, _moves, sourceKey: _characterSourceKey);
     } on CompanionPackException catch (error) {
