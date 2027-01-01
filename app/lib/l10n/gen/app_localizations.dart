@@ -30989,6 +30989,18 @@ abstract class L10n {
   /// **'使用系统的语音识别'**
   String get iosVoiceSystemHint;
 
+  /// No description provided for @iosVoiceAutoHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没下载下面的流式识别模型时用系统识别；下载后，登录了 DeepSeek 或填了 API Key 就把录音发给 DeepSeek'**
+  String get iosVoiceAutoHint;
+
+  /// No description provided for @iosVoiceCallNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音通话不用系统识别：录音会发给 DeepSeek，需要登录账号或填 API Key。'**
+  String get iosVoiceCallNote;
+
   /// No description provided for @iosVoiceAllowSystem.
   ///
   /// In zh, this message translates to:

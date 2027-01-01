@@ -16900,6 +16900,12 @@ class L10nZh extends L10n {
   String get iosVoiceSystemHint => '使用系统的语音识别';
 
   @override
+  String get iosVoiceAutoHint => '还没下载下面的流式识别模型时用系统识别；下载后，登录了 DeepSeek 或填了 API Key 就把录音发给 DeepSeek';
+
+  @override
+  String get iosVoiceCallNote => '语音通话不用系统识别：录音会发给 DeepSeek，需要登录账号或填 API Key。';
+
+  @override
   String get iosVoiceAllowSystem => '请在系统设置里允许语音识别';
 
   @override

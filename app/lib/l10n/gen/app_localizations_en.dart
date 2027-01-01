@@ -17692,6 +17692,14 @@ class L10nEn extends L10n {
   String get iosVoiceSystemHint => 'Use the system’s speech recognition';
 
   @override
+  String get iosVoiceAutoHint =>
+      'System recognition until the streaming model below is downloaded; after that, recordings go to DeepSeek if you’re signed in or have an API key';
+
+  @override
+  String get iosVoiceCallNote =>
+      'Voice calls never use system recognition: recordings go to DeepSeek, which needs a signed-in account or an API key.';
+
+  @override
   String get iosVoiceAllowSystem => 'Allow speech recognition in Settings';
 
   @override

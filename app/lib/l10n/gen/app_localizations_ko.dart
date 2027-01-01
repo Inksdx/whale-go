@@ -16967,6 +16967,13 @@ class L10nKo extends L10n {
   String get iosVoiceSystemHint => '시스템 음성 인식을 사용해요';
 
   @override
+  String get iosVoiceAutoHint =>
+      '아래 실시간 인식 모델을 내려받기 전에는 시스템 음성 인식을 사용해요. 내려받은 뒤에는 DeepSeek에 로그인했거나 API Key가 있으면 녹음을 DeepSeek로 보내요';
+
+  @override
+  String get iosVoiceCallNote => '음성 통화는 시스템 음성 인식을 쓰지 않아요. 녹음은 DeepSeek로 전송되며 로그인 또는 API Key가 필요해요.';
+
+  @override
   String get iosVoiceAllowSystem => '시스템 설정에서 음성 인식을 허용해 주세요';
 
   @override

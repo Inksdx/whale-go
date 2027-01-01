@@ -8,6 +8,8 @@
   "iosNotificationSettingsFailed": "没能打开系统设置。到「设置 → DSH iPhone → 通知」里开启",
   "iosRemoteAlertsRequirement": "远程主机提醒需保持 App 在前台，切到后台片刻后会被系统挂起；本机任务可借助后台保活继续运行",
   "iosVoiceSystemHint": "使用系统的语音识别",
+  "iosVoiceAutoHint": "还没下载下面的流式识别模型时用系统识别；下载后，登录了 DeepSeek 或填了 API Key 就把录音发给 DeepSeek",
+  "iosVoiceCallNote": "语音通话不用系统识别：录音会发给 DeepSeek，需要登录账号或填 API Key。",
   "iosVoiceAllowSystem": "请在系统设置里允许语音识别",
   "iosPluginsPermissionLocalThirdParty": "插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DSH 官方审核。",
   "iosPluginsPermissionLocalTrusted": "插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。",

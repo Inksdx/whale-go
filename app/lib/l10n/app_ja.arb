@@ -5144,6 +5144,8 @@
   "iosNotificationSettingsFailed": "システム設定を開けませんでした。「設定 → DSH iPhone → 通知」でオンにしてください",
   "iosRemoteAlertsRequirement": "リモートホストからの通知にはアプリをフォアグラウンドに保つ必要があります（バックグラウンド移行後しばらくするとiOSが接続を一時停止します）。ローカルタスクはバックグラウンド保護で継続できます",
   "iosVoiceSystemHint": "システムの音声認識を使用します",
+  "iosVoiceAutoHint": "下のストリーミング認識モデルをダウンロードするまではシステムの音声認識を使います。ダウンロード後は、DeepSeek にログイン済みか API Key があれば録音を DeepSeek に送ります",
+  "iosVoiceCallNote": "音声通話ではシステムの音声認識を使いません。録音は DeepSeek に送られ、ログインまたは API Key が必要です。",
   "iosVoiceAllowSystem": "システム設定で音声認識を許可してください",
   "iosPluginsPermissionLocalThirdParty": "プラグインはDSHと同等の権限で動作し、ワークスペースのサンドボックス外でファイル読み書き、コマンド実行、APIキー読み取りが可能です。\n\nサードパーティ製であり、DSH公式の審査は受けていません。",
   "iosPluginsPermissionLocalTrusted": "プラグインはDSHと同等の権限で動作し、ワークスペースのサンドボックス外でファイル読み書き、コマンド実行、APIキー読み取りが可能です。\n\n信頼できるプラグインのみインストールしてください。",

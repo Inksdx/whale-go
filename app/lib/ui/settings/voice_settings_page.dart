@@ -94,6 +94,9 @@ Future<void> downloadVoiceModel(BuildContext context, WidgetRef ref, {bool again
   await (again ? controller.redownload() : controller.download());
 }
 
+/// The iPhone engine has no voice model, and the other cloud services' form isn't offered there.
+const _iosModes = {VoiceMode.auto, VoiceMode.system, VoiceMode.deepseek};
+
 class VoiceSettingsTile extends ConsumerWidget {
   const VoiceSettingsTile({super.key, this.tint = 0});
   final int tint;
@@ -104,7 +107,7 @@ class VoiceSettingsTile extends ConsumerWidget {
     icon: AppIcons.voice,
     tint: tint,
     spot: SettingsIndex.entry(SettingsPageId.voice),
-    value: Text(voiceModeLabel(context.l10n, wordsForIos ? VoiceMode.system : ref.watch(voiceSettingsProvider))),
+    value: Text(voiceModeLabel(context.l10n, ref.watch(voiceSettingsProvider))),
     onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage())),
   );
 }
@@ -169,40 +172,43 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
         ),
         SettingsSection(
           title: l10n.voiceModeSection,
-          footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
+          footer: wordsForIos
+              ? Text(l10n.iosVoiceCallNote)
+              : harmonyLocal
+              ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line'))
+              : null,
           children: [
-            if (wordsForIos)
-              SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
-            if (!wordsForIos)
-              for (final mode in VoiceMode.values)
-                if (!harmonyLocal || mode != VoiceMode.engine)
-                  Semantics(
-                    checked: selected == mode,
-                    inMutuallyExclusiveGroup: true,
-                    child: SettingsTile(
-                      key: ValueKey('voice-mode-${mode.name}'),
-                      title: voiceModeLabel(l10n, mode),
-                      subtitle: switch (mode) {
-                        VoiceMode.auto => harmonyLocal ? l10n.harmonyVoiceAutoHint : l10n.voiceModeAutoHint,
-                        VoiceMode.deepseek => l10n.voiceModeDeepseekHint,
-                        VoiceMode.system =>
-                          !ohos
-                              ? l10n.voiceModeSystemHint
-                              : chineseOnly
-                              ? l10n.harmonyVoiceSystemHintChinese
-                              : l10n.harmonyVoiceSystemHint,
-                        VoiceMode.engine => remote ? l10n.voiceRemoteHint : l10n.voiceModeEngineHint,
-                        VoiceMode.cloud => l10n.voiceModeCloudHint,
-                      },
-                      trailing: SizedBox.square(
-                        dimension: 32,
-                        child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
-                      ),
-                      onTap: remote && mode == VoiceMode.engine && !ready
-                          ? null
-                          : () => unawaited(settings.setMode(mode, remote: host?.client)),
+            for (final mode in VoiceMode.values)
+              if (wordsForIos ? _iosModes.contains(mode) : !harmonyLocal || mode != VoiceMode.engine)
+                Semantics(
+                  checked: selected == mode,
+                  inMutuallyExclusiveGroup: true,
+                  child: SettingsTile(
+                    key: ValueKey('voice-mode-${mode.name}'),
+                    title: voiceModeLabel(l10n, mode),
+                    subtitle: switch (mode) {
+                      VoiceMode.auto when wordsForIos => l10n.iosVoiceAutoHint,
+                      VoiceMode.auto => harmonyLocal ? l10n.harmonyVoiceAutoHint : l10n.voiceModeAutoHint,
+                      VoiceMode.deepseek => l10n.voiceModeDeepseekHint,
+                      VoiceMode.system when wordsForIos => l10n.iosVoiceSystemHint,
+                      VoiceMode.system =>
+                        !ohos
+                            ? l10n.voiceModeSystemHint
+                            : chineseOnly
+                            ? l10n.harmonyVoiceSystemHintChinese
+                            : l10n.harmonyVoiceSystemHint,
+                      VoiceMode.engine => remote ? l10n.voiceRemoteHint : l10n.voiceModeEngineHint,
+                      VoiceMode.cloud => l10n.voiceModeCloudHint,
+                    },
+                    trailing: SizedBox.square(
+                      dimension: 32,
+                      child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
                     ),
+                    onTap: remote && mode == VoiceMode.engine && !ready
+                        ? null
+                        : () => unawaited(settings.setMode(mode, remote: host?.client)),
                   ),
+                ),
           ],
         ),
         if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),

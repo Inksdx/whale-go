@@ -16936,6 +16936,13 @@ class L10nJa extends L10n {
   String get iosVoiceSystemHint => 'システムの音声認識を使用します';
 
   @override
+  String get iosVoiceAutoHint =>
+      '下のストリーミング認識モデルをダウンロードするまではシステムの音声認識を使います。ダウンロード後は、DeepSeek にログイン済みか API Key があれば録音を DeepSeek に送ります';
+
+  @override
+  String get iosVoiceCallNote => '音声通話ではシステムの音声認識を使いません。録音は DeepSeek に送られ、ログインまたは API Key が必要です。';
+
+  @override
   String get iosVoiceAllowSystem => 'システム設定で音声認識を許可してください';
 
   @override

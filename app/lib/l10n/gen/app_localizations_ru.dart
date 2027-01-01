@@ -18448,6 +18448,14 @@ class L10nRu extends L10n {
   String get iosVoiceSystemHint => 'Использует системное распознавание речи';
 
   @override
+  String get iosVoiceAutoHint =>
+      'Системное распознавание, пока не загружена потоковая модель ниже; после этого записи отправляются в DeepSeek, если выполнен вход или задан API-ключ';
+
+  @override
+  String get iosVoiceCallNote =>
+      'Голосовые звонки не используют системное распознавание: записи отправляются в DeepSeek, нужен вход или API-ключ.';
+
+  @override
   String get iosVoiceAllowSystem => 'Разрешите распознавание речи в системных настройках';
 
   @override

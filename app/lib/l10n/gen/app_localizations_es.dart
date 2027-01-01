@@ -17898,6 +17898,14 @@ class L10nEs extends L10n {
   String get iosVoiceSystemHint => 'Usa el reconocimiento de voz del sistema';
 
   @override
+  String get iosVoiceAutoHint =>
+      'Reconocimiento del sistema hasta descargar el modelo en tiempo real de abajo; después, las grabaciones van a DeepSeek si has iniciado sesión o tienes una clave API';
+
+  @override
+  String get iosVoiceCallNote =>
+      'Las llamadas de voz nunca usan el reconocimiento del sistema: las grabaciones van a DeepSeek y requieren una cuenta o una clave API.';
+
+  @override
   String get iosVoiceAllowSystem => 'Permite el reconocimiento de voz en Configuración';
 
   @override
