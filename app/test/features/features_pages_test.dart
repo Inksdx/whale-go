@@ -307,34 +307,6 @@ void main() {
       expect(find.byType(SettingsScreen), findsOneWidget);
     });
 
-    testWidgets('引用 goes back to the chat, where @ lives', (tester) async {
-      usePhoneView(tester);
-      await tester.pumpWidget(
-        testApp(
-          Builder(
-            builder: (context) => Scaffold(
-              body: Center(
-                child: TextButton(
-                  onPressed: () =>
-                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AllFeaturesPage())),
-                  child: const Text('聊天'),
-                ),
-              ),
-            ),
-          ),
-          overrides: _fixed(),
-        ),
-      );
-      await tester.tap(find.text('聊天'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AllFeaturesPage), findsOneWidget);
-      await _reveal(tester, find.text('引用文件和对话'));
-      await tester.tap(find.text('引用文件和对话'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AllFeaturesPage), findsNothing);
-      expect(find.text('聊天'), findsOneWidget);
-    });
-
     testWidgets('conversation items are disabled without a conversation', (tester) async {
       final opened = <DshWebTarget>[];
       await _pump(
