@@ -354,6 +354,8 @@ class RealCompanionSocialController extends CompanionSocialController {
   }
 
   Future<void> _draftRosterIfNeeded() async {
+    // A draft spends the person's model: not for a porch nobody can visit yet.
+    if (_client.mailPaused) return;
     if (_rosterKey != null && _db.needsRosterDraft && (_draftAttempt == null || _drafting)) {
       await (_draftAttempt ?? _startDraft());
     }

@@ -135,6 +135,7 @@ import 'companion_shore.dart';
 import 'companion_stage.dart';
 import 'companion_tasks_page.dart';
 import 'companion_tide.dart';
+import '../../companion/social/social_client.dart' show socialMailPausedProvider;
 import '../../companion/social/social_models.dart';
 import 'social/porch_page.dart';
 import 'social/porch_sheets.dart';
@@ -4311,31 +4312,33 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SettingsTile(
-                    tinted: false,
-                    key: const ValueKey('companion-her-inbox'),
-                    icon: AppIcons.postcards,
-                    title: l10n.porchInbox,
-                    value: social.unread == 0
-                        ? null
-                        : Row(
-                            mainAxisSize: MainAxisSize.min,
-                            spacing: 6,
-                            children: [
-                              const StatusDot(tone: StatusTone.error, size: 7),
-                              Text('${social.unread}'),
-                            ],
-                          ),
-                    onTap: () => open(PorchPart.inbox),
-                  ),
-                  SettingsTile(
-                    tinted: false,
-                    key: const ValueKey('companion-her-neighbors'),
-                    icon: AppIcons.community,
-                    title: l10n.porchNeighbors,
-                    value: social.neighbors.isEmpty ? null : Text('${social.neighbors.length}'),
-                    onTap: () => open(PorchPart.neighbors),
-                  ),
+                  if (!ref.watch(socialMailPausedProvider)) ...[
+                    SettingsTile(
+                      tinted: false,
+                      key: const ValueKey('companion-her-inbox'),
+                      icon: AppIcons.postcards,
+                      title: l10n.porchInbox,
+                      value: social.unread == 0
+                          ? null
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 6,
+                              children: [
+                                const StatusDot(tone: StatusTone.error, size: 7),
+                                Text('${social.unread}'),
+                              ],
+                            ),
+                      onTap: () => open(PorchPart.inbox),
+                    ),
+                    SettingsTile(
+                      tinted: false,
+                      key: const ValueKey('companion-her-neighbors'),
+                      icon: AppIcons.community,
+                      title: l10n.porchNeighbors,
+                      value: social.neighbors.isEmpty ? null : Text('${social.neighbors.length}'),
+                      onTap: () => open(PorchPart.neighbors),
+                    ),
+                  ],
                   SettingsTile(
                     tinted: false,
                     key: const ValueKey('companion-her-card'),
@@ -4869,7 +4872,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
               unawaited(Navigator.of(context).maybePop());
             },
       cover: _activeCover,
-      news: social.unread > 0,
+      news: social.unread > 0 && !ref.watch(socialMailPausedProvider),
       onHer: _openHer,
       onName: () => unawaited(_openAppearance()),
       keys: [

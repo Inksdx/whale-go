@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../companion/social/social_client.dart' show socialMailPausedProvider;
 import '../../../companion/social/social_models.dart';
 import '../../../l10n/l10n.dart';
 import '../../common/brief_notice.dart';
@@ -96,6 +97,7 @@ class _PorchPageState extends ConsumerState<PorchPage> {
   /// First visit to the porch: she drafts her outfit card unasked, so the
   /// owner only ever reads and confirms.
   void _draftOnFirstVisit(CompanionSocialState state) {
+    if (ref.watch(socialMailPausedProvider)) return;
     if (_askedForDraft || !state.ready || state.card != null || state.draft != null || state.drafting) return;
     _askedForDraft = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -289,7 +291,7 @@ class _PorchPageState extends ConsumerState<PorchPage> {
                 porchAction(context, () => social.publishCard(card));
               },
               onEdit: (card, field) => unawaited(_edit(card, field)),
-              onShowCode: () => unawaited(showPairSheet(context)),
+              onShowCode: ref.watch(socialMailPausedProvider) ? null : () => unawaited(showPairSheet(context)),
             ),
           ),
         ],

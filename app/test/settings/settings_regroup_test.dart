@@ -1,6 +1,7 @@
 // The hub after regrouping: no search, a close key, 切换主机 switching right
 // there, and 伙伴小屋 opening the porch's own 节奏与隐私 card.
 
+import 'package:dsh_app/companion/social/social_client.dart';
 import 'package:dsh_app/companion/social/social_models.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
@@ -29,6 +30,7 @@ Future<void> _hub(WidgetTester tester) async {
         hostsProvider.overrideWith(FixedHosts.new),
         localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus))),
         settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
+        socialMailPausedProvider.overrideWithValue(false),
         companionSocialProvider.overrideWith(() => FakeSocialController(const CompanionSocialState(ready: true))),
       ],
     ),

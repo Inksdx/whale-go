@@ -250,9 +250,15 @@ class SocialClient {
   }
 }
 
+/// Whether the relay behind visits, letters and pairing is closed (the default one is for now):
+/// what needs it stays out of sight, and nothing is written for it unasked.
+final socialMailPausedProvider = Provider<bool>(
+  (ref) => ref.watch(whaleIslandOriginProvider).host == Uri.parse(defaultWhaleIslandOrigin).host,
+);
+
 final socialClientProvider = Provider<SocialClient>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
   final origin = ref.watch(whaleIslandOriginProvider);
-  return SocialClient(origin: origin, httpClient: client, mailPaused: origin.host == Uri.parse(defaultWhaleIslandOrigin).host);
+  return SocialClient(origin: origin, httpClient: client, mailPaused: ref.watch(socialMailPausedProvider));
 });

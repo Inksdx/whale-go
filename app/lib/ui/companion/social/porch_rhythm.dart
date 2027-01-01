@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../companion/social/social_client.dart' show socialMailPausedProvider;
 import '../../../companion/social/social_models.dart';
 import '../../../l10n/l10n.dart';
 import '../../settings/settings_widgets.dart';
@@ -23,44 +24,47 @@ class PorchRhythmSection extends ConsumerWidget {
     final l10n = context.l10n;
     final state = ref.watch(companionSocialProvider);
     final social = ref.read(companionSocialProvider.notifier);
+    final open = !ref.watch(socialMailPausedProvider);
     return SettingsSection(
       title: l10n.porchSettings,
-      footer: Text(l10n.porchVisitCost),
+      footer: open ? Text(l10n.porchVisitCost) : null,
       children: [
-        SettingsTile(
-          icon: AppIcons.porch,
-          title: l10n.porchPace,
-          tint: 5,
-          value: Text(visitPaceLabel(l10n, state.pace)),
-          onTap: () => unawaited(showPaceSheet(context)),
-        ),
-        SettingsSwitchTile(
-          icon: AppIcons.chat,
-          title: l10n.porchReceiveGuests,
-          subtitle: l10n.porchReceiveGuestsHint,
-          tint: 4,
-          value: state.receiveGuests,
-          onChanged: (on) => porchAction(context, () => social.setReceiveGuests(on)),
-        ),
-        if (state.receiveGuests)
+        if (open) ...[
           SettingsTile(
-            icon: AppIcons.calendar,
-            title: l10n.porchHostCap,
-            tint: 4,
-            value: Text(switch (state.hostDailyCap) {
-              null => l10n.porchPaceCapNone,
-              final cap => l10n.porchPaceCapTimes(cap),
-            }),
-            onTap: () => unawaited(showHostCapSheet(context)),
+            icon: AppIcons.porch,
+            title: l10n.porchPace,
+            tint: 5,
+            value: Text(visitPaceLabel(l10n, state.pace)),
+            onTap: () => unawaited(showPaceSheet(context)),
           ),
-        SettingsSwitchTile(
-          icon: AppIcons.companionRoom,
-          title: l10n.porchShareMemories,
-          subtitle: l10n.porchShareMemoriesHint,
-          tint: 1,
-          value: state.shareVisitMemories,
-          onChanged: (on) => porchAction(context, () => social.setShareVisitMemories(on)),
-        ),
+          SettingsSwitchTile(
+            icon: AppIcons.chat,
+            title: l10n.porchReceiveGuests,
+            subtitle: l10n.porchReceiveGuestsHint,
+            tint: 4,
+            value: state.receiveGuests,
+            onChanged: (on) => porchAction(context, () => social.setReceiveGuests(on)),
+          ),
+          if (state.receiveGuests)
+            SettingsTile(
+              icon: AppIcons.calendar,
+              title: l10n.porchHostCap,
+              tint: 4,
+              value: Text(switch (state.hostDailyCap) {
+                null => l10n.porchPaceCapNone,
+                final cap => l10n.porchPaceCapTimes(cap),
+              }),
+              onTap: () => unawaited(showHostCapSheet(context)),
+            ),
+          SettingsSwitchTile(
+            icon: AppIcons.companionRoom,
+            title: l10n.porchShareMemories,
+            subtitle: l10n.porchShareMemoriesHint,
+            tint: 1,
+            value: state.shareVisitMemories,
+            onChanged: (on) => porchAction(context, () => social.setShareVisitMemories(on)),
+          ),
+        ],
         SettingsSwitchTile(
           icon: AppIcons.community,
           title: l10n.porchSharePulse,

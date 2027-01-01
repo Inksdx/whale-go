@@ -1,3 +1,4 @@
+import 'package:dsh_app/companion/social/social_client.dart';
 import 'package:dsh_app/companion/social/social_models.dart';
 import 'package:dsh_app/ui/companion/social/porch_page.dart';
 import 'package:dsh_app/ui/companion/social/porch_rhythm.dart';
@@ -11,15 +12,18 @@ void main() {
   Future<FakeSocialController> openPorch(
     WidgetTester tester, {
     Widget page = const PorchPage(herName: '鲸鱼娘', part: PorchPart.neighbors),
+    bool paused = false,
+    bool carded = true,
   }) async {
     final social = FakeSocialController(
-      CompanionSocialState(ready: true, card: sampleMyCard, neighbors: sampleNeighbors),
+      CompanionSocialState(ready: true, card: carded ? sampleMyCard : null, neighbors: sampleNeighbors),
     );
     await tester.pumpWidget(
       testApp(
         Scaffold(body: page),
         overrides: [
           companionSocialProvider.overrideWith(() => social),
+          socialMailPausedProvider.overrideWithValue(paused),
           oceanPulseProvider.overrideWith((ref) => Stream.value(const OceanPulse(online: 3, today: 12))),
         ],
       ),
@@ -27,6 +31,30 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     return social;
   }
+
+  testWidgets('with the relay closed: no draft unasked, no pairing code, and only the settings that still work', (
+    tester,
+  ) async {
+    const card = PorchPage(herName: '鲸鱼娘', part: PorchPart.card);
+    final closed = await openPorch(tester, page: card, paused: true, carded: false);
+    expect(closed.calls, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+    final open = await openPorch(tester, page: card, carded: false);
+    expect(open.calls, ['draft']);
+
+    await tester.pumpWidget(const SizedBox());
+    await openPorch(tester, page: card, paused: true);
+    expect(find.text('结契码'), findsNothing);
+    expect(find.text('换一版'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await openPorch(tester, page: const PorchRhythmPage(), paused: true);
+    for (final title in ['串门节奏', '她自己接待客人', '每天最多亲自接待', '串门时可以聊起你们的事']) {
+      expect(find.text(title), findsNothing, reason: title);
+    }
+    expect(find.text('参与同频统计'), findsOneWidget);
+    expect(find.text('深潜隐身'), findsOneWidget);
+  });
 
   testWidgets('her trip shows each line as it comes, and whose turn it is', (tester) async {
     final social = await openPorch(tester);

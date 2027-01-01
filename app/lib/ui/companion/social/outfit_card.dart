@@ -338,7 +338,9 @@ class OutfitCardSection extends StatelessWidget {
   final VoidCallback onRedraft;
   final ValueChanged<SocialCard> onWear;
   final void Function(SocialCard card, OutfitField field) onEdit;
-  final VoidCallback onShowCode;
+
+  /// Null while there is no pairing.
+  final VoidCallback? onShowCode;
 
   @override
   Widget build(BuildContext context) {
@@ -401,12 +403,14 @@ class OutfitCardSection extends StatelessWidget {
       actions = Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          TextButton.icon(
-            onPressed: onShowCode,
-            icon: const Icon(AppIcons.qrCode, size: 18),
-            label: Text(l10n.porchCardShowCode),
-          ),
-          const SizedBox(width: 4),
+          if (onShowCode != null) ...[
+            TextButton.icon(
+              onPressed: onShowCode,
+              icon: const Icon(AppIcons.qrCode, size: 18),
+              label: Text(l10n.porchCardShowCode),
+            ),
+            const SizedBox(width: 4),
+          ],
           TextButton(onPressed: onRedraft, child: Text(l10n.porchCardRedraft)),
         ],
       );
