@@ -72,6 +72,30 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('left, the logo waits for the ghost to be out of the middle', (tester) async {
+    await open(tester);
+    double logo() => tester
+        .widget<FadeTransition>(
+          find.descendant(of: find.byType(AfterGhost), matching: find.byType(FadeTransition)).first,
+        )
+        .opacity
+        .value;
+    expect(logo(), 1, reason: 'the page opens with it');
+    await tester.tap(find.byKey(_enter));
+    await pumpFrames(tester);
+    await tester.tap(find.byKey(_leave));
+    await tester.pump();
+    expect(logo(), 0);
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(logo(), 0, reason: 'the ghost has only just left');
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(logo(), inExclusiveRange(0, 1));
+    await pumpFrames(tester);
+    expect(logo(), 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('left before anything is sent: the greeting is back and the text is gone', (tester) async {
     final harness = await open(tester);
     await tester.tap(find.byKey(_enter));

@@ -92,7 +92,14 @@ class _IncognitoKeyState extends ConsumerState<IncognitoKey> with SingleTickerPr
   Offset _way = Offset.zero;
 
   @override
+  void initState() {
+    super.initState();
+    _return.addListener(_pageMoved);
+  }
+
+  @override
   void dispose() {
+    if (_returning == _return) _returning = null;
     _return.dispose();
     super.dispose();
   }
@@ -110,6 +117,7 @@ class _IncognitoKeyState extends ConsumerState<IncognitoKey> with SingleTickerPr
     final page = Overlay.of(context).context.findRenderObject()! as RenderBox;
     _from = page.globalToLocal(ghost.localToGlobal(ghost.size.center(Offset.zero)));
     _way = page.globalToLocal(_centre) - _from;
+    _returning = _return;
     _above.show();
     _return.reverse(from: 1).whenCompleteOrCancel(() {
       if (mounted) _landed();
@@ -118,8 +126,18 @@ class _IncognitoKeyState extends ConsumerState<IncognitoKey> with SingleTickerPr
 
   void _landed() {
     if (!_above.isShowing) return;
-    _return.stop();
+    _returning = null;
+    _return.value = 0;
     setState(_above.hide);
+  }
+
+  /// The page under the ghost was pushed aside (the drawer): it does not stay behind over it.
+  // shortcut: with fluid motion off the drawer does not push the page, so a flight still in the air
+  // ends over it (0.6 s at most); needs the drawer's state here if that is ever seen.
+  void _pageMoved() {
+    if (!_above.isShowing || !_return.isAnimating) return;
+    final page = Overlay.of(context).context.findRenderObject()! as RenderBox;
+    if ((page.globalToLocal(_centre) - _from - _way).distance > 1) _landed();
   }
 
   @override
@@ -135,35 +153,37 @@ class _IncognitoKeyState extends ConsumerState<IncognitoKey> with SingleTickerPr
     final incognito = ref.read(incognitoProvider.notifier);
     return Padding(
       padding: padding,
-      child: SizedBox.square(
-        key: ValueKey(active ? 'incognito-leave' : 'incognito-enter'),
-        dimension: 44,
-        child: GlassSurface(
-          tier: GlassTier.chrome,
-          style: style,
-          circle: true,
-          grouped: grouped,
-          onTap: active
-              ? incognito.leave
-              : () {
-                  _leapFrom = _centre;
-                  incognito.enter();
-                },
-          child: Tooltip(
-            message: label,
-            child: Center(
-              child: OverlayPortal(
-                controller: _above,
-                overlayChildBuilder: (_) => Positioned.fromRect(
-                  rect: Rect.fromCircle(center: _from, radius: 20),
-                  child: IgnorePointer(
-                    child: AnimatedBuilder(
-                      animation: _return,
-                      builder: (_, ghost) => _fly(_return.value, _way, ghost!),
-                      child: GhostIcon(size: 40, color: colors.onSurface),
-                    ),
-                  ),
-                ),
+      // Outside the keyed box: a portal that is swapped with it loses its controller, and the ghost
+      // then never leaves the screen.
+      child: OverlayPortal(
+        controller: _above,
+        overlayChildBuilder: (_) => Positioned.fromRect(
+          rect: Rect.fromCircle(center: _from, radius: 20),
+          child: IgnorePointer(
+            child: AnimatedBuilder(
+              animation: _return,
+              builder: (_, ghost) => _fly(_return.value, _way, ghost!),
+              child: GhostIcon(size: 40, color: colors.onSurface),
+            ),
+          ),
+        ),
+        child: SizedBox.square(
+          key: ValueKey(active ? 'incognito-leave' : 'incognito-enter'),
+          dimension: 44,
+          child: GlassSurface(
+            tier: GlassTier.chrome,
+            style: style,
+            circle: true,
+            grouped: grouped,
+            onTap: active
+                ? incognito.leave
+                : () {
+                    _leapFrom = _centre;
+                    incognito.enter();
+                  },
+            child: Tooltip(
+              message: label,
+              child: Center(
                 child: active
                     ? _Arrive(child: Icon(AppIcons.close, size: 22, color: colors.onSurface))
                     : _above.isShowing
@@ -183,6 +203,29 @@ Offset? _leapFrom;
 
 /// The ghost standing in the middle, for the key it goes back to.
 GlobalKey? _standing;
+
+/// The ghost's way back while it is on it (1 in the middle, 0 in the key), for the page it uncovers.
+Animation<double>? _returning;
+
+/// The new-chat page's logo and greeting. Right after incognito is left they wait for the ghost to
+/// be well on its way out of the middle; otherwise they are simply there.
+class AfterGhost extends StatefulWidget {
+  const AfterGhost({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<AfterGhost> createState() => _AfterGhostState();
+}
+
+class _AfterGhostState extends State<AfterGhost> {
+  late final Animation<double> _shown =
+      _returning?.drive(Tween(begin: 1.0, end: 0.0).chain(CurveTween(curve: const Interval(0, 0.35)))) ??
+      kAlwaysCompleteAnimation;
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(opacity: _shown, alwaysIncludeSemantics: true, child: widget.child);
+}
 
 /// The part of [_fly] in the air; the rest is the little hop after landing.
 const _touchdown = 0.68;

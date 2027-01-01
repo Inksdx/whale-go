@@ -2350,21 +2350,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                 if (incognito)
                                   const IncognitoNotice()
                                 else
-                                  ChatEmptyState(
-                                    connected: connected,
-                                    // The page is the logo and a greeting: what a new chat starts
-                                    // with is in the composer's ＋.
-                                    suggestions: const [],
-                                    tips: const [],
-                                    subtitle: connected ? '' : null,
-                                    connecting: connAsync.isLoading,
-                                    starting: starting,
-                                    tidying: tidying,
-                                    idle: idle ?? (conn != null && !conn.hasDsh ? _noDshAction(host) : null),
-                                    onReconnect: connAsync.hasError && !connAsync.isLoading && !failureCard
-                                        ? _reconnect
-                                        : null,
-                                    onSuggestion: (_) {},
+                                  AfterGhost(
+                                    child: ChatEmptyState(
+                                      connected: connected,
+                                      // The page is the logo and a greeting: what a new chat starts
+                                      // with is in the composer's ＋.
+                                      suggestions: const [],
+                                      tips: const [],
+                                      subtitle: connected ? '' : null,
+                                      connecting: connAsync.isLoading,
+                                      starting: starting,
+                                      tidying: tidying,
+                                      idle: idle ?? (conn != null && !conn.hasDsh ? _noDshAction(host) : null),
+                                      onReconnect: connAsync.hasError && !connAsync.isLoading && !failureCard
+                                          ? _reconnect
+                                          : null,
+                                      onSuggestion: (_) {},
+                                    ),
                                   ),
                               ],
                             ),

@@ -118,6 +118,8 @@ void main() {
     expect(tester.getCenter(find.byType(GhostIcon)).dx, inExclusiveRange(middle.dx, key.dx));
     await tester.pumpAndSettle();
     expect((tester.getCenter(find.byType(GhostIcon)) - key).distance, lessThan(1));
+    // It is the key's own again, not the one that flew: that one would stay put over an open drawer.
+    expect(tester.widget<GhostIcon>(find.byType(GhostIcon)).size, 22);
 
     // Tapped again on its way back: it turns round.
     await tester.tap(find.byKey(_enter));
@@ -129,6 +131,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(GhostIcon), findsOneWidget);
     expect((ghost(tester) - middle).distance, lessThan(1));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the drawer pushes the page aside mid-flight: no ghost stays behind over it', (tester) async {
+    usePhoneView(tester);
+    final push = ValueNotifier<double>(0);
+    addTearDown(push.dispose);
+    await tester.pumpWidget(
+      testApp(
+        ValueListenableBuilder(
+          valueListenable: push,
+          builder: (_, dx, child) => Transform.translate(offset: Offset(dx, 0), child: child),
+          child: _page(),
+        ),
+        overrides: _here,
+      ),
+    );
+    await pumpFrames(tester, 4);
+    await tester.tap(find.byKey(_enter));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(_leave));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    push.value = 30;
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump();
+    expect(find.byType(GhostIcon), findsOneWidget);
+    expect(tester.widget<GhostIcon>(find.byType(GhostIcon)).size, 22);
     expect(tester.takeException(), isNull);
   });
 
